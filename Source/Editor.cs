@@ -10,7 +10,7 @@ public partial class Entry {
  public override void WriteSettings(){
   for(int i=0;i<cfg.pools.Count;i++)
    if(string.IsNullOrWhiteSpace(cfg.pools[i].name))cfg.pools[i].name="Pool "+(i+1);
-  base.WriteSettings();
+  ResetManual();base.WriteSettings();
  }
  int tab,edit;
  bool only,confirm;
@@ -33,15 +33,15 @@ public partial class Entry {
    string[] labels={T("Regeln","Rules"),T("Genpools","Gene pools"),"Pawns",T("Allgemein","General")};
    for(int i=0;i<4;i++){
     var r=new Rect(i*w/4,0,w/4-3,32);
-    if(Widgets.ButtonText(r,labels[i])){tab=i;confirm=false;}
+    if(Widgets.ButtonText(r,labels[i])){ResetManual();tab=i;confirm=false;}
     if(tab==i)Widgets.DrawHighlight(r);
    }
    if(tab==1){Editor(w,area.height);return;}
    if(tab==0){Rules(w,area.height);return;}
+   if(tab==2){Manual(w,area.height);return;}
    var l=new Listing_Standard();l.Begin(new Rect(0,46,w,area.height-46));
-   if(tab==2)l.Label(T("Die manuelle Bearbeitung vorhandener Pawns folgt in AP 09.","Manual editing of existing pawns is planned for AP 09."));
-   else{
-    l.Label("MH Pawn Genetics 0.3.0 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
+   {
+    l.Label("MH Pawn Genetics 0.4.0 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
     l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    }
    l.End();

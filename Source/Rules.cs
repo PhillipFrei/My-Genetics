@@ -5,10 +5,12 @@ using RimWorld;
 using UnityEngine;
 namespace MHGenetics;
 public class Rule:IExposable {
+ public string uid=Guid.NewGuid().ToString("N");
  public string name="Standard",xeno="",kind="",faction="";
  public int pool,min=3,max=5,chance=100,mode;
  public bool on=true,limit,replace;
  public void ExposeData(){
+  Scribe_Values.Look(ref uid,"uid","");
   Scribe_Values.Look(ref name,"name","Standard");Scribe_Values.Look(ref on,"on",true);
   Scribe_Values.Look(ref pool,"pool");Scribe_Values.Look(ref min,"min",3);Scribe_Values.Look(ref max,"max",5);
   Scribe_Values.Look(ref chance,"chance",100);Scribe_Values.Look(ref mode,"mode");

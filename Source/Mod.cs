@@ -33,8 +33,10 @@ public partial class Entry:Mod {
    cfg.pools=new(){initial};
   }
   cfg.active=Math.Clamp(cfg.active,0,cfg.pools.Count-1);
-  if(cfg.rules==null||cfg.rules.Count==0)cfg.rules=new(){new Rule{pool=cfg.active,min=cfg.min,max=cfg.max,limit=cfg.limit}};
+  if(cfg.rules==null||cfg.rules.Count==0)cfg.rules=new(){new Rule{uid="default-v1",pool=cfg.active,min=cfg.min,max=cfg.max,limit=cfg.limit}};
   foreach(var rule in cfg.rules)if(rule.pool<0||rule.pool>=cfg.pools.Count){rule.pool=0;rule.on=false;}
+  for(int i=0;i<cfg.rules.Count;i++)
+   if(string.IsNullOrEmpty(cfg.rules[i].uid))cfg.rules[i].uid="legacy-"+i;
   edit=cfg.rules[0].pool;
   new Harmony("mh.pawngenetics").Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
   LongEventHandler.ExecuteWhenFinished(()=>{catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);Log.Message("[MH Genetics] Gene: "+catalog.Count);});
@@ -42,36 +44,11 @@ public partial class Entry:Mod {
  public override string SettingsCategory()=>"MH Pawn Genetics";
  static void After(Pawn pawn){
   if(cfg?.enabled!=true || catalog==null || pawn?.genes==null || !pawn.RaceProps.Humanlike)return;
-  var t=pawn.genes;
-  var assigned=new HashSet<GeneDef>();
-  foreach(var rule in cfg.rules){
-   if(!rule.Matches(t.Xenotype?.defName,pawn.kindDef?.defName,pawn.Faction?.def?.defName)||
-      rule.chance<=0||(rule.chance<100&&Rand.Range(0,100)>=rule.chance))continue;
-   bool Add(string id){
-    if(!catalog.TryGetValue(id,out var g))return false;
-    if(t.GenesListForReading.Any(a=>a.def==g)){assigned.Add(g);return false;}
-    if(g.prerequisite!=null&&!t.HasActiveGene(g.prerequisite))return false;
-    var conflicts=t.GenesListForReading.Where(a=>a.def.ConflictsWith(g)||g.ConflictsWith(a.def)).ToList();
-    if(conflicts.Any(a=>!rule.replace||assigned.Contains(a.def)||!t.Endogenes.Contains(a)||g.prerequisite==a.def||
-       t.GenesListForReading.Any(other=>other.def.prerequisite==a.def)))return false;
-    if(rule.limit&&t.GenesListForReading.Where(a=>a.Active&&!conflicts.Contains(a)).Sum(a=>a.def.biostatMet)+g.biostatMet < -5)return false;
-    try{
-     foreach(var a in conflicts)t.RemoveGene(a);
-     t.AddGene(g,false);
-     if(!t.Endogenes.Any(a=>a.def==g))return false;
-     assigned.Add(g);return true;
-    }finally{
-     if(!t.Endogenes.Any(a=>a.def==g))
-      foreach(var a in conflicts)if(!t.Endogenes.Any(b=>b.def==a.def))t.AddGene(a.def,false);
-    }
-   }
-   try{
-    var entries=cfg.pools[rule.pool].items;
-    Engine.Apply(entries.Where(i=>rule.mode!=1&&i.fixedGene).Select(i=>i.Choice()),
-     entries.Where(i=>rule.mode!=2&&!i.fixedGene&&catalog.ContainsKey(i.id)).Select(i=>i.Choice()),
-     rule.min,rule.max,n=>Rand.Range(0,n),Add);
-    if(cfg.debug)Log.Message("[MH Genetics] "+pawn.GetUniqueLoadID()+" · "+rule.name+" · "+t.Endogenes.Count);
-   }catch(Exception e){Log.ErrorOnce("[MH Genetics] "+e,18351179);}
-  }
+  try{
+   var history=Current.Game?.GetComponent<GeneticHistory>();
+   if(history==null)return;
+   var plan=Prepare(pawn,history,cfg.rules,false,null,n=>Rand.Range(0,n));
+   Commit(plan,history,false);
+  }catch(Exception e){Log.ErrorOnce("[MH Genetics] "+e,18351179);}
  }
 }

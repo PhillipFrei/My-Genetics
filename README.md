@@ -18,4 +18,12 @@ Unter Regeln globale Verteilung einschalten und pro Regel den Pool auswählen. D
 
 Genpools → Import / Export. MH 59 fügt den ursprünglichen Pool als Kopie hinzu. JSON per Zwischenablage oder über Config/MH_Pawn_Genetics/*.json austauschen. Fehlende defNames bleiben gespeichert. Zum Anzeigen mit dem Mauszeiger über die Statuszeile fahren. Import aktiviert keine Regel. Der Export enthält nur den Pool.
 
-Checks/TransferCheck.cs ist ein separater Test mit Mod- und Spielreferenzen. Manuelle Pawn-Bearbeitung folgt später.
+Checks/TransferCheck.cs ist ein separater Test mit Mod- und Spielreferenzen. 
+
+## Pawns und Historie
+
+Im geladenen Spiel unter Mod-Optionen → MH Pawn Genetics → Pawns eine aktive Regel, alle aktiven Regeln oder über Gensuche und Einzelgen ein Endogen wählen. Die automatische Verteilung muss dafür nicht eingeschaltet sein. Einzelgene ersetzen keine Gene und haben keine metabolische Grenze. Der Textfilter durchsucht Name, Xenotyp, Fraktion und PawnKind. Filterwechsel hebt die Auswahl auf. Welt-Pawns bei Bedarf zuschalten.
+
+Vorschau prüfen, dann anwenden. Die Vorschau würfelt einmal, Zurück verwirft den Entwurf. Auch Versuche ohne Treffer werden bei Bestätigung verbucht. Erneut anwenden erlaubt einen weiteren Versuch. Automatik und manuelle Regeln teilen sich die Kennung pro Pawn und Regel. Die Historie zeigt die letzten 1000 Versuche mit Spieltick, A/M, Regel und Genänderungen. Die Sperre bleibt auch für ältere Einträge erhalten. Frühere Versionen haben keine Historie. Vor allem bei Mod-Genen und Ersetzung erst an einer Spielstandkopie testen.
+
+Checks/HistoryCheck.cs separat mit Mod- und Spielreferenzen ausführen.
