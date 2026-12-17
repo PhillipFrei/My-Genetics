@@ -21,7 +21,7 @@ public partial class Entry {
  static string Origin(GeneDef g)=>g.modContentPack?.Name??"—";
  static string Category(GeneDef g)=>g.displayCategory?.label??"—";
  static bool Button(float x,float y,float w,string s)=>Widgets.ButtonText(new Rect(x,y,w,30),s);
- void SelectPool(int i){rows=null;edit=i;confirm=false;scroll=Vector2.zero;query=mod=category="";only=false;}
+ void SelectPool(int i){status="";rows=null;edit=i;confirm=false;scroll=Vector2.zero;query=mod=category="";only=false;}
  void Menu(IEnumerable<string> names,Action<int> choose){
   Find.WindowStack.Add(new FloatMenu(names.Select((n,i)=>new FloatMenuOption(n,()=>choose(i))).ToList()));
  }
@@ -37,21 +37,11 @@ public partial class Entry {
     if(tab==i)Widgets.DrawHighlight(r);
    }
    if(tab==1){Editor(w,area.height);return;}
+   if(tab==0){Rules(w,area.height);return;}
    var l=new Listing_Standard();l.Begin(new Rect(0,46,w,area.height-46));
-   if(tab==0){
-    l.CheckboxLabeled(T("Neue menschliche Pawns automatisch bearbeiten","Apply to newly generated humanlike pawns"),ref cfg.enabled);
-    if(l.ButtonText(T("Aktiver Pool · ","Active pool · ")+cfg.pools[cfg.active].name))
-     Menu(cfg.pools.Select(p=>p.name),i=>cfg.active=i);
-    l.Label(T("Zufällige Endogene · Minimum ","Random endogenes · Minimum ")+cfg.min);
-    int cap=Math.Max(10,Math.Max(cfg.max,cfg.pools[cfg.active].items.Count));
-    cfg.min=Mathf.RoundToInt(l.Slider(cfg.min,0,cap));
-    l.Label("Maximum "+cfg.max);
-    cfg.max=Math.Max(cfg.min,Mathf.RoundToInt(l.Slider(cfg.max,0,cap)));
-    l.Label(T("Feste Gene zählen zusätzlich. Konflikte und fehlende Voraussetzungen können die Anzahl reduzieren.","Fixed genes are additional. Conflicts and missing prerequisites may reduce the count."));
-   }else if(tab==2)l.Label(T("Die manuelle Bearbeitung vorhandener Pawns folgt in AP 09.","Manual editing of existing pawns is planned for AP 09."));
+   if(tab==2)l.Label(T("Die manuelle Bearbeitung vorhandener Pawns folgt in AP 09.","Manual editing of existing pawns is planned for AP 09."));
    else{
-    l.Label("MH Pawn Genetics 0.2.0 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
-    l.CheckboxLabeled(T("Metabolische Effizienz von mindestens −5 verlangen","Require metabolic efficiency of at least −5"),ref cfg.limit);
+    l.Label("MH Pawn Genetics 0.3.0 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
     l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    }
    l.End();
@@ -65,13 +55,18 @@ public partial class Entry {
   if(pools.Count>1&&Button(q*4,40,q,confirm?T("Wirklich?","Confirm?"):T("Löschen","Delete"))){
    if(!confirm)confirm=true;
    else{
-    if(edit==cfg.active){cfg.enabled=false;cfg.active=0;}
-    else if(edit<cfg.active)cfg.active--;
-    pools.RemoveAt(edit);SelectPool(cfg.active);return;
+    if(cfg.rules.Any(a=>a.pool==edit)){status=T("Pool ist einer Regel zugeordnet","Pool is assigned to a rule");confirm=false;return;}
+    foreach(var a in cfg.rules)if(a.pool>edit)a.pool--;
+    cfg.active=cfg.rules[0].pool;
+    pools.RemoveAt(edit);SelectPool(cfg.rules[0].pool);return;
    }
   }
   p.name=Widgets.TextField(new Rect(0,76,3*q-4,30),p.name);
-  if(Button(3*q,76,2*q,edit==cfg.active?T("Aktiver Pool","Active pool"):T("Als aktiv wählen","Set active")))cfg.active=edit;
+  if(Button(3*q,76,2*q,T("Import / Export","Import / Export")))Exchange(p);
+  var missing=p.items.Where(i=>!catalog.ContainsKey(i.id)).Select(i=>i.id).ToArray();
+  var info=new Rect(0,h-34,w,32);
+  Widgets.Label(info,T("Fehlend · ","Missing · ")+missing.Length+"   "+status);
+  TooltipHandler.TipRegion(info,status+"\n"+string.Join("\n",missing));
   Widgets.Label(new Rect(0,116,58,28),T("Suche","Search"));
   var search=Widgets.TextField(new Rect(58,114,2*q-62,30),query);
   if(search!=query){query=search;scroll.y=0;}
@@ -92,7 +87,7 @@ public partial class Entry {
   Widgets.Label(new Rect(x,151,b,30),T("Fest","Fixed"));
   Widgets.Label(new Rect(x+b,151,c,30),T("Gewicht","Weight"));
   Widgets.Label(new Rect(x+b+c,151,c,30),T("Chance %","Chance %"));
-  float height=Math.Max(30,h-185);
+  float height=Math.Max(30,h-221);
   Widgets.BeginScrollView(new Rect(0,182,w,height),ref scroll,new Rect(0,0,width,rows.Count*44));
   try{
    for(int k=Math.Max(0,(int)(scroll.y/44));k<Math.Min(rows.Count,(int)((scroll.y+height)/44)+2);k++){

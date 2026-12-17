@@ -12,4 +12,10 @@ Spielbibliotheken sind nicht enthalten. Ein Spieltest steht aus.
 
 Unter Mod-Optionen → MH Pawn Genetics → Genpools einen Pool anlegen, benennen und Gene markieren. Fest markierte Gene werden separat mit ihrer jeweiligen Chance geprüft. Für garantierte Gene 100 % einstellen. Das Gewicht steuert die relative Ziehung im Zufallspool. Die Chance gilt nach der Ziehung. Fehlgeschlagene Ziehungen können durch andere Gene ersetzt werden.
 
-Unter Regeln den aktiven Pool wählen und die Verteilung einschalten. Änderungen wirken auf neu generierte Pawns. Löschen des aktiven Pools schaltet die Verteilung aus. Manuelle Pawn-Bearbeitung und Import folgen später.
+Unter Regeln globale Verteilung einschalten und pro Regel den Pool auswählen. Die erste Regel übernimmt beim Update die bisherige Auswahl. Neue Regeln sind deaktiviert. Alle gesetzten Filter müssen passen. Reihenfolge von oben nach unten, feste Gene zuerst je Regel. Ersatz betrifft nur konkurrierende ursprüngliche Endogene. Er ist standardmäßig aus. Regeln mit Poolzuordnung vor dem Löschen des Pools ändern.
+
+## Import und Export
+
+Genpools → Import / Export. MH 59 fügt den ursprünglichen Pool als Kopie hinzu. JSON per Zwischenablage oder über Config/MH_Pawn_Genetics/*.json austauschen. Fehlende defNames bleiben gespeichert. Zum Anzeigen mit dem Mauszeiger über die Statuszeile fahren. Import aktiviert keine Regel. Der Export enthält nur den Pool.
+
+Checks/TransferCheck.cs ist ein separater Test mit Mod- und Spielreferenzen. Manuelle Pawn-Bearbeitung folgt später.
