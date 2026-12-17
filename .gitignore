@@ -1,0 +1,5 @@
+bin/
+obj/
+*.dll
+*.zip
+.DS_Store

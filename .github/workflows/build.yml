@@ -1,0 +1,28 @@
+name: Genetics
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project Tests -c Release
+  package:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: [self-hosted, macOS, ARM64]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - run: zip -qr MH_Pawn_Genetics.zip MH_Pawn_Genetics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MH_Pawn_Genetics
+          path: MH_Pawn_Genetics.zip
