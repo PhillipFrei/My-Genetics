@@ -36,7 +36,7 @@ public partial class Entry {
    }
    if(direct!=null){Add(direct.defName);continue;}
    var entries=cfg.pools[r.pool].items;
-   Engine.Apply(entries.Where(i=>r.mode!=1&&i.fixedGene).Select(i=>i.Choice()),
+   Engine.Apply(Engine.OrderFixed(entries.Where(i=>r.mode!=1&&i.fixedGene).Select(i=>i.Choice()),id=>catalog.GetValueOrDefault(id)?.prerequisite?.defName),
     entries.Where(i=>r.mode!=2&&!i.fixedGene&&catalog.ContainsKey(i.id)).Select(i=>i.Choice()),
     r.min,r.max,roll,Add);
   }

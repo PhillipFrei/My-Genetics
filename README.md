@@ -27,3 +27,9 @@ Im geladenen Spiel unter Mod-Optionen → MH Pawn Genetics → Pawns eine aktive
 Vorschau prüfen, dann anwenden. Die Vorschau würfelt einmal, Zurück verwirft den Entwurf. Auch Versuche ohne Treffer werden bei Bestätigung verbucht. Erneut anwenden erlaubt einen weiteren Versuch. Automatik und manuelle Regeln teilen sich die Kennung pro Pawn und Regel. Die Historie zeigt die letzten 1000 Versuche mit Spieltick, A/M, Regel und Genänderungen. Die Sperre bleibt auch für ältere Einträge erhalten. Frühere Versionen haben keine Historie. Vor allem bei Mod-Genen und Ersetzung erst an einer Spielstandkopie testen.
 
 Checks/HistoryCheck.cs separat mit Mod- und Spielreferenzen ausführen.
+
+## 0.4.1
+
+Bei gleichzeitig aktivem mh.randompawngenetics pausiert die Automatik. Das Framework allein löst diese Sperre nicht aus. Feste Gene im selben Pool werden nach ihren Voraussetzungen sortiert. Der Zufallspool verwendet einen Summenbaum. Der Test mit 20.000 abgelehnten Kandidaten prüft die Auswahl ohne Zurücklegen.
+
+Spieltest auf einer Kopie durchführen. Im Genpool MH 59 fehlende Einträge prüfen. Einen Pawn auswählen, Vorschau abbrechen und unveränderte Gene prüfen. Danach anwenden, speichern und neu laden. Dieselbe Regel ohne Wiederholung darf keine weitere Zuweisung auslösen. Auch mit deaktivierter Automatik muss die manuelle Auswahl funktionieren.

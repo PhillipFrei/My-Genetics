@@ -41,7 +41,7 @@ public partial class Entry {
    if(tab==2){Manual(w,area.height);return;}
    var l=new Listing_Standard();l.Begin(new Rect(0,46,w,area.height-46));
    {
-    l.Label("MH Pawn Genetics 0.4.0 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
+    l.Label("MH Pawn Genetics 0.4.1 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
     l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    }
    l.End();

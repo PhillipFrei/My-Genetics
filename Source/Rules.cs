@@ -29,7 +29,8 @@ public partial class Entry {
  }
  void Rules(float w,float h){
   var list=cfg.rules;var r=list[current];float q=w/6;
-  Widgets.CheckboxLabeled(new Rect(0,40,w,30),T("Automatische Verteilung für neue menschliche Pawns","Automatic distribution for new humanlike pawns"),ref cfg.enabled);
+  if(legacy)Widgets.Label(new Rect(0,40,w,34),T("Automatik pausiert. MH Random Pawn Genetics deaktivieren.","Automatic mode paused. Disable MH Random Pawn Genetics."));
+  else Widgets.CheckboxLabeled(new Rect(0,40,w,30),T("Automatische Verteilung für neue menschliche Pawns","Automatic distribution for new humanlike pawns"),ref cfg.enabled);
   if(Button(0,78,2*q-4,(current+1)+" · "+r.name+" ▾"))
    Menu(list.Select((a,i)=>(i+1)+" · "+a.name+(a.on?"":" (—)")),i=>{current=i;deleteRule=false;});
   if(Button(2*q,78,q-4,T("Neu","New"))){current=list.Count;list.Add(new Rule{name=T("Regel ","Rule ")+(current+1),on=false,pool=edit});deleteRule=false;return;}

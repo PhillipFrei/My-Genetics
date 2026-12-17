@@ -22,10 +22,13 @@ public class Options:ModSettings {
  }
 }
 public partial class Entry:Mod {
+ static bool legacy;
  static Options cfg;
  static Dictionary<string,GeneDef> catalog;
  static readonly Choice[] pool={new("WoundHealing_Fast",2),new("Immunity_Strong"),new("MoveSpeed_Quick"),new("Learning_Fast"),new("Mood_Optimist"),new("DarkVision"),new("StrongStomach"),new("Beauty_Pretty",1,50)};
  public Entry(ModContentPack pack):base(pack){
+  legacy=ModsConfig.IsActive("mh.randompawngenetics");
+  if(legacy)Log.Warning("[MH Genetics] MH Random Pawn Genetics active. Automatic distribution paused.");
   cfg=GetSettings<Options>();
   if(cfg.pools==null||cfg.pools.Count==0){
    var initial=new Pool{name="Standard",items=pool.Select(c=>new Item{id=c.Id,weight=c.Weight,chance=c.Chance}).ToList()};
@@ -43,7 +46,7 @@ public partial class Entry:Mod {
  }
  public override string SettingsCategory()=>"MH Pawn Genetics";
  static void After(Pawn pawn){
-  if(cfg?.enabled!=true || catalog==null || pawn?.genes==null || !pawn.RaceProps.Humanlike)return;
+  if(legacy || cfg?.enabled!=true || catalog==null || pawn?.genes==null || !pawn.RaceProps.Humanlike)return;
   try{
    var history=Current.Game?.GetComponent<GeneticHistory>();
    if(history==null)return;
