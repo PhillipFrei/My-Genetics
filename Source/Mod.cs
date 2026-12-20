@@ -22,7 +22,7 @@ public class Options:ModSettings {
  }
 }
 public partial class Entry:Mod {
- static bool legacy;
+ static bool legacy,framework;
  static Options cfg;
  static Dictionary<string,GeneDef> catalog;
  static HashSet<string> allowed;
@@ -33,7 +33,8 @@ public partial class Entry:Mod {
  }
  static readonly Choice[] pool={new("WoundHealing_Fast",2),new("Immunity_Strong"),new("MoveSpeed_Quick"),new("Learning_Fast"),new("Mood_Optimist"),new("DarkVision"),new("StrongStomach"),new("Beauty_Pretty",1,50)};
  public Entry(ModContentPack pack):base(pack){
-  legacy=ModsConfig.IsActive("mh.randompawngenetics");
+  legacy=ModsConfig.IsActive(CompatibilityPolicy.LegacyPackage);
+  framework=ModsConfig.IsActive(CompatibilityPolicy.FrameworkPackage);
   if(legacy)Log.Warning("[MH Genetics] MH Random Pawn Genetics active. Automatic distribution paused.");
   cfg=GetSettings<Options>();
   if(cfg.pools==null||cfg.pools.Count==0){
@@ -48,7 +49,7 @@ public partial class Entry:Mod {
    if(string.IsNullOrEmpty(cfg.rules[i].uid))cfg.rules[i].uid="legacy-"+i;
   edit=cfg.rules[0].pool;
   var harmony=new Harmony("mh.pawngenetics");
-  if(HistoryStore.Install(harmony))
+  if(HistoryStore.Install(harmony)&&CompatibilityMonitor.Install(harmony))
    harmony.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
   LongEventHandler.ExecuteWhenFinished(()=>{
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
@@ -58,10 +59,15 @@ public partial class Entry:Mod {
  }
  public override string SettingsCategory()=>"MH Pawn Genetics";
  static void After(Pawn pawn){
-  if(!HistoryStore.Ready||Scribe.mode!=LoadSaveMode.Inactive||legacy || cfg?.enabled!=true || catalog==null || pawn?.genes==null || !pawn.RaceProps.Humanlike)return;
+  if(!HistoryStore.Ready||!CompatibilityMonitor.Ready||catalog==null||allowed==null||pawn?.genes==null||!pawn.RaceProps.Humanlike||
+     !CompatibilityPolicy.AutoAllowed(legacy,cfg?.enabled==true,CompatibilityMonitor.Loading,PawnGenerator.IsBeingGenerated(pawn)))return;
   try{
    var history=HistoryStore.For(Current.Game);
    if(history==null||history.LoadFailed)return;
+   if(CompatibilityMonitor.HasPending(pawn)){
+    Log.WarningOnce("[MH Genetics] Skipping a pawn with a pending distributor gene. See Mod options / General.",18351180);
+    return;
+   }
    var plan=Prepare(pawn,history,cfg.rules,false,null,n=>Rand.Range(0,n));
    Commit(plan,history,false);
   }catch(Exception e){Log.ErrorOnce("[MH Genetics] "+e,18351179);}

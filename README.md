@@ -53,3 +53,17 @@ Bei Fehlern im Historienformat bleiben die Daten als Text zur Wiederherstellung 
 Wenn Version 0.4.0–0.4.2 verwendet wurde, zuerst mit 0.4.3 laden und erneut speichern. Eine Spielstandkopie ist für den Deinstallationstest empfohlen. Danach muss kein Klassenverweis auf MHGenetics.GeneticHistory mehr im Spielstand stehen. Die Genes bleiben von ihren jeweiligen Ursprungsmods abhängig. RimWorld kann wegen des veränderten Mod-Sets weiterhin eine allgemeine Warnung anzeigen. Wird ohne diesen Mod gespeichert, kann die Historie entfallen. Sie wird beim Reinstallieren nicht aus dem alten verwendeten Spielstand rekonstruiert.
 
 Tests/HistoryCodecCheck.cs prüft die reine Historienlogik. Checks/HistoryStorageCheck.cs prüft mit Spielreferenzen native Scribe-Schreibvorgänge, Lesen im LoadingVars-Modus, die Migration historischer Scribe-Listen und getrennte Spielstände. Der vollständige RimWorld-Ladevorgang einschließlich CrossRef- und PostLoadInit-Phasen sowie der tatsächliche Deinstallationstest müssen im Spiel geprüft werden (AP 12.5).
+
+## 0.4.4 – AP 12.3
+
+Unter Mod-Optionen → MH Pawn Genetics → Allgemein sind der Status von MH Random Pawn Genetics und Random Genetics Framework sowie eine manuelle Prüfung vorhandener Pawns verfügbar. Bei aktivem altem MH-Mod pausiert die Automatik. Random Genetics Framework darf unabhängig für andere Mods aktiv bleiben.
+
+Beim Laden prüft der Mod das bereits im Speicher befindliche XML auf das alte Platzhaltergen MH_RandomPawnGenes_3to5 und Framework-Klassen in Endogen- und Xenogen-Listen. Das Ergebnis des Lesetests und mögliche Warnungen erscheinen in den Mod-Optionen und im Player.log. Keine automatische Entfernung oder Veränderung von Platzhaltern erfolgt. Pawns mit solchen noch vorhandenen Verteilungsgenen werden bei automatischer und manueller Verteilung übersprungen; dabei wird kein Historienversuch verbucht. Die Prüfung live erfasster Pawns umfasst die vom Vanilla-PawnsFinder gelieferten Karten-, Welt-, temporären und toten Pawns. Eine Liste von bis zu 12 betroffenen Pawns steht in der Ergebnisanzeige.
+
+Der vollständige Game.LoadGame-Aufruf und jeder aktive Scribe-Vorgang blockieren die Automatik. Der GenerateGenes-Hook verlangt zusätzlich PawnGenerator.IsBeingGenerated. Wiederverwendete und bereits erzeugte Pawns werden nicht automatisch behandelt. Eine neue Regel oder manuelle Genverteilung kann weiterhin ausdrücklich angewendet werden.
+
+### Wechsel
+
+Den alten MH-Mod deaktivieren, die eigentlichen Gen-Mods beibehalten, den neuen MH Pawn Genetics aktivieren. Wenn im Spielstand noch alte Platzhalter-Referenzen festgestellt werden, eine unveränderte Sicherungskopie behalten und den Wechsel zunächst mit dem alten Mod und Framework prüfen. Das Framework selbst muss für diesen Mod nicht installiert sein. Bei normalen, bereits zugewiesenen Genen wird keine Migration oder Entfernung durchgeführt. Eine Warnung kann nicht garantieren, dass Vanilla fehlende Defs folgenlos lädt.
+
+Tests/CompatibilityPolicyCheck.cs prüft die Auswahlbedingungen und den reinen XML-Lesetest. Checks/CompatibilityRuntimeCheck.cs prüft tatsächliche Gene-Objekte, den Lade-Guard und die API-Verfügbarkeit, optional auch lokale Spielstanddateien, lesend. Der vollständige Spieltest bleibt offen.

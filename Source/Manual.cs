@@ -69,7 +69,7 @@ public partial class Entry {
     preview=null;again=false;selected.Clear();roster=null;pos=Vector2.zero;return;
    }
    var details=preview.SelectMany(p=>p.Steps.SelectMany(s=>s.Changes.Select(c=>p.Pawn.LabelShortCap+" · "+s.Name+" · "+
-    string.Join(" ",c.Remove.Select(a=>"−"+a.def.label))+" +"+c.Add.label)).DefaultIfEmpty(p.Pawn.LabelShortCap+" · "+(p.Steps.Count==0?T("Keine passende neue Regel","No new matching rule"):T("Keine Änderung · Versuch wird verbucht","No change · attempt will be recorded")))).ToList();
+    string.Join(" ",c.Remove.Select(a=>"−"+a.def.label))+" +"+c.Add.label)).DefaultIfEmpty(p.Pawn.LabelShortCap+" · "+(p.Pending?T("Platzhaltergen vorhanden – übersprungen","Pending distributor gene – skipped"):p.Steps.Count==0?T("Keine passende neue Regel","No new matching rule"):T("Keine Änderung · Versuch wird verbucht","No change · attempt will be recorded")))).ToList();
    Lines(w,84,h,details.Count,(i,r)=>{Widgets.Label(r,details[i].Truncate(r.width));TooltipHandler.TipRegion(r,details[i]);});
    return;
   }

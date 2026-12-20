@@ -5,6 +5,7 @@ namespace MHGenetics;
 // available, including those with their own permanent gene classes.
 public static class GenePolicy {
  static bool Same(string a,string b)=>string.Equals(a,b,StringComparison.OrdinalIgnoreCase);
+ public static bool IsLegacyPlaceholder(string id)=>Same(id,"MH_RandomPawnGenes_3to5");
  public static bool IsDistributionPackage(string packageId)=>
   Same(packageId,"mh.pawngenetics")||Same(packageId,"mh.randompawngenetics")||
   Same(packageId,"halicade.randomgeneticsfw");
@@ -18,6 +19,6 @@ public static class GenePolicy {
   return false;
  }
  public static bool IsAllowed(string defName,string packageId,Type geneClass)=>
-  !string.IsNullOrWhiteSpace(defName)&&!Same(defName,"MH_RandomPawnGenes_3to5")&&
+  !string.IsNullOrWhiteSpace(defName)&&!IsLegacyPlaceholder(defName)&&
   !IsDistributionPackage(packageId)&&!IsDistributionType(geneClass);
 }

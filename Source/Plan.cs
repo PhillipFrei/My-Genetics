@@ -7,10 +7,11 @@ namespace MHGenetics;
 public partial class Entry {
  record Change(GeneDef Add,List<Gene> Remove);
  record Step(string Key,string Name,List<Change> Changes);
- record Plan(Pawn Pawn,string Snapshot,List<Step> Steps);
+ record Plan(Pawn Pawn,string Snapshot,List<Step> Steps,bool Pending=false);
  static string Snapshot(Pawn p)=>string.Join("|",p.Faction?.GetUniqueLoadID(),p.kindDef?.defName,p.genes.Xenotype?.defName,
   string.Join(",",p.genes.GenesListForReading.Select(a=>a.GetUniqueLoadID()+":"+a.def.defName+":"+a.Active+":"+p.genes.Endogenes.Contains(a))));
  static Plan Prepare(Pawn p,GeneticHistory history,IEnumerable<Rule> rules,bool again,GeneDef direct,Func<int,int> roll){
+  if(CompatibilityMonitor.HasPending(p))return new Plan(p,"",new(),true);
   var t=p.genes;
   var plan=new Plan(p,Snapshot(p),new());
   var old=t.GenesListForReading.ToList();
@@ -44,7 +45,7 @@ public partial class Entry {
  }
  static int Commit(Plan plan,GeneticHistory history,bool manual){
   var p=plan.Pawn;
-  if(history.LoadFailed||p.Destroyed||p.genes==null||Snapshot(p)!=plan.Snapshot)return -1;
+  if(history.LoadFailed||plan.Pending||p.Destroyed||p.genes==null||CompatibilityMonitor.HasPending(p)||Snapshot(p)!=plan.Snapshot)return -1;
   var t=p.genes;int count=0;
   foreach(var s in plan.Steps){
    var actual=new List<string>();

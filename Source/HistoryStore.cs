@@ -25,6 +25,7 @@ public static class HistoryStore {
  public static void Expose(Game game){
   if(Scribe.mode==LoadSaveMode.LoadingVars){
    var root=Scribe.loader.curXmlParent;
+   CompatibilityMonitor.ReadSave(game,root);
    // The field is plain text written by Scribe. Read from the current XML
    // element to avoid cross-reference or parser registration during migration.
    string payload=root?[HistoryCodec.Tag]?.InnerText;
