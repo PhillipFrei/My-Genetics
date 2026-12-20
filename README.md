@@ -41,3 +41,15 @@ Vorhandene Gene werden als Endogene über RimWorld hinzugefügt. Der Mod liefert
 Biotech und die Mods, die tatsächlich die zugewiesenen Gene bereitstellen, müssen installiert bleiben. Die distributoreigene Historie ist weiterhin eine GameComponent. Deren Migration und ein realer Deinstallationstest gehören zu den noch offenen Arbeitspaketen AP 12.1 und AP 12.5.
 
 Tests/GenePolicyCheck.cs prüft die reine Filterlogik. Checks/GeneIndependenceCheck.cs prüft zusätzlich GeneDef-Objekte, importierte Pools und Assembly-Referenzen mit Spielreferenzen.
+
+## 0.4.3 – AP 12.1
+
+Die Historie wird nun als JSON-Text im XML-Feld `game/mhPawnGeneticsHistoryV1` des jeweiligen Spielstands gespeichert. Die eigene GameComponent wurde durch einen Laufzeitspeicher je Game-Instanz ersetzt. Die geprüfte RimWorld-1.7.5041-Methode Game.ExposeSmallComponents wird bei Save und Load benutzt. Beim Lesen wird ein vorhandener Historieneintrag aus 0.4.x vor dem normalen Komponenten-Ladevorgang aus dem bereits geladenen XML übernommen. Ausschließlich dieser Eintrag wird aus dem XML-DOM im Speicher entfernt.
+
+Bei Fehlern im Historienformat bleiben die Daten als Text zur Wiederherstellung erhalten. Für den betroffenen Spielstand wird die Verteilung pausiert. Automatische Verteilung findet nicht während eines Scribe-Ladevorgangs statt.
+
+### Update und Entfernung
+
+Wenn Version 0.4.0–0.4.2 verwendet wurde, zuerst mit 0.4.3 laden und erneut speichern. Eine Spielstandkopie ist für den Deinstallationstest empfohlen. Danach muss kein Klassenverweis auf MHGenetics.GeneticHistory mehr im Spielstand stehen. Die Genes bleiben von ihren jeweiligen Ursprungsmods abhängig. RimWorld kann wegen des veränderten Mod-Sets weiterhin eine allgemeine Warnung anzeigen. Wird ohne diesen Mod gespeichert, kann die Historie entfallen. Sie wird beim Reinstallieren nicht aus dem alten verwendeten Spielstand rekonstruiert.
+
+Tests/HistoryCodecCheck.cs prüft die reine Historienlogik. Checks/HistoryStorageCheck.cs prüft mit Spielreferenzen native Scribe-Schreibvorgänge, Lesen im LoadingVars-Modus, die Migration historischer Scribe-Listen und getrennte Spielstände. Der vollständige RimWorld-Ladevorgang einschließlich CrossRef- und PostLoadInit-Phasen sowie der tatsächliche Deinstallationstest müssen im Spiel geprüft werden (AP 12.5).

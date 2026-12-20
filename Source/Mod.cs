@@ -47,7 +47,9 @@ public partial class Entry:Mod {
   for(int i=0;i<cfg.rules.Count;i++)
    if(string.IsNullOrEmpty(cfg.rules[i].uid))cfg.rules[i].uid="legacy-"+i;
   edit=cfg.rules[0].pool;
-  new Harmony("mh.pawngenetics").Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
+  var harmony=new Harmony("mh.pawngenetics");
+  if(HistoryStore.Install(harmony))
+   harmony.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
   LongEventHandler.ExecuteWhenFinished(()=>{
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
    allowed=catalog.Values.Where(GeneEligibility.IsAllowed).Select(g=>g.defName).ToHashSet();
@@ -56,10 +58,10 @@ public partial class Entry:Mod {
  }
  public override string SettingsCategory()=>"MH Pawn Genetics";
  static void After(Pawn pawn){
-  if(legacy || cfg?.enabled!=true || catalog==null || pawn?.genes==null || !pawn.RaceProps.Humanlike)return;
+  if(!HistoryStore.Ready||Scribe.mode!=LoadSaveMode.Inactive||legacy || cfg?.enabled!=true || catalog==null || pawn?.genes==null || !pawn.RaceProps.Humanlike)return;
   try{
-   var history=Current.Game?.GetComponent<GeneticHistory>();
-   if(history==null)return;
+   var history=HistoryStore.For(Current.Game);
+   if(history==null||history.LoadFailed)return;
    var plan=Prepare(pawn,history,cfg.rules,false,null,n=>Rand.Range(0,n));
    Commit(plan,history,false);
   }catch(Exception e){Log.ErrorOnce("[MH Genetics] "+e,18351179);}

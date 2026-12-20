@@ -41,8 +41,13 @@ public partial class Entry {
    if(tab==2){Manual(w,area.height);return;}
    var l=new Listing_Standard();l.Begin(new Rect(0,46,w,area.height-46));
    {
-    l.Label("MH Pawn Genetics 0.4.2 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
+    l.Label("MH Pawn Genetics 0.4.3 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
     l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
+    var history=HistoryStore.For(Current.Game);
+    if(!HistoryStore.Ready||history?.LoadFailed==true)
+     l.Label(T("Historienfehler: Genverteilung pausiert.","History error: gene distribution paused."));
+    else
+     l.Label(T("Historie: einfache Spielstanddaten ohne eigene Spielkomponente.","History: plain save data without a custom game component."));
    }
    l.End();
   }finally{Widgets.EndGroup();}

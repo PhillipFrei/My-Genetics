@@ -36,8 +36,11 @@ public partial class Entry {
   }finally{Widgets.EndScrollView();}
  }
  void Manual(float w,float h){
-  if(Current.ProgramState!=ProgramState.Playing||Current.Game?.GetComponent<GeneticHistory>() is not GeneticHistory history){
+  if(Current.ProgramState!=ProgramState.Playing||HistoryStore.For(Current.Game) is not GeneticHistory history){
    Widgets.Label(new Rect(0,50,w,60),T("Bitte einen Spielstand laden.","Load a game first."));return;
+  }
+  if(!HistoryStore.Ready||history.LoadFailed){
+   Widgets.Label(new Rect(0,50,w,90),T("Verteilung pausiert: Historie konnte nicht sicher geladen werden.","Distribution paused: history could not be loaded safely."));return;
   }
   if(session!=history){ResetManual();session=history;}
   float q=w/4;

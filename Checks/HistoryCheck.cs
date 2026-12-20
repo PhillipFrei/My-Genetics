@@ -2,7 +2,7 @@ using System;
 using MHGenetics;
 class CheckHistory {
  static void Main(){
-  var a=new GeneticHistory(null);var b=new GeneticHistory(null);
+  var a=new GeneticHistory();var b=new GeneticHistory();
   var rule=new Rule();var key="pawn1/"+rule.uid;
   if(!a.Eligible(key,false))throw new Exception();
   a.Record(key,"initial");rule.name="new";

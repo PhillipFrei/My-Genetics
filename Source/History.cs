@@ -1,19 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using Verse;
 namespace MHGenetics;
-public sealed class GeneticHistory:GameComponent {
- public GeneticHistory(Game game){}
- public HashSet<string> done=new();
+// Runtime-only state. No inherited GameComponent or IExposable type.
+public sealed class GeneticHistory {
+ public HashSet<string> done=new(StringComparer.Ordinal);
  public List<string> log=new();
- public override void ExposeData(){
-  Scribe_Collections.Look(ref done,"mhGeneticsProcessed",LookMode.Value);
-  Scribe_Collections.Look(ref log,"mhGeneticsLog",LookMode.Value);
-  if(Scribe.mode==LoadSaveMode.PostLoadInit){done??=new();log??=new();}
- }
- public bool Eligible(string key,bool repeat)=>repeat||!done.Contains(key);
+ public bool LoadFailed {get;internal set;}
+ internal string UnreadPayload;
+ public bool Eligible(string key,bool repeat)=>!LoadFailed&&(repeat||!done.Contains(key));
  public void Record(string key,string line){
+  if(LoadFailed)return;
   done.Add(key);
   log.Add(line);
   if(log.Count>1000)log.RemoveRange(0,log.Count-1000);

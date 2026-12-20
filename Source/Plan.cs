@@ -44,7 +44,7 @@ public partial class Entry {
  }
  static int Commit(Plan plan,GeneticHistory history,bool manual){
   var p=plan.Pawn;
-  if(p.Destroyed||p.genes==null||Snapshot(p)!=plan.Snapshot)return -1;
+  if(history.LoadFailed||p.Destroyed||p.genes==null||Snapshot(p)!=plan.Snapshot)return -1;
   var t=p.genes;int count=0;
   foreach(var s in plan.Steps){
    var actual=new List<string>();
