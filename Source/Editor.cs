@@ -26,7 +26,7 @@ public partial class Entry {
   Find.WindowStack.Add(new FloatMenu(names.Select((n,i)=>new FloatMenuOption(n,()=>choose(i))).ToList()));
  }
  public override void DoSettingsWindowContents(Rect area){
-  if(catalog==null){Widgets.Label(area,T("Lade Gene…","Loading genes…"));return;}
+  if(catalog==null||allowed==null){Widgets.Label(area,T("Lade Gene…","Loading genes…"));return;}
   Widgets.BeginGroup(area);
   try{
    float w=area.width;
@@ -41,7 +41,7 @@ public partial class Entry {
    if(tab==2){Manual(w,area.height);return;}
    var l=new Listing_Standard();l.Begin(new Rect(0,46,w,area.height-46));
    {
-    l.Label("MH Pawn Genetics 0.4.1 · "+catalog.Count+T(" geladene Gene"," loaded genes"));
+    l.Label("MH Pawn Genetics 0.4.2 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
     l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    }
    l.End();
@@ -64,9 +64,10 @@ public partial class Entry {
   p.name=Widgets.TextField(new Rect(0,76,3*q-4,30),p.name);
   if(Button(3*q,76,2*q,T("Import / Export","Import / Export")))Exchange(p);
   var missing=p.items.Where(i=>!catalog.ContainsKey(i.id)).Select(i=>i.id).ToArray();
+  var blocked=p.items.Where(i=>catalog.ContainsKey(i.id)&&!allowed.Contains(i.id)).Select(i=>i.id).ToArray();
   var info=new Rect(0,h-34,w,32);
-  Widgets.Label(info,T("Fehlend · ","Missing · ")+missing.Length+"   "+status);
-  TooltipHandler.TipRegion(info,status+"\n"+string.Join("\n",missing));
+  Widgets.Label(info,T("Fehlend · ","Missing · ")+missing.Length+T(" · Gesperrt "," · Blocked ")+blocked.Length+"   "+status);
+  TooltipHandler.TipRegion(info,status+"\n"+T("Fehlend: ","Missing: ")+string.Join(", ",missing)+"\n"+T("Gesperrt: ","Blocked: ")+string.Join(", ",blocked));
   Widgets.Label(new Rect(0,116,58,28),T("Suche","Search"));
   var search=Widgets.TextField(new Rect(58,114,2*q-62,30),query);
   if(search!=query){query=search;scroll.y=0;}
@@ -78,7 +79,7 @@ public partial class Entry {
   var key=(edit,query,mod,category,only,only?p.items.Count:0);
   if(rows==null||key!=last){
    last=key;
-   rows=catalog.Values.Where(g=>(!only||selected.ContainsKey(g.defName))&&(mod==""||Origin(g)==mod)&&(category==""||Category(g)==category)
+   rows=catalog.Values.Where(g=>(IsAllowed(g)||selected.ContainsKey(g.defName))&&(!only||selected.ContainsKey(g.defName))&&(mod==""||Origin(g)==mod)&&(category==""||Category(g)==category)
    &&((g.label??"").Contains(query,StringComparison.OrdinalIgnoreCase)||g.defName.Contains(query,StringComparison.OrdinalIgnoreCase)))
    .OrderBy(g=>g.label).ToList();
   }
@@ -95,6 +96,12 @@ public partial class Entry {
     if(k%2==0)Widgets.DrawLightHighlight(new Rect(0,y,width,43));
     var r=new Rect(0,y,x-4,43);
     selected.TryGetValue(g.defName,out var item);
+    if(!IsAllowed(g)){
+     Widgets.Label(new Rect(5,y+2,width*.60f,42),T("Gesperrt · ","Blocked · ")+(g.label??g.defName));
+     TooltipHandler.TipRegion(r,g.defName+" · "+T("Gen eines Verteilungsmods. Wird nie hinzugefügt.","Distributor gene. Never added."));
+     if(item!=null&&Button(width*.65f,y+4,width*.34f,T("Entfernen","Remove"))){p.items.Remove(item);rows=null;return;}
+     continue;
+    }
     bool on=item!=null;
     Widgets.Checkbox(2,y+9,ref on);
     if(g.Icon!=null)Widgets.DrawTextureFitted(new Rect(32,y+5,32,32),g.Icon,1);
@@ -109,7 +116,7 @@ public partial class Entry {
   }finally{Widgets.EndScrollView();}
  }
  void Filter(Func<GeneDef,string> key,Action<string> set){
-  var names=catalog.Values.Select(key).Distinct().OrderBy(v=>v).ToList();
+  var names=catalog.Values.Where(IsAllowed).Select(key).Distinct().OrderBy(v=>v).ToList();
   Menu(names.Prepend(T("Alle","All")),i=>{set(i==0?"":names[i-1]);scroll.y=0;});
  }
  static int Adjust(float x,float y,float w,int value,int min){

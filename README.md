@@ -33,3 +33,11 @@ Checks/HistoryCheck.cs separat mit Mod- und Spielreferenzen ausführen.
 Bei gleichzeitig aktivem mh.randompawngenetics pausiert die Automatik. Das Framework allein löst diese Sperre nicht aus. Feste Gene im selben Pool werden nach ihren Voraussetzungen sortiert. Der Zufallspool verwendet einen Summenbaum. Der Test mit 20.000 abgelehnten Kandidaten prüft die Auswahl ohne Zurücklegen.
 
 Spieltest auf einer Kopie durchführen. Im Genpool MH 59 fehlende Einträge prüfen. Einen Pawn auswählen, Vorschau abbrechen und unveränderte Gene prüfen. Danach anwenden, speichern und neu laden. Dieselbe Regel ohne Wiederholung darf keine weitere Zuweisung auslösen. Auch mit deaktivierter Automatik muss die manuelle Auswahl funktionieren.
+
+## 0.4.2 – AP 12.2
+
+Vorhandene Gene werden als Endogene über RimWorld hinzugefügt. Der Mod liefert keine eigenen Gene, Xenotypdefinitionen oder Pawn-Komponenten. Das temporäre MH_RandomPawnGenes_3to5 und Gendefinitionen der Verteilungsmods sind gesperrt. Ebenso werden Gene mit deren Gene-Klassen, abgeleiteten Klassen oder Mod-Erweiterungen ausgeschlossen. Bei importierten Pools bleiben gesperrte Einträge sichtbar und können entfernt werden. Die Verteilungslogik prüft alle Zugriffswege. Konflikt-Ersatz verändert keine gesperrten Platzhalter. Bereits bestehende Pawns werden dabei nicht bereinigt.
+
+Biotech und die Mods, die tatsächlich die zugewiesenen Gene bereitstellen, müssen installiert bleiben. Die distributoreigene Historie ist weiterhin eine GameComponent. Deren Migration und ein realer Deinstallationstest gehören zu den noch offenen Arbeitspaketen AP 12.1 und AP 12.5.
+
+Tests/GenePolicyCheck.cs prüft die reine Filterlogik. Checks/GeneIndependenceCheck.cs prüft zusätzlich GeneDef-Objekte, importierte Pools und Assembly-Referenzen mit Spielreferenzen.

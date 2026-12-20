@@ -23,12 +23,12 @@ public partial class Entry {
    plan.Steps.Add(step);
    if(r.chance<=0||(r.chance<100&&roll(100)>=r.chance))continue;
    bool Add(string id){
-    if(!catalog.TryGetValue(id,out var g))return false;
+    if(!TryAllowed(id,out var g))return false;
     if(old.Any(a=>a.def==g)){protect.Add(g);return false;}
     if(added.Contains(g)||added.Any(a=>a.ConflictsWith(g)||g.ConflictsWith(a)))return false;
     if(g.prerequisite!=null&&!added.Contains(g.prerequisite)&&!old.Any(a=>a.def==g.prerequisite&&a.Active))return false;
     var conflicts=old.Where(a=>a.def.ConflictsWith(g)||g.ConflictsWith(a.def)).ToList();
-    if(conflicts.Any(a=>!r.replace||protect.Contains(a.def)||!t.Endogenes.Contains(a)||g.prerequisite==a.def||
+    if(conflicts.Any(a=>!IsAllowed(a.def)||!r.replace||protect.Contains(a.def)||!t.Endogenes.Contains(a)||g.prerequisite==a.def||
        added.Any(b=>b.prerequisite==a.def)||old.Any(b=>b.def.prerequisite==a.def)))return false;
     if(r.limit&&old.Where(a=>a.Active&&!conflicts.Contains(a)).Sum(a=>a.def.biostatMet)+added.Sum(a=>a.biostatMet)+g.biostatMet < -5)return false;
     foreach(var a in conflicts)old.Remove(a);
@@ -36,8 +36,8 @@ public partial class Entry {
    }
    if(direct!=null){Add(direct.defName);continue;}
    var entries=cfg.pools[r.pool].items;
-   Engine.Apply(Engine.OrderFixed(entries.Where(i=>r.mode!=1&&i.fixedGene).Select(i=>i.Choice()),id=>catalog.GetValueOrDefault(id)?.prerequisite?.defName),
-    entries.Where(i=>r.mode!=2&&!i.fixedGene&&catalog.ContainsKey(i.id)).Select(i=>i.Choice()),
+   Engine.Apply(Engine.OrderFixed(entries.Where(i=>r.mode!=1&&i.fixedGene&&allowed.Contains(i.id)).Select(i=>i.Choice()),id=>catalog.GetValueOrDefault(id)?.prerequisite?.defName),
+    entries.Where(i=>r.mode!=2&&!i.fixedGene&&allowed.Contains(i.id)).Select(i=>i.Choice()),
     r.min,r.max,roll,Add);
   }
   return plan;
@@ -51,8 +51,9 @@ public partial class Entry {
    try{
     foreach(var c in s.Changes){
      var g=c.Add;
-     if(t.GenesListForReading.Any(a=>a.def==g||(!c.Remove.Contains(a)&&(a.def.ConflictsWith(g)||g.ConflictsWith(a.def))))||
-        c.Remove.Any(a=>!t.Endogenes.Contains(a))||g.prerequisite!=null&&!t.HasActiveGene(g.prerequisite))continue;
+     if(!TryAllowed(g.defName,out var verified)||!ReferenceEquals(verified,g)||
+        !GeneEligibility.IsAllowed(g)||t.GenesListForReading.Any(a=>a.def==g||(!c.Remove.Contains(a)&&(a.def.ConflictsWith(g)||g.ConflictsWith(a.def))))||
+        c.Remove.Any(a=>!IsAllowed(a.def)||!t.Endogenes.Contains(a))||g.prerequisite!=null&&!t.HasActiveGene(g.prerequisite))continue;
      try{
       foreach(var a in c.Remove)t.RemoveGene(a);
       t.AddGene(g,false);

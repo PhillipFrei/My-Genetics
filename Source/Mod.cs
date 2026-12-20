@@ -25,6 +25,12 @@ public partial class Entry:Mod {
  static bool legacy;
  static Options cfg;
  static Dictionary<string,GeneDef> catalog;
+ static HashSet<string> allowed;
+ static bool IsAllowed(GeneDef gene)=>gene!=null&&allowed!=null&&allowed.Contains(gene.defName);
+ static bool TryAllowed(string id,out GeneDef gene){
+  gene=null;
+  return id!=null&&allowed!=null&&allowed.Contains(id)&&catalog.TryGetValue(id,out gene);
+ }
  static readonly Choice[] pool={new("WoundHealing_Fast",2),new("Immunity_Strong"),new("MoveSpeed_Quick"),new("Learning_Fast"),new("Mood_Optimist"),new("DarkVision"),new("StrongStomach"),new("Beauty_Pretty",1,50)};
  public Entry(ModContentPack pack):base(pack){
   legacy=ModsConfig.IsActive("mh.randompawngenetics");
@@ -42,7 +48,11 @@ public partial class Entry:Mod {
    if(string.IsNullOrEmpty(cfg.rules[i].uid))cfg.rules[i].uid="legacy-"+i;
   edit=cfg.rules[0].pool;
   new Harmony("mh.pawngenetics").Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
-  LongEventHandler.ExecuteWhenFinished(()=>{catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);Log.Message("[MH Genetics] Gene: "+catalog.Count);});
+  LongEventHandler.ExecuteWhenFinished(()=>{
+   catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
+   allowed=catalog.Values.Where(GeneEligibility.IsAllowed).Select(g=>g.defName).ToHashSet();
+   Log.Message("[MH Genetics] Genes: "+allowed.Count+" eligible, "+(catalog.Count-allowed.Count)+" excluded distributor definitions.");
+  });
  }
  public override string SettingsCategory()=>"MH Pawn Genetics";
  static void After(Pawn pawn){

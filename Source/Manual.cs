@@ -75,7 +75,7 @@ public partial class Entry {
    Menu(active.Select(a=>a.name).Prepend(T("Alle aktiven Regeln","All enabled rules")),i=>{specific=i==0?null:active[i-1];directGene=null;});
   }
   if(Button(2*q,42,q-4,T("Einzelgen","Single gene"))){
-   var genes=catalog.Values.Where(g=>(g.label??"").Contains(geneQuery,StringComparison.OrdinalIgnoreCase)||g.defName.Contains(geneQuery,StringComparison.OrdinalIgnoreCase)).OrderBy(g=>g.label).ToList();
+   var genes=catalog.Values.Where(g=>IsAllowed(g)&&((g.label??"").Contains(geneQuery,StringComparison.OrdinalIgnoreCase)||g.defName.Contains(geneQuery,StringComparison.OrdinalIgnoreCase))).OrderBy(g=>g.label).ToList();
    if(genes.Count==0)result=T("Kein Treffer","No match");
    else Menu(genes.Select(g=>g.label+" · "+g.defName),i=>{directGene=genes[i];specific=null;});
   }
