@@ -14,7 +14,8 @@ public static class CompatibilityMonitor {
   public bool Failed;
  }
  static readonly ConditionalWeakTable<Game,Saved> scans=new();
- static int loading;
+ static int loading,loadGeneration;
+ public static int LoadGeneration=>Volatile.Read(ref loadGeneration);
  public static bool Ready {get;private set;}
  public static bool Loading=>Volatile.Read(ref loading)>0||Scribe.mode!=LoadSaveMode.Inactive;
  public static bool Install(Harmony harmony){
@@ -30,7 +31,7 @@ public static class CompatibilityMonitor {
    return false;
   }
  }
- static void BeginLoad(out bool __state){Interlocked.Increment(ref loading);__state=true;}
+ static void BeginLoad(out bool __state){Interlocked.Increment(ref loading);Interlocked.Increment(ref loadGeneration);UninstallSaveWatch.Flow.Reset();__state=true;}
  static Exception EndLoad(Exception __exception,bool __state){
   if(__state)Interlocked.Decrement(ref loading);
   return __exception;

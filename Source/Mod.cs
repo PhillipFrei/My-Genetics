@@ -54,6 +54,7 @@ public partial class Entry:Mod {
   var harmony=new Harmony("mh.pawngenetics");
   if(HistoryStore.Install(harmony)&&CompatibilityMonitor.Install(harmony))
    harmony.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
+  UninstallSaveWatch.Install(harmony);
   LongEventHandler.ExecuteWhenFinished(()=>{
    OwnDefinitionCatalog.Initialize(pack);
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);

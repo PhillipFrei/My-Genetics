@@ -40,6 +40,7 @@ public static class HistoryStore {
   }else if(Scribe.mode==LoadSaveMode.Saving){
    string payload=OmitOnSave?null:HistoryCodec.Encode(For(game));
    Scribe_Values.Look(ref payload,HistoryCodec.Tag,null);
+   if(OmitOnSave)UninstallSaveWatch.Flow.MarkOmitted(game);
   }
  }
 }

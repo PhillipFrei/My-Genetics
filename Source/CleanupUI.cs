@@ -8,15 +8,13 @@ public partial class Entry {
  Game cleanupGame;
  string cleanupStatus;
  bool cleanupFailed;
- bool CleanupReady=>cfg.uninstallPrepared&&HistoryStore.Ready&&CompatibilityMonitor.Ready&&!CompatibilityMonitor.Loading&&Current.ProgramState==ProgramState.Playing&&Current.Game!=null;
+ int cleanupLoadGeneration=-1;
+ bool CleanupReady=>backupConfirmed&&!cleanupFailed&&cleanupLoadGeneration==CompatibilityMonitor.LoadGeneration&&ReferenceEquals(cleanupGame,Current.Game)&&cfg.uninstallPrepared&&HistoryStore.Ready&&CompatibilityMonitor.Ready&&!CompatibilityMonitor.Loading&&Current.ProgramState==ProgramState.Playing&&Current.Game!=null;
  CleanupPlan BuildCleanup()=>NativeCleanup.Build(Current.Game,OwnDefinitionCatalog.CurrentPack,OwnDefinitionCatalog.Current);
  void ClearCleanupPreview(){cleanupPreview=null;if(!cleanupFailed)cleanupStatus=null;}
  void DrawCleanupOptions(Listing_Standard l){
-  if(!ReferenceEquals(cleanupGame,Current.Game)){
-   cleanupGame=Current.Game;cleanupFailed=false;ClearCleanupPreview();
-  }
   l.Gap();
-  l.Label(T("Bereinigung eigener Gene und Effekte","Clean up own genes and effects"));
+  l.Label(T("2. Eigene Inhalte analysieren und bereinigen","2. Analyze and clean up own content"));
   l.Label(T("Beendet unterstützte eigene Fähigkeiten und temporäre Effekte vor der Genbereinigung. Original- und Fremdinhalte sowie unbekannte Spezialeffekte werden nicht gezielt entfernt.",
             "Stops supported own abilities and temporary effects before gene cleanup. Vanilla, external and unknown special effects are not targeted."));
   if(cleanupStatus!=null)l.Label(cleanupStatus);
@@ -28,7 +26,7 @@ public partial class Entry {
    l.Label(T("Spielstand laden, Sicherung erstellen und Deinstallation vorbereiten.","Load a save, make a backup and prepare uninstall."));return;
   }
   if(l.ButtonText(T("Bereinigung analysieren (nur Vorschau)","Analyze cleanup (preview only)"))){
-   cleanupPreview=BuildCleanup();cleanupStatus=null;
+   InvalidateRemovalEvidence();cleanupPreview=BuildCleanup();cleanupStatus=null;
   }
   var preview=cleanupPreview;
   if(preview==null)return;
@@ -43,24 +41,24 @@ public partial class Entry {
   }
   if(!preview.CanApply){l.Label(T("Keine bereinigbaren eigenen Einträge gefunden. Dateiprüfung bleibt erforderlich.","No eligible own entries found. File audit is still required."));return;}
   if(l.ButtonText(T("Eigene Gene und Effekte bereinigen …","Clean up own genes and effects …"))){
-   Game game=Current.Game;
+   Game game=Current.Game;int generation=CompatibilityMonitor.LoadGeneration;
    AskRemoval(T("Unveränderte Sicherung vorhanden? "+preview.Count+" eigene Aufträge, Fähigkeiten, Effekte oder Gene werden beendet/entfernt. Native Folgewirkungen sind möglich. Fremdinhalte werden nicht gezielt entfernt. Keine automatische Speicherung oder Rückgängig-Funktion. Fortfahren?",
                 "Unchanged backup available? "+preview.Count+" own jobs, abilities, effects or genes will be stopped/removed. Native side effects are possible. External content is not targeted. No automatic save or undo. Continue?"),()=>{
-    if(!CleanupReady||!ReferenceEquals(Current.Game,game)){
+    if(!CleanupReady||!ReferenceEquals(Current.Game,game)||generation!=CompatibilityMonitor.LoadGeneration){
      ClearCleanupPreview();cleanupStatus=T("Spielzustand geändert. Neue Vorschau erforderlich.","Game state changed. New preview required.");return;
     }
+    InvalidateRemovalEvidence();
     var fresh=BuildCleanup();
     if(!preview.Matches(fresh)){
      cleanupPreview=fresh;cleanupStatus=T("Vorschau inzwischen geändert. Bitte erneut prüfen.","Preview has changed. Review it again.");return;
     }
-    removalReport=null;removalFile=null;removalError=null;
     try{
      int removed=preview.Apply(fresh);
      cleanupPreview=BuildCleanup();
      cleanupStatus=T("Entfernte Einträge: ","Removed entries: ")+removed+
       T(". Neue Datei manuell speichern und prüfen; keine Deinstallationsfreigabe durch diesen Schritt.",". Save a new file manually and audit it; this step does not certify removal.");
     }catch(Exception e){
-     cleanupFailed=true;cleanupPreview=null;
+     InvalidateRemovalEvidence();cleanupFailed=true;cleanupPreview=null;
      cleanupStatus=T("Fehler bei der Bereinigung. Möglicherweise teilweise ausgeführt. Details im Player.log.","Cleanup failed and may be partial. See Player.log.");
      Log.Error("[MH Genetics] Cleanup stopped; reload backup without saving. "+e);
     }
