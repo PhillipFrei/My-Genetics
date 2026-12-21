@@ -67,3 +67,17 @@ Der vollständige Game.LoadGame-Aufruf und jeder aktive Scribe-Vorgang blockiere
 Den alten MH-Mod deaktivieren, die eigentlichen Gen-Mods beibehalten, den neuen MH Pawn Genetics aktivieren. Wenn im Spielstand noch alte Platzhalter-Referenzen festgestellt werden, eine unveränderte Sicherungskopie behalten und den Wechsel zunächst mit dem alten Mod und Framework prüfen. Das Framework selbst muss für diesen Mod nicht installiert sein. Bei normalen, bereits zugewiesenen Genen wird keine Migration oder Entfernung durchgeführt. Eine Warnung kann nicht garantieren, dass Vanilla fehlende Defs folgenlos lädt.
 
 Tests/CompatibilityPolicyCheck.cs prüft die Auswahlbedingungen und den reinen XML-Lesetest. Checks/CompatibilityRuntimeCheck.cs prüft tatsächliche Gene-Objekte, den Lade-Guard und die API-Verfügbarkeit, optional auch lokale Spielstanddateien, lesend. Der vollständige Spieltest bleibt offen.
+
+
+## 0.4.5 – AP 12.4
+
+Mod-Optionen → MH Pawn Genetics → Allgemein → Deinstallation vorbereiten. Nach Bestätigung werden automatische und manuelle Verteilung gesperrt. Der Modus wird in den ModSettings gespeichert. Solange er aktiv ist, lassen sämtliche neu geschriebenen Spielstanddateien das MH-Historienfeld aus. Die bisherige Laufzeithistorie wird dadurch nicht gelöscht. Beim Aufheben bleibt die Automatik ausgeschaltet; zuvor gespeicherte Dateien werden nicht geändert. Die Historie des laufenden Spiels kann alternativ ausdrücklich zurückgesetzt werden; dies schaltet die Automatik ebenfalls aus.
+
+1. Unveränderten Sicherungsstand behalten. Deinstallation vorbereiten.
+2. Spiel selbst unter neuem Namen speichern.
+3. Unter Allgemein → Gespeicherte Spielstanddatei prüfen die neue Datei auswählen. Die Prüfung ist lesend. Eigene MH-Klassenverweise und Historienfelder müssen beide null sein. Ein Eintrag in der normalen Modliste des Saves darf noch vorhanden sein. Hinweise auf alte Verteilermods sind unabhängig zu prüfen.
+4. MH Pawn Genetics deaktivieren, neu starten und den neu gespeicherten Stand laden. Biotech und alle Mods, welche die verteilten Gene definieren, installiert lassen.
+
+Die Prüfung bearbeitet keine Spielstanddateien, Pawns oder Gene. Sie gilt nur für die gewählte Dateiversion, nicht für das gesamte Ladeverhalten aller Mods. Nicht nach dem Speichern die alte Datei prüfen. Nach erneuter Speicherung erneut prüfen. Kein automatischer Save oder Mod-Deaktivierung; beides erfolgt bewusst durch den Spieler.
+
+Tests/UninstallAuditCheck.cs prüft die reine XML-Leseprüfung einschließlich Abweisung von DTDs. Checks/UninstallRuntimeCheck.cs prüft native Scribe-Schreibvorgänge (normal, vorbereitet, aufgehoben, zurückgesetzt), LoadingVars ohne Historie, die Trennung von Spielinstanzen und das Schreiben des Modus in den Einstellungen. Der vollständige Ingame-Test des Neustarts ohne Mod bleibt AP 12.5.

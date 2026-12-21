@@ -36,6 +36,9 @@ public partial class Entry {
   }finally{Widgets.EndScrollView();}
  }
  void Manual(float w,float h){
+  if(cfg.uninstallPrepared){
+   Widgets.Label(new Rect(0,50,w,90),T("Deinstallation vorbereitet. Manuelle Verteilung pausiert. Unter Allgemein aufheben.","Uninstall prepared. Manual distribution paused. Cancel under General."));return;
+  }
   if(Current.ProgramState!=ProgramState.Playing||HistoryStore.For(Current.Game) is not GeneticHistory history){
    Widgets.Label(new Rect(0,50,w,60),T("Bitte einen Spielstand laden.","Load a game first."));return;
   }

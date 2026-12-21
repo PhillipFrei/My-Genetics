@@ -7,12 +7,13 @@ using RimWorld;
 using UnityEngine;
 namespace MHGenetics;
 public class Options:ModSettings {
- public bool enabled,limit,robust,debug;
+ public bool enabled,limit,robust,debug,uninstallPrepared;
  public List<Pool> pools;
  public List<Rule> rules;
  public int active;
  public int min=3,max=5;
  public override void ExposeData(){
+  Scribe_Values.Look(ref uninstallPrepared,"uninstallPrepared");
   Scribe_Values.Look(ref enabled,"enabled"); Scribe_Values.Look(ref limit,"limit");
   Scribe_Values.Look(ref robust,"robust"); Scribe_Values.Look(ref debug,"debug");
   Scribe_Collections.Look(ref pools,"pools",LookMode.Deep);
@@ -37,6 +38,8 @@ public partial class Entry:Mod {
   framework=ModsConfig.IsActive(CompatibilityPolicy.FrameworkPackage);
   if(legacy)Log.Warning("[MH Genetics] MH Random Pawn Genetics active. Automatic distribution paused.");
   cfg=GetSettings<Options>();
+  HistoryStore.OmitOnSave=cfg.uninstallPrepared;
+  if(cfg.uninstallPrepared)cfg.enabled=false;
   if(cfg.pools==null||cfg.pools.Count==0){
    var initial=new Pool{name="Standard",items=pool.Select(c=>new Item{id=c.Id,weight=c.Weight,chance=c.Chance}).ToList()};
    if(cfg.robust)initial.items.Add(new Item{id="Robust",fixedGene=true});
@@ -59,7 +62,7 @@ public partial class Entry:Mod {
  }
  public override string SettingsCategory()=>"MH Pawn Genetics";
  static void After(Pawn pawn){
-  if(!HistoryStore.Ready||!CompatibilityMonitor.Ready||catalog==null||allowed==null||pawn?.genes==null||!pawn.RaceProps.Humanlike||
+  if(cfg==null||cfg.uninstallPrepared||!HistoryStore.Ready||!CompatibilityMonitor.Ready||catalog==null||allowed==null||pawn?.genes==null||!pawn.RaceProps.Humanlike||
      !CompatibilityPolicy.AutoAllowed(legacy,cfg?.enabled==true,CompatibilityMonitor.Loading,PawnGenerator.IsBeingGenerated(pawn)))return;
   try{
    var history=HistoryStore.For(Current.Game);

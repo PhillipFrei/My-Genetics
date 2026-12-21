@@ -6,6 +6,10 @@ namespace MHGenetics;
 public static class HistoryStore {
  static readonly ConditionalWeakTable<Game,GeneticHistory> histories=new();
  public static bool Ready {get;private set;}
+ public static bool OmitOnSave {get;set;}
+ public static void Reset(Game game){
+  if(game!=null)histories.Remove(game);
+ }
  public static GeneticHistory For(Game game)=>game==null?null:histories.GetValue(game,_=>new GeneticHistory());
  public static bool Install(Harmony harmony){
   try{
@@ -34,7 +38,7 @@ public static class HistoryStore {
    if(migrated>0)Log.Message("[MH Genetics] Migrated "+migrated+" legacy history component(s) to plain save data.");
    if(state.LoadFailed)Log.Warning("[MH Genetics] History could not be decoded. Data retained; distribution disabled for this save.");
   }else if(Scribe.mode==LoadSaveMode.Saving){
-   string payload=HistoryCodec.Encode(For(game));
+   string payload=OmitOnSave?null:HistoryCodec.Encode(For(game));
    Scribe_Values.Look(ref payload,HistoryCodec.Tag,null);
   }
  }

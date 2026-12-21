@@ -4,6 +4,7 @@ using UnityEngine;
 namespace MHGenetics;
 public partial class Entry {
  Vector2 compatibilityScroll;
+ float generalContentHeight=1320;
  GeneticHistory reportHistory;
  CompatibilityMonitor.LiveReport liveReport;
  bool scanFailed;
@@ -13,15 +14,17 @@ public partial class Entry {
    reportHistory=history;liveReport=null;scanFailed=false;
   }
   float height=Math.Max(30,h-46);
-  float contentHeight=Math.Max(height,620+(liveReport?.Examples.Length??0)*30);
+  float contentHeight=Math.Max(height,generalContentHeight);
   Widgets.BeginScrollView(new Rect(0,46,w,height),ref compatibilityScroll,new Rect(0,0,w-22,contentHeight));
   try{
    var l=new Listing_Standard();l.Begin(new Rect(0,0,w-22,contentHeight));
-   l.Label("MH Pawn Genetics 0.4.4 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
+   l.Label("MH Pawn Genetics 0.4.5 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
    l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    l.Label(!HistoryStore.Ready||history?.LoadFailed==true?
      T("Historienfehler: Genverteilung pausiert.","History error: gene distribution paused."):
      T("Historie: einfache Spielstanddaten ohne eigene Spielkomponente.","History: plain save data without a custom game component."));
+   l.Gap();
+   RemovalOptions(l,history);
    l.Gap();
    l.Label(T("Kompatibilität und Mod-Wechsel","Compatibility and switching mods"));
    l.Label("MH Random Pawn Genetics · "+(legacy?T("aktiv","active"):T("inaktiv","inactive")));
@@ -64,6 +67,7 @@ public partial class Entry {
      }
     }
    }else l.Label(T("Für die Pawn-Prüfung einen Spielstand laden.","Load a save to scan existing pawns."));
+   generalContentHeight=Math.Max(height,l.CurHeight+20);
    l.End();
   }finally{Widgets.EndScrollView();}
  }
