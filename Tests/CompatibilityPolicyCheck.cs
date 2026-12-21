@@ -17,6 +17,12 @@ internal static class CompatibilityChecks {
   var scan=CompatibilityPolicy.ScanSave(doc.DocumentElement);
   Check(scan.LegacyDefReferences==2&&scan.LegacyPawnGenes==1&&scan.FrameworkClassReferences==2&&scan.HasLegacy,"Categorize references");
   Check(doc.OuterXml==original,"Read-only scan");
+  // AP12.11 fixture modeled on observed native genepack locations:
+  // old randomizer refs in settlement trader stock and map storage,
+  // not in a pawn's endogene or xenogene tracker.
+  doc.LoadXml("<game><world><worldObjects><worldObjects><li Class='Settlement'><trader><stock><innerList><li Class='Genepack'><geneSet><genes><li>MH_RandomPawnGenes_3to5</li></genes></geneSet></li></innerList></stock></trader></li></worldObjects></worldObjects></world><maps><li><things><thing Class='Building'><innerContainer><innerList><li Class='Genepack'><geneSet><genes><li>MH_RandomPawnGenes_3to5</li></genes></geneSet></li></innerList></innerContainer></thing></things></li></maps></game>");
+  scan=CompatibilityPolicy.ScanSave(doc.DocumentElement);
+  Check(scan.LegacyDefReferences==2&&scan.LegacyPawnGenes==0&&scan.FrameworkClassReferences==0&&scan.HasLegacy,"Old references held in trader and stored genepacks must still warn");
   doc.LoadXml("<game><maps><li><pawn><genes><endogenes><li Class='Gene'><def>Robust</def></li></endogenes></genes></pawn></li></maps></game>");
   scan=CompatibilityPolicy.ScanSave(doc.DocumentElement);
   Check(!scan.HasLegacy&&scan.FrameworkClassReferences==0,"Ordinary genes untouched");
