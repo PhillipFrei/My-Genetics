@@ -16,9 +16,9 @@ public partial class Entry {
    cleanupGame=Current.Game;cleanupFailed=false;ClearCleanupPreview();
   }
   l.Gap();
-  l.Label(T("Bereinigung eigener Gene (statische Inhalte)","Clean up own genes (static contents)"));
-  l.Label(T("Entfernt nur eindeutig eigene, freigegebene Gene aus Pawns und erreichbaren Gensets/Vorlagen. Leere Genbehälter, Spezialeffekte und andere unklare Fälle werden nicht automatisch verändert.",
-            "Only explicitly classified own genes are removed from pawns and reachable gene sets/templates. Empty gene holders, special effects and other unclear cases are not changed automatically."));
+  l.Label(T("Bereinigung eigener Gene und Effekte","Clean up own genes and effects"));
+  l.Label(T("Beendet unterstützte eigene Fähigkeiten und temporäre Effekte vor der Genbereinigung. Original- und Fremdinhalte sowie unbekannte Spezialeffekte werden nicht gezielt entfernt.",
+            "Stops supported own abilities and temporary effects before gene cleanup. Vanilla, external and unknown special effects are not targeted."));
   if(cleanupStatus!=null)l.Label(cleanupStatus);
   if(cleanupFailed){
    l.Label(T("Bereinigung abgebrochen. Nicht speichern; unveränderten Sicherungsstand erneut laden.","Cleanup aborted. Do not save; reload an unchanged backup."));
@@ -32,7 +32,7 @@ public partial class Entry {
   }
   var preview=cleanupPreview;
   if(preview==null)return;
-  l.Label(T("Entfernbare Gene/Einträge: ","Removable genes/entries: ")+preview.Count+
+  l.Label(T("Bereinigbare Einträge: ","Eligible entries: ")+preview.Count+
    T(" · Gruppen: "," · groups: ")+preview.Operations.Count+T(" · Blockaden: "," · blockers: ")+preview.Blockers.Count);
   if(preview.Operations.Count>0||preview.Blockers.Count>0){
    if(l.ButtonText(T("Vorschau und Blockaden ansehen","View preview and blockers")))
@@ -41,11 +41,11 @@ public partial class Entry {
   if(preview.Blockers.Count>0){
    l.Label(T("Keine Änderungen möglich, solange blockierte Inhalte vorhanden sind.","No changes permitted while blockers remain."));return;
   }
-  if(!preview.CanApply){l.Label(T("Keine bereinigbaren eigenen Gen-Einträge gefunden. Dateiprüfung bleibt erforderlich.","No eligible own gene entries found. File audit is still required."));return;}
-  if(l.ButtonText(T("Eigene Gene bereinigen …","Remove own genes …"))){
+  if(!preview.CanApply){l.Label(T("Keine bereinigbaren eigenen Einträge gefunden. Dateiprüfung bleibt erforderlich.","No eligible own entries found. File audit is still required."));return;}
+  if(l.ButtonText(T("Eigene Gene und Effekte bereinigen …","Clean up own genes and effects …"))){
    Game game=Current.Game;
-   AskRemoval(T("Unveränderte Sicherung vorhanden? "+preview.Count+" eigene Gene/Einträge werden entfernt. Originalgene und fremde Gene werden nicht gezielt entfernt. Keine automatische Speicherung oder Rückgängig-Funktion. Fortfahren?",
-                "Unchanged backup available? "+preview.Count+" own genes/entries will be removed. Vanilla and external genes are not targeted. No automatic save or undo. Continue?"),()=>{
+   AskRemoval(T("Unveränderte Sicherung vorhanden? "+preview.Count+" eigene Aufträge, Fähigkeiten, Effekte oder Gene werden beendet/entfernt. Native Folgewirkungen sind möglich. Fremdinhalte werden nicht gezielt entfernt. Keine automatische Speicherung oder Rückgängig-Funktion. Fortfahren?",
+                "Unchanged backup available? "+preview.Count+" own jobs, abilities, effects or genes will be stopped/removed. Native side effects are possible. External content is not targeted. No automatic save or undo. Continue?"),()=>{
     if(!CleanupReady||!ReferenceEquals(Current.Game,game)){
      ClearCleanupPreview();cleanupStatus=T("Spielzustand geändert. Neue Vorschau erforderlich.","Game state changed. New preview required.");return;
     }

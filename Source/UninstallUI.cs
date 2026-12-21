@@ -46,7 +46,7 @@ public partial class Entry {
   else{
    l.Label(T("Eigene Definitionen: ","Own definitions: ")+registry.DiscoveredCount+T(" · ohne Bereinigungsplan: "," · without cleanup route: ")+registry.UnclassifiedCount+T(" · deklariert, nicht gefunden: "," · declared, not found: ")+registry.MissingCount);
    if(registry.Entries.Count>0)
-    l.Label(T("Statische Genbereinigung verfügbar. Laufende Spezialeffekte und weitere eigene Objekttypen benötigen eigene Bereinigungsmechanismen.","Static gene cleanup available. Active special effects and other own object types need separate cleanup handlers."));
+    l.Label(T("Genbereinigung und unterstützte native Effektbereinigung verfügbar. Spezialeffekte und weitere Objekttypen benötigen eigene Bereinigungsmechanismen.","Gene cleanup and supported native effect cleanup available. Special effects and other object types need separate handlers."));
   }
   if(!HistoryStore.Ready)l.Label(T("Historien-Hook fehlt. Deinstallation erst nach erfolgreicher Dateiprüfung versuchen.","History hook unavailable. Attempt removal only after a successful file check."));
   if(cfg.uninstallPrepared){
@@ -69,8 +69,8 @@ public partial class Entry {
    }
   }
   DrawCleanupOptions(l);
-  l.Label(T("1. Sicherung behalten und vorbereiten. 2. Bei eigenen Genen Bereinigung analysieren und bestätigen. 3. Unter neuem Namen speichern und Datei prüfen. 4. Erst ohne verbleibende Referenzen Deinstallation testen.",
-            "1. Keep a backup and prepare. 2. Analyze and confirm own-gene cleanup if needed. 3. Save under a new name and audit the file. 4. Test removal only when no references remain."));
+  l.Label(T("1. Sicherung behalten und vorbereiten. 2. Eigene Inhalte und Effekte analysieren und Bereinigung bestätigen. 3. Unter neuem Namen speichern und Datei prüfen. 4. Erst ohne verbleibende Referenzen Deinstallation testen.",
+            "1. Keep a backup and prepare. 2. Analyze own contents and effects and confirm cleanup if needed. 3. Save under a new name and audit the file. 4. Test removal only when no references remain."));
   if(l.ButtonText(T("Gespeicherte Spielstanddatei prüfen","Check saved game file")))PickRemovalFile();
   if(removalError!=null)l.Label(removalError);
   if(removalReport is UninstallReport r){

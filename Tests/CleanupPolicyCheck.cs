@@ -34,6 +34,21 @@ internal static class CleanupPolicyChecks{
   var second=new CleanupOperation(list2,"later",list2.ToArray(),new[]{0},()=>list2.ToArray(),x=>list2.Remove(x));
   p=new CleanupPlan(new[]{first,second},Array.Empty<string>());
   Reject(()=>p.Apply(p));Check(list.Count==2&&list2.Count==3,"Failure stops subsequent operations (not rollback)");
+  var phases=new List<CleanupPhase>();
+  CleanupOperation PhaseOp(CleanupPhase phase){
+   var entries=new List<object>{new object()};
+   return new CleanupOperation(entries,phase.ToString(),entries.ToArray(),new[]{0},
+    ()=>entries.ToArray(),x=>{phases.Add(phase);entries.Remove(x);},phase:phase);
+  }
+  var ordered=Enum.GetValues<CleanupPhase>().Reverse().Select(PhaseOp).ToArray();
+  var phased=new CleanupPlan(ordered,Array.Empty<string>());
+  Check(phased.Operations.Select(o=>o.Phase).SequenceEqual(Enum.GetValues<CleanupPhase>()),"Effect cleanup phase order");
+  Check(phased.Apply(phased)==ordered.Length&&phases.SequenceEqual(Enum.GetValues<CleanupPhase>()),"Queued/current activity before ability, health and static removal");
+  var snap=new List<object>{new object()};
+  CleanupOperation Snap(CleanupPhase phase)=>new(snap,"phase snapshot",snap.ToArray(),new[]{0},()=>snap.ToArray(),x=>snap.Remove(x),phase:phase);
+  var abilityPlan=new CleanupPlan(new[]{Snap(CleanupPhase.Ability)},Array.Empty<string>());
+  var badPhase=new CleanupPlan(new[]{Snap(CleanupPhase.StaticContent)},Array.Empty<string>());
+  Reject(()=>abilityPlan.Apply(badPhase));Check(snap.Count==1,"Changed phase invalidates preview");
   Console.WriteLine("OK static cleanup safety: own only, prerequisite order, external dependencies, empty/cyclic blocked, stale preview, exact survivors and stop on failure");
  }
 }

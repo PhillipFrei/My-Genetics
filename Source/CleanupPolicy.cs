@@ -29,25 +29,28 @@ public static class CleanupPolicy {
   return new(Array.AsReadOnly(issues.Count==0?order.ToArray():Array.Empty<int>()),Array.AsReadOnly(issues.Distinct().ToArray()));
  }
 }
+// Cancel queued and current activity before removing the source of an effect.
+public enum CleanupPhase { QueuedActivity, CurrentActivity, Ability, TemporaryHealth, StaticContent }
 public sealed class CleanupOperation {
  public object Target {get;}
  public string Label {get;}
  public int Count=>remove.Length;
+ public CleanupPhase Phase {get;}
  public string RemovedNames {get;}
  readonly object[] before,remove,expected;
  readonly Func<object[]> read;
  readonly Action<object> delete;
- public CleanupOperation(object target,string label,object[] before,int[] indices,Func<object[]> read,Action<object> delete,IEnumerable<string> names=null){
+ public CleanupOperation(object target,string label,object[] before,int[] indices,Func<object[]> read,Action<object> delete,IEnumerable<string> names=null,CleanupPhase phase=CleanupPhase.StaticContent){
   if(target==null||before==null||indices==null||read==null||delete==null||indices.Distinct().Count()!=indices.Length||indices.Any(i=>i<0||i>=before.Length))
    throw new ArgumentException("Invalid cleanup operation");
-  Target=target;Label=label;this.before=before.ToArray();this.read=read;this.delete=delete;
+  Target=target;Label=label;Phase=phase;this.before=before.ToArray();this.read=read;this.delete=delete;
   remove=indices.Select(i=>before[i]).ToArray();
   RemovedNames=string.Join(", ",names??Array.Empty<string>());
   var set=indices.ToHashSet();
   expected=before.Where((_,i)=>!set.Contains(i)).ToArray();
  }
  static bool Same(object[] a,object[] b)=>a.Length==b.Length&&a.Zip(b,(x,y)=>ReferenceEquals(x,y)).All(v=>v);
- public bool Matches(CleanupOperation other)=>other!=null&&ReferenceEquals(Target,other.Target)&&Same(before,other.before)&&Same(remove,other.remove);
+ public bool Matches(CleanupOperation other)=>other!=null&&ReferenceEquals(Target,other.Target)&&Phase==other.Phase&&Same(before,other.before)&&Same(remove,other.remove);
  public bool StillValid()=>Same(before,read());
  public void Apply(){
   if(!StillValid())throw new InvalidOperationException("Cleanup target changed: "+Label);
@@ -61,7 +64,7 @@ public sealed class CleanupPlan {
  public int Count=>Operations.Sum(o=>o.Count);
  public bool CanApply=>Blockers.Count==0&&Count>0;
  public CleanupPlan(IEnumerable<CleanupOperation> operations,IEnumerable<string> blockers){
-  var list=operations.ToArray();
+  var list=operations.OrderBy(o=>o.Phase).ToArray();
   Operations=Array.AsReadOnly(list);
   var issues=blockers.ToList();
   if(list.Select(o=>o.Target).Distinct(ReferenceEqualityComparer.Instance).Count()!=list.Length)

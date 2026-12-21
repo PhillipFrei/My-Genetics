@@ -6,10 +6,12 @@ using RimWorld;
 namespace MHGenetics;
 public static class NativeCleanup {
  static bool Owned(Def d,ModContentPack pack)=>OwnDefinitionCatalog.IsOwned(d,pack);
- public static bool DeclaredGene(GeneDef d,ModContentPack pack,DefinitionRegistry registry)=>
-  d!=null&&Owned(d,pack)&&registry!=null&&registry.Entries.Any(e=>e.Discovered&&e.Route==CleanupRoute.GeneTracker&&e.Key.TypeName==d.GetType().FullName&&e.Key.DefName==d.defName);
- public static bool SimplePawnGene(Gene g)=>g!=null&&g.GetType()==typeof(Gene)&&g.def!=null&&g.def.GetType()==typeof(GeneDef)&&g.def.geneClass==typeof(Gene)&&
-  (g.def.modExtensions==null||g.def.modExtensions.Count==0)&&(g.def.abilities==null||g.def.abilities.Count==0)&&
+ public static bool Declared(Def d,ModContentPack pack,DefinitionRegistry registry,CleanupRoute route)=>
+  d!=null&&Owned(d,pack)&&registry!=null&&registry.Entries.Any(e=>e.Discovered&&e.Route==route&&e.Key.TypeName==d.GetType().FullName&&e.Key.DefName==d.defName);
+ public static bool DeclaredGene(GeneDef d,ModContentPack pack,DefinitionRegistry registry)=>Declared(d,pack,registry,CleanupRoute.GeneTracker);
+ public static bool SimplePawnGene(Gene g)=>SimplePawnGene(g,null);
+ static bool SimplePawnGene(Gene g,Func<AbilityDef,bool> permitted)=>g!=null&&g.GetType()==typeof(Gene)&&g.def!=null&&g.def.GetType()==typeof(GeneDef)&&g.def.geneClass==typeof(Gene)&&
+  (g.def.modExtensions==null||g.def.modExtensions.Count==0)&&(g.def.abilities==null||g.def.abilities.Count==0||permitted!=null&&g.def.abilities.All(permitted))&&
   (g.def.forcedTraits==null||g.def.forcedTraits.Count==0)&&(g.def.suppressedTraits==null||g.def.suppressedTraits.Count==0)&&g.def.passionMod==null;
  // The native 'Debug_RemoveGene' is the public single-gene removal method
  // in 1.7. Its IL removes the list item and calls DirtyCache (name/overrides).
@@ -43,6 +45,14 @@ public static class NativeCleanup {
    // Def dependencies in an external mod may remain even if no pawn uses it.
    foreach(var d in DefDatabase<GeneDef>.AllDefs)
     if(!Mine(d)&&Mine(d.prerequisite))blocks.Add("External definition "+d.defName+" requires "+d.prerequisite.defName);
+   // A native RemoveGene also removes its granted abilities by def. Do not
+   // remove an independently supplied foreign/shared ability or grant source.
+   if(DefDatabase<AbilityDef>.AllDefs.Any(Mine)){
+    foreach(var d in DefDatabase<GeneDef>.AllDefs)
+     if(!Mine(d)&&d.abilities!=null&&d.abilities.Any(Mine))blocks.Add("External gene grants own ability: "+d.defName);
+    foreach(var d in DefDatabase<HediffDef>.AllDefs)
+     if(!Mine(d)&&NativeEffectCleanup.GrantsOwnedAbility(d,Mine))blocks.Add("External health condition grants own ability: "+d.defName);
+   }
    var things=new HashSet<Thing>(ReferenceEqualityComparer.Instance);
    var pawns=new HashSet<Pawn>(PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.Where(p=>p!=null),ReferenceEqualityComparer.Instance);
    var held=new List<Thing>();
@@ -71,15 +81,12 @@ public static class NativeCleanup {
     if(p.genes!=null){
      var tracker=p.genes;
      Block(label+" xenotype",tracker.Xenotype);
-     Group(tracker,label,tracker.GenesListForReading.ToArray(),g=>g.def,SimplePawnGene,()=>tracker.GenesListForReading.ToArray(),g=>tracker.RemoveGene(g),false);
+     Group(tracker,label,tracker.GenesListForReading.ToArray(),g=>g.def,g=>SimplePawnGene(g,d=>!p.Dead&&Declared(d,pack,registry,CleanupRoute.AbilityTracker)&&NativeEffectCleanup.SimpleAbilityDef(d)),()=>tracker.GenesListForReading.ToArray(),g=>tracker.RemoveGene(g),false);
     }
-    if(p.abilities!=null)foreach(var a in p.abilities.AllAbilitiesForReading)Block(label+" ability",a?.def);
+    NativeEffectCleanup.Collect(p,label,pack,registry,ops,blocks);
     if(p.health?.hediffSet?.hediffs!=null)foreach(var h in p.health.hediffSet.hediffs){
-     Block(label+" hediff",h?.def);
      if(h is HediffWithParents pregnancy)Set(pregnancy.geneSet,label+" pregnancy",h.GetType().Assembly==typeof(HediffWithParents).Assembly);
     }
-    Block(label+" current job",p.CurJobDef);
-    if(p.jobs?.jobQueue!=null)foreach(var q in p.jobs.jobQueue)Block(label+" queued job",q?.job?.def);
    }
    foreach(var t in things){
     if(t.Destroyed)continue;
