@@ -18,7 +18,7 @@ class UninstallRuntimeCheck{
   var doc=new XmlDocument();doc.Load(path);
   Check(doc.SelectSingleNode("/savegame/game/testGeneDef").InnerText=="Robust","Unrelated data unchanged");
   using var input=File.OpenRead(path);
-  return UninstallAudit.Scan(input);
+  return UninstallAudit.Scan(input,new DefinitionRegistry(Array.Empty<DefinitionKey>(),Array.Empty<DefinitionDeclaration>()));
  }
  static void Main(string[] args){
   var g=NewGame();var separate=NewGame();
@@ -47,7 +47,7 @@ class UninstallRuntimeCheck{
         "Prepared mode written through actual Options Scribe");
   Console.WriteLine("OK native RimWorld Scribe: normal/prepared/cancelled saves, no unrelated-data changes, reset and loading");
   foreach(string path in args){
-   using var input=File.OpenRead(path);var report=UninstallAudit.Scan(input);
+   using var input=File.OpenRead(path);var report=UninstallAudit.Scan(input,new DefinitionRegistry(Array.Empty<DefinitionKey>(),Array.Empty<DefinitionDeclaration>()));
    Console.WriteLine(Path.GetFileName(path)+": "+report);
   }
  }

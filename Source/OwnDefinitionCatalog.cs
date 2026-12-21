@@ -1,0 +1,41 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Verse;
+namespace MHGenetics;
+public static class OwnDefinitionCatalog {
+ // AP12.6: the current distributor contains no own game-content definitions.
+ // Each future definition must add a type + stable defName + required route
+ // here, including hidden companion defs. Never declare a vanilla/mod def.
+ // Keep retired IDs in the manifest until their migration is supported.
+ static readonly DefinitionDeclaration[] manifest=Array.Empty<DefinitionDeclaration>();
+ public const string PackageId="mh.pawngenetics";
+ public static DefinitionRegistry Current {get;private set;}
+ public static bool IsOwned(Def def,ModContentPack pack)=>
+  def!=null&&pack!=null&&ReferenceEquals(def.modContentPack,pack);
+ public static DefinitionRegistry FromDefinitions(ModContentPack pack,IEnumerable<Def> definitions,IEnumerable<DefinitionDeclaration> declarations){
+  if(pack==null)throw new ArgumentNullException(nameof(pack));
+  return new DefinitionRegistry(definitions.Where(d=>IsOwned(d,pack))
+   .Select(d=>new DefinitionKey(d.GetType().FullName,d.defName)),declarations);
+ }
+ public static void Initialize(ModContentPack pack){
+  Current=null;
+  try{
+   if(!string.Equals(pack?.PackageIdPlayerFacing,PackageId,StringComparison.OrdinalIgnoreCase))
+    throw new InvalidOperationException("Unexpected content pack for MH Pawn Genetics");
+   // At the end of long events, the native Def databases are available.
+   // Include the pack's own source Defs as well, conservatively retaining
+   // IDs which may have been produced/overridden during loading.
+   var all=pack.AllDefs.Concat(GenDefDatabase.AllDefTypesWithDatabases()
+    .SelectMany(t=>GenDefDatabase.GetAllDefsInDatabaseForDef(t)));
+   Current=FromDefinitions(pack,all,manifest);
+   Log.Message("[MH Genetics] Definition registry: "+Current.DiscoveredCount+
+    " owned definitions, "+Current.UnclassifiedCount+" unclassified, "+Current.MissingCount+" declared but absent.");
+   if(Current.UnclassifiedCount>0)
+    Log.Warning("[MH Genetics] Own definitions require cleanup classification. Full uninstall cleanup is not implemented.");
+  }catch(Exception e){
+   Current=null;
+   Log.Error("[MH Genetics] Definition registry unavailable; uninstall audit cannot establish absence of own references. "+e);
+  }
+ }
+}

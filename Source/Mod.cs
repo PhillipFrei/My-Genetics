@@ -55,6 +55,7 @@ public partial class Entry:Mod {
   if(HistoryStore.Install(harmony)&&CompatibilityMonitor.Install(harmony))
    harmony.Patch(AccessTools.Method(typeof(PawnGenerator),"GenerateGenes"),postfix:new HarmonyMethod(typeof(Entry),nameof(After)));
   LongEventHandler.ExecuteWhenFinished(()=>{
+   OwnDefinitionCatalog.Initialize(pack);
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
    allowed=catalog.Values.Where(GeneEligibility.IsAllowed).Select(g=>g.defName).ToHashSet();
    Log.Message("[MH Genetics] Genes: "+allowed.Count+" eligible, "+(catalog.Count-allowed.Count)+" excluded distributor definitions.");

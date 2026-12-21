@@ -8,7 +8,7 @@ internal static class UninstallAuditChecks{
  static void Check(bool v,string label){if(!v)throw new Exception(label);}
  static UninstallReport Scan(string xml){
   using var stream=new MemoryStream(Encoding.UTF8.GetBytes(xml));
-  var result=UninstallAudit.Scan(stream);
+  var result=UninstallAudit.Scan(stream,new DefinitionRegistry(Array.Empty<DefinitionKey>(),Array.Empty<DefinitionDeclaration>()));
   Check(stream.CanRead,"Input stays open");return result;
  }
  [ModuleInitializer]

@@ -29,7 +29,7 @@ public partial class Entry {
   try{
    file.Refresh();var before=file.LastWriteTimeUtc;var length=file.Length;
    using(var stream=file.Open(FileMode.Open,FileAccess.Read,FileShare.Read))
-    removalReport=UninstallAudit.Scan(stream);
+    removalReport=UninstallAudit.Scan(stream,OwnDefinitionCatalog.Current);
    file.Refresh();
    if(file.LastWriteTimeUtc!=before||file.Length!=length)throw new IOException("Save changed during scan");
    removalTime=before.ToLocalTime();
@@ -40,6 +40,13 @@ public partial class Entry {
   l.Label(cfg.uninstallPrepared?
    T("Vorbereitet: automatische und manuelle Verteilung gesperrt. Neue Speicherstände enthalten keine MH-Historie.","Prepared: automatic and manual distribution locked. New saves omit MH history."):
    T("Vorbereitung stoppt die Genverteilung und lässt die Historie beim Speichern weg. Bereits vorhandene Gene werden nicht verändert.","Preparation stops gene distribution and omits history on saving. Existing genes are not changed."));
+  var registry=OwnDefinitionCatalog.Current;
+  if(registry==null)l.Label(T("Definitionsregister nicht verfügbar. Dateiprüfung kann keine Entwarnung geben.","Definition registry unavailable. File check cannot establish a clean result."));
+  else{
+   l.Label(T("Eigene Definitionen: ","Own definitions: ")+registry.DiscoveredCount+T(" · ohne Bereinigungsplan: "," · without cleanup route: ")+registry.UnclassifiedCount+T(" · deklariert, nicht gefunden: "," · declared, not found: ")+registry.MissingCount);
+   if(registry.Entries.Count>0)
+    l.Label(T("Bereinigung eigener Inhalte noch nicht implementiert. Die Dateiprüfung erkennt bekannte Referenzen, entfernt aber keine Gene oder Effekte.","Own-content cleanup is not implemented yet. File check detects known references but removes no genes or effects."));
+  }
   if(!HistoryStore.Ready)l.Label(T("Historien-Hook fehlt. Deinstallation erst nach erfolgreicher Dateiprüfung versuchen.","History hook unavailable. Attempt removal only after a successful file check."));
   if(cfg.uninstallPrepared){
    if(l.ButtonText(T("Vorbereitung aufheben","Cancel preparation")))
@@ -67,9 +74,12 @@ public partial class Entry {
   if(removalReport is UninstallReport r){
    l.Label(removalFile+" · "+removalTime.ToString("g"));
    l.Label(T("MH-Klassenverweise: ","MH class references: ")+r.CustomClasses+T(" · Historienfelder: "," · history fields: ")+r.HistoryFields);
-   l.Label(r.Clean?
-    T("In den geprüften Feldern keine MH-Klassen oder Historie gefunden. Kein vollständiger Ladetest.","No MH classes or history found in checked fields. Not a full load test."):
-    T("Noch MH-Daten vorhanden. Vorbereitung aktivieren, neu speichern und die neue Datei prüfen.","MH data still present. Prepare, save again and check the new file."));
+   l.Label(T("Bekannte eigene Definitionsverweise: ","Known own definition references: ")+r.DefinitionReferences);
+   if(r.MatchedDefinitions.Count>0)l.Label(string.Join(", ",r.MatchedDefinitions.Take(8))+(r.MatchedDefinitions.Count>8?" …":""));
+   if(!r.RegistryReady)l.Label(T("Prüfung unvollständig: Definitionsregister fehlt.","Check incomplete: definition registry unavailable."));
+   else l.Label(r.Clean?
+    T("In den geprüften Feldern keine MH-Klassen, Historie oder bekannten Definitionsverweise gefunden. Kein vollständiger Ladetest.","No MH classes, history or known definition references found in checked fields. Not a full load test."):
+    T("Noch MH-Daten vorhanden. Nicht deinstallieren, solange Verweise bestehen.","MH data still present. Do not uninstall while references remain."));
    if(r.HeaderEntries>0)l.Label(T("MH steht noch in der Modliste des Saves. Eine Modlistenwarnung beim Laden kann normal sein.","MH is still in the save's mod list. A mod list warning on loading can be normal."));
    if(r.Legacy.HasLegacy||r.Legacy.FrameworkClassReferences>0)
     l.Label(T("Weitere alte Verteiler-/Framework-Referenzen: ","Other legacy distributor/framework references: ")+r.Legacy.LegacyDefReferences+" / "+r.Legacy.FrameworkClassReferences+T(". Separat prüfen.",". Check separately."));
