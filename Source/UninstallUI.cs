@@ -45,7 +45,7 @@ public partial class Entry {
   else{
    l.Label(T("Eigene Definitionen: ","Own definitions: ")+registry.DiscoveredCount+T(" · ohne Bereinigungsplan: "," · without cleanup route: ")+registry.UnclassifiedCount+T(" · deklariert, nicht gefunden: "," · declared, not found: ")+registry.MissingCount);
    if(registry.Entries.Count>0)
-    l.Label(T("Bereinigung eigener Inhalte noch nicht implementiert. Die Dateiprüfung erkennt bekannte Referenzen, entfernt aber keine Gene oder Effekte.","Own-content cleanup is not implemented yet. File check detects known references but removes no genes or effects."));
+    l.Label(T("Bereinigung eigener Inhalte noch nicht implementiert. Die Dateiprüfung analysiert bekannte Referenzen, entfernt aber keine Gene oder Effekte.","Own-content cleanup is not implemented yet. File check analyses known references but removes no genes or effects."));
   }
   if(!HistoryStore.Ready)l.Label(T("Historien-Hook fehlt. Deinstallation erst nach erfolgreicher Dateiprüfung versuchen.","History hook unavailable. Attempt removal only after a successful file check."));
   if(cfg.uninstallPrepared){
@@ -76,9 +76,10 @@ public partial class Entry {
    l.Label(T("MH-Klassenverweise: ","MH class references: ")+r.CustomClasses+T(" · Historienfelder: "," · history fields: ")+r.HistoryFields);
    l.Label(T("Bekannte eigene Definitionsverweise: ","Known own definition references: ")+r.DefinitionReferences);
    if(r.MatchedDefinitions.Count>0)l.Label(string.Join(", ",r.MatchedDefinitions.Take(8))+(r.MatchedDefinitions.Count>8?" …":""));
+   DrawDependencies(l,r.Dependencies);
    if(!r.RegistryReady)l.Label(T("Prüfung unvollständig: Definitionsregister fehlt.","Check incomplete: definition registry unavailable."));
    else l.Label(r.Clean?
-    T("In den geprüften Feldern keine MH-Klassen, Historie oder bekannten Definitionsverweise gefunden. Kein vollständiger Ladetest.","No MH classes, history or known definition references found in checked fields. Not a full load test."):
+    T("In den geprüften Feldern keine MH-Klassen, Historie oder bekannten Definitions-/Objektverweise gefunden. Kein vollständiger Ladetest.","No MH classes, history or known definition/object references found in checked fields. Not a full load test."):
     T("Noch MH-Daten vorhanden. Nicht deinstallieren, solange Verweise bestehen.","MH data still present. Do not uninstall while references remain."));
    if(r.HeaderEntries>0)l.Label(T("MH steht noch in der Modliste des Saves. Eine Modlistenwarnung beim Laden kann normal sein.","MH is still in the save's mod list. A mod list warning on loading can be normal."));
    if(r.Legacy.HasLegacy||r.Legacy.FrameworkClassReferences>0)

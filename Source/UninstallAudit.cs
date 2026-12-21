@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 namespace MHGenetics;
-public sealed record UninstallReport(int CustomClasses,int HistoryFields,int HeaderEntries,SaveCompatibility Legacy,bool RegistryReady,int DefinitionReferences,IReadOnlyList<string> MatchedDefinitions){
- public bool Clean=>RegistryReady&&CustomClasses==0&&HistoryFields==0&&DefinitionReferences==0;
+public sealed record UninstallReport(int CustomClasses,int HistoryFields,int HeaderEntries,SaveCompatibility Legacy,bool RegistryReady,int DefinitionReferences,IReadOnlyList<string> MatchedDefinitions,DependencyInventory Dependencies){
+ public bool Clean=>RegistryReady&&CustomClasses==0&&HistoryFields==0&&DefinitionReferences==0&&Dependencies.Count(DependencySource.ObjectReference)==0;
 }
 public static class UninstallAudit {
  public static bool IsOwnClass(string value){
@@ -22,29 +22,13 @@ public static class UninstallAudit {
   var root=doc.DocumentElement;
   var game=root?["game"];
   if(root?.Name!="savegame"||game==null)throw new FormatException("Not a RimWorld savegame");
-  int own=0,header=0;
-  foreach(XmlNode n in game.SelectNodes("descendant-or-self::*[@Class]"))
-   if(IsOwnClass(n.Attributes["Class"].Value))own++;
+  int header=0;
   foreach(XmlNode n in root.SelectNodes("meta/modIds/li"))
    if(string.Equals(n.InnerText.Trim(),"mh.pawngenetics",StringComparison.OrdinalIgnoreCase))header++;
-  // Preliminary reference inventory: exact scalar/attribute matches only.
-  // Some custom serializers may encode references differently. AP12.7 will
-  // extend contextual coverage; this is never a full uninstall guarantee.
-  int references=0;
-  var matched=new HashSet<string>(StringComparer.Ordinal);
-  void CheckValue(string value){
-   string id=value?.Trim();
-   if(registry.ContainsName(id)){references++;matched.Add(id);}
-  }
-  if(registry!=null&&registry.KnownNameCount>0){
-   foreach(XmlNode n in game.SelectNodes("descendant-or-self::*")){
-    foreach(XmlAttribute a in n.Attributes)CheckValue(a.Value);
-    if(!n.ChildNodes.Cast<XmlNode>().Any(c=>c.NodeType==XmlNodeType.Element))
-     CheckValue(n.InnerText);
-   }
-  }
-  return new UninstallReport(own,game.SelectNodes(".//"+HistoryCodec.Tag).Count,header,
-   CompatibilityPolicy.ScanSave(game),registry!=null,references,
-   Array.AsReadOnly(matched.OrderBy(n=>n,StringComparer.Ordinal).ToArray()));
+  var dependencies=SaveDependencies.Scan(game,registry);
+  var definitions=dependencies.Findings.Where(f=>f.Source==DependencySource.Definition);
+  return new UninstallReport(dependencies.Count(DependencySource.CustomClass),game.SelectNodes(".//"+HistoryCodec.Tag).Count,header,
+   CompatibilityPolicy.ScanSave(game),registry!=null,dependencies.Count(DependencySource.Definition),
+   Array.AsReadOnly(definitions.Select(f=>f.Identifier).Distinct(StringComparer.Ordinal).OrderBy(n=>n,StringComparer.Ordinal).ToArray()),dependencies);
  }
 }
