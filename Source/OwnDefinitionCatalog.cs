@@ -11,6 +11,7 @@ public static class OwnDefinitionCatalog {
  static readonly DefinitionDeclaration[] manifest=Array.Empty<DefinitionDeclaration>();
  public const string PackageId="mh.pawngenetics";
  public static DefinitionRegistry Current {get;private set;}
+ public static ModContentPack CurrentPack {get;private set;}
  public static bool IsOwned(Def def,ModContentPack pack)=>
   def!=null&&pack!=null&&ReferenceEquals(def.modContentPack,pack);
  public static DefinitionRegistry FromDefinitions(ModContentPack pack,IEnumerable<Def> definitions,IEnumerable<DefinitionDeclaration> declarations){
@@ -19,7 +20,7 @@ public static class OwnDefinitionCatalog {
    .Select(d=>new DefinitionKey(d.GetType().FullName,d.defName)),declarations);
  }
  public static void Initialize(ModContentPack pack){
-  Current=null;
+  Current=null;CurrentPack=null;
   try{
    if(!string.Equals(pack?.PackageIdPlayerFacing,PackageId,StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Unexpected content pack for MH Pawn Genetics");
@@ -29,12 +30,13 @@ public static class OwnDefinitionCatalog {
    var all=pack.AllDefs.Concat(GenDefDatabase.AllDefTypesWithDatabases()
     .SelectMany(t=>GenDefDatabase.GetAllDefsInDatabaseForDef(t)));
    Current=FromDefinitions(pack,all,manifest);
+   CurrentPack=pack;
    Log.Message("[MH Genetics] Definition registry: "+Current.DiscoveredCount+
     " owned definitions, "+Current.UnclassifiedCount+" unclassified, "+Current.MissingCount+" declared but absent.");
    if(Current.UnclassifiedCount>0)
     Log.Warning("[MH Genetics] Own definitions require cleanup classification. Full uninstall cleanup is not implemented.");
   }catch(Exception e){
-   Current=null;
+   Current=null;CurrentPack=null;
    Log.Error("[MH Genetics] Definition registry unavailable; uninstall audit cannot establish absence of own references. "+e);
   }
  }

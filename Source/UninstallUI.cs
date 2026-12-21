@@ -12,6 +12,7 @@ public partial class Entry {
   cfg.enabled=false;
   HistoryStore.OmitOnSave=prepared;
   removalReport=null;removalFile=null;removalError=null;
+  ClearCleanupPreview();
   WriteSettings();
  }
  void AskRemoval(string message,Action confirm){
@@ -45,7 +46,7 @@ public partial class Entry {
   else{
    l.Label(T("Eigene Definitionen: ","Own definitions: ")+registry.DiscoveredCount+T(" · ohne Bereinigungsplan: "," · without cleanup route: ")+registry.UnclassifiedCount+T(" · deklariert, nicht gefunden: "," · declared, not found: ")+registry.MissingCount);
    if(registry.Entries.Count>0)
-    l.Label(T("Bereinigung eigener Inhalte noch nicht implementiert. Die Dateiprüfung analysiert bekannte Referenzen, entfernt aber keine Gene oder Effekte.","Own-content cleanup is not implemented yet. File check analyses known references but removes no genes or effects."));
+    l.Label(T("Statische Genbereinigung verfügbar. Laufende Spezialeffekte und weitere eigene Objekttypen benötigen eigene Bereinigungsmechanismen.","Static gene cleanup available. Active special effects and other own object types need separate cleanup handlers."));
   }
   if(!HistoryStore.Ready)l.Label(T("Historien-Hook fehlt. Deinstallation erst nach erfolgreicher Dateiprüfung versuchen.","History hook unavailable. Attempt removal only after a successful file check."));
   if(cfg.uninstallPrepared){
@@ -67,8 +68,9 @@ public partial class Entry {
     });
    }
   }
-  l.Label(T("1. Vorbereitung aktivieren. 2. Spielstand unter neuem Namen speichern. 3. Diese neue Datei prüfen. 4. MH Pawn Genetics deaktivieren, neu starten und den neuen Stand laden.",
-            "1. Prepare. 2. Save under a new name. 3. Check that new file. 4. Disable MH Pawn Genetics, restart and load the new save."));
+  DrawCleanupOptions(l);
+  l.Label(T("1. Sicherung behalten und vorbereiten. 2. Bei eigenen Genen Bereinigung analysieren und bestätigen. 3. Unter neuem Namen speichern und Datei prüfen. 4. Erst ohne verbleibende Referenzen Deinstallation testen.",
+            "1. Keep a backup and prepare. 2. Analyze and confirm own-gene cleanup if needed. 3. Save under a new name and audit the file. 4. Test removal only when no references remain."));
   if(l.ButtonText(T("Gespeicherte Spielstanddatei prüfen","Check saved game file")))PickRemovalFile();
   if(removalError!=null)l.Label(removalError);
   if(removalReport is UninstallReport r){
