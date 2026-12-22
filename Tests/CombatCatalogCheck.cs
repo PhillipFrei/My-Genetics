@@ -51,6 +51,13 @@ internal static class CombatCatalogCheck {
    }
   }
   Check(de.Root.Elements().Count()==36,"Complete translation pairs");
+  // The disabled catalog retains its identities for the uninstall audit.
+  var keys=CombatCatalog.GeneIds.Select(id=>new DefinitionKey("Verse.GeneDef",id)).ToArray();
+  var registry=new DefinitionRegistry(keys,keys.Select(k=>new DefinitionDeclaration(k,CleanupRoute.GeneTracker)));
+  var save=new XDocument(new XElement("savegame",new XElement("game",new XElement("pawn",new XElement("genes",new XElement("endogenes",keys.Select(k=>new XElement("li",new XElement("def",k.DefName)))))))));
+  using var stream=new MemoryStream(System.Text.Encoding.UTF8.GetBytes(save.ToString()));
+  var audit=UninstallAudit.Scan(stream,registry);
+  Check(!audit.Clean&&audit.RegistryReady&&audit.DefinitionReferences==18,"All combat genes remain visible to the uninstall audit when distribution is off");
   Console.WriteLine("OK AP14: all 18 native combat genes, exact values, costs, nonrandom flags, conflict tags, registration, translations and PNG assets");
  }
 }
