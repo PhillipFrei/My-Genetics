@@ -23,10 +23,10 @@ class BodyRuntimeCheck {
   }
   // VEF integration uses ordinary native StatDefs and must preserve existing offsets.
   var map=new StatDef{defName="CarryingCapacity"};var a=new StatDef{defName="VEF_CosmeticBodySize_Offset"};var b=new StatDef{defName="VEF_MassCarryCapacity"};var c=new StatDef{defName="VEF_RangedDodgeChance"};
-  huge.statOffsets=new(){new StatModifier{stat=map,value=30}};
+  huge.statOffsets=new(){new StatModifier{stat=map,value=60}};slender.statOffsets=new(){new StatModifier{stat=map,value=30}};
   var configure=typeof(BodyEffects).GetMethod("ConfigureVef",BindingFlags.Static|BindingFlags.NonPublic);
   for(int i=0;i<2;i++)configure.Invoke(null,new object[]{huge,slender,a,b,c});
-  Check(huge.statOffsets.Count==4&&slender.statOffsets.Count==1&&huge.statOffsets.Single(s=>s.stat==a).value==0.6f&&huge.statOffsets.Single(s=>s.stat==b).value==30f&&huge.statOffsets.Single(s=>s.stat==c).value==-0.25f&&slender.statOffsets.Single().value==0.6f,"Idempotent VEF stat bridging, existing map bonus preserved");
+  Check(huge.statOffsets.Count==4&&slender.statOffsets.Count==4&&huge.statOffsets.Single(s=>s.stat==a).value==0.6f&&huge.statOffsets.Single(s=>s.stat==b).value==60f&&huge.statOffsets.Single(s=>s.stat==c).value==-0.25f&&slender.statOffsets.Single(s=>s.stat==a).value==0.6f&&slender.statOffsets.Single(s=>s.stat==b).value==30f&&slender.statOffsets.Single(s=>s.stat==c).value==0.25f&&huge.statOffsets.Single(s=>s.stat==map).value==60f&&slender.statOffsets.Single(s=>s.stat==map).value==30f,"Idempotent VEF stat bridging, existing map bonus preserved");
   var bad=Gene(BodyCatalog.Huge,owner,GeneticBodyType.Hulk);bad.statOffsets=new(){new StatModifier{stat=b,value=99}};var other=Gene(BodyCatalog.Slender,owner,GeneticBodyType.Thin);
   try{configure.Invoke(null,new object[]{bad,other,a,b,c});throw new Exception("Foreign stat was overwritten");}catch(TargetInvocationException ex){Check(ex.InnerException is InvalidOperationException&&bad.statOffsets.Count==1&&other.statOffsets==null,"Conflicting bridge fails without partial additions");}
   // Register against actual game methods, ensuring the strict interception IL
@@ -35,6 +35,10 @@ class BodyRuntimeCheck {
   Check((bool)install.Invoke(null,new object[]{harmony}),"Native body hook registration succeeded");
   foreach(var target in new[]{AccessTools.Method(typeof(PawnRenderer),"ParallelGetPreRenderResults"),AccessTools.Method(typeof(PawnRenderer),"GetDrawParms"),AccessTools.Method(typeof(MassUtility),"Capacity"),AccessTools.Method(typeof(Projectile),"CheckForFreeIntercept"),AccessTools.Method(typeof(Projectile),"ImpactSomething")})
    Check(Harmony.GetPatchInfo(target).Owners.Contains(harmony.Id),"Expected body hook: "+target);
-  Console.WriteLine("OK AP15 native BodyType conflicts, cleanup eligibility, idempotent VEF bridge, and five actual 1.7 Harmony hooks including both interception paths");
+  var hungerHarmony=new Harmony("mh.ap15b.hungercheck");var hungerInstall=typeof(BodyEffects).GetMethod("InstallHunger",BindingFlags.Static|BindingFlags.NonPublic);
+  Check((bool)hungerInstall.Invoke(null,new object[]{hungerHarmony}),"Shared native hunger hook installation succeeded");
+  var food=AccessTools.Method(typeof(Need_Food),"FoodFallPerTickAssumingCategory",new[]{typeof(HungerCategory),typeof(bool)});
+  Check(Harmony.GetPatchInfo(food).Postfixes.Any(p=>p.owner==hungerHarmony.Id),"Verified actual food fall hook");
+  Console.WriteLine("OK AP15.1 native BodyType conflicts, VEF offsets +60/+30 and dodge -/+0.25, two projectile interception paths, direct-hit dodge path, universal food fall hook");
  }
 }

@@ -30,10 +30,12 @@ internal static class BodyCatalogCheck {
    Check(bytes.Take(8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}),"Body PNG");
   }
   var h=defs[BodyCatalog.Huge];var s=defs[BodyCatalog.Slender];var factors=h.Element("statFactors").Elements().ToDictionary(x=>x.Name.LocalName,x=>(float)x);
-  Check(factors.Count==5&&factors["Mass"]==3&&factors["MeleeDamageFactor"]==1.25f&&factors["MeleeDodgeChance"]==0.75f&&factors["IncomingDamageFactor"]==0.5f&&factors["MaxNutrition"]==2,"Huge native factors");
-  Check(h.Element("statOffsets").Elements().Count()==1&&(float)h.Element("statOffsets").Element("CarryingCapacity")==30&&s.Element("statFactors")==null&&s.Element("statOffsets")==null,"Map carry only, no mandatory VEF references, slender otherwise cosmetic");
-  Check(BodyCatalog.NativeVisualScale==1.6f&&BodyCatalog.CosmeticOffset==0.6f&&BodyCatalog.Carry(35,true)==65&&BodyCatalog.Carry(0,true)==0&&BodyCatalog.Carry(35,false)==35,"Native visual and carry math");
-  Check(BodyCatalog.Intercept(0.4f,true)==0.5f&&BodyCatalog.Intercept(0,false)==0&&BodyCatalog.Intercept(0.4f,false)==0.4f,"Native interception multiplier preserves neutral/zero chance");
+  Check(factors.Count==5&&factors["Mass"]==3&&factors["MeleeDamageFactor"]==1.5f&&factors["MeleeDodgeChance"]==0.75f&&factors["IncomingDamageFactor"]==0.5f&&factors["MaxNutrition"]==2,"Huge native factors");
+  Check(h.Element("statOffsets").Elements().Count()==1&&(float)h.Element("statOffsets").Element("CarryingCapacity")==60&&s.Element("statFactors").Elements().Count()==1&&(float)s.Element("statFactors").Element("MeleeDodgeChance")==1.5f&&s.Element("statOffsets").Elements().Count()==1&&(float)s.Element("statOffsets").Element("CarryingCapacity")==30,"Map carry and melee dodge, no mandatory VEF references");
+  Check(BodyCatalog.NativeVisualScale==1.6f&&BodyCatalog.CosmeticOffset==0.6f&&BodyCatalog.Carry(35,true,false)==95&&BodyCatalog.Carry(35,false,true)==65&&BodyCatalog.Carry(0,true,false)==0&&BodyCatalog.Carry(35,false,false)==35&&BodyCatalog.Carry(35,true,true)==95,"Native visual and carry math");
+  Check(BodyCatalog.Intercept(0.4f,true,false)==0.5f&&Math.Abs(BodyCatalog.Intercept(0.4f,false,true)-0.3f)<1e-6&&BodyCatalog.Intercept(0,false,true)==0&&BodyCatalog.Intercept(0.4f,false,false)==0.4f,"Native interception multiplier preserves neutral/zero chance");
+  Check(BodyCatalog.DirectDodgeChance(false,true)==0.25f&&BodyCatalog.DirectDodgeChance(true,false)==0&&BodyCatalog.DirectDodgeChance(false,false)==0,"Slender direct projectile dodge chance");
+  Check(Math.Abs(BodyCatalog.FoodFall(0.001f,true)-0.0002f)<1e-8&&BodyCatalog.FoodFall(0.001f,false)==0.001f&&BodyCatalog.FoodFall(0,true)==0,"Slender food fall factor, neutral pawn unchanged");
   var keys=BodyCatalog.GeneIds.Select(id=>new DefinitionKey("Verse.GeneDef",id)).ToArray();
   var registry=new DefinitionRegistry(keys,keys.Select(k=>new DefinitionDeclaration(k,CleanupRoute.GeneTracker)));
   var save=new XDocument(new XElement("savegame",new XElement("game",new XElement("pawn",new XElement("genes",new XElement("endogenes",keys.Select(k=>new XElement("li",new XElement("def",k.DefName)))))))));

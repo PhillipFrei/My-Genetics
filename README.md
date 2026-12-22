@@ -216,3 +216,26 @@ Ohne VEF werden die beiden Körpergene über native Fallback-Hooks unterstützt:
 Quellen: lokal gelesene UIG `3476058206/1.7/Defs/GeneDefs/GeneDefs_Misc.xml` und `GeneDefs_Cosmetic.xml`; VEF `2023507013/1.7/Defs/StatDefs/Stats_Pawns.xml` sowie native Stat-/Render-/Projektil-APIs der tatsächlich installierten RimWorld-1.7-Assembly; `RimWorld.app/Data/Biotech/Defs/GeneDefs/GeneDefs_Endogenes.xml` (`BodyType`) und native Core-StatDefs. Mechaniken eigenständig implementiert, provisorische eigene Icons.
 
 Prüfstand: Kompilierung gegen lokale macOS-RimWorld-1.7-Assemblies und Harmony; vollständige portable Testsuite, native 18-Kampfgen-Konflikttests, AP15 NativeCleanup-Klassifizierung, tatsächlich registrierbare fünf native Harmony-Hooks (einschließlich der zwei exakt gefundenen Interzeptionsstellen), VEF-Stat-Bridge ohne Dopplung anhand nativer Def-Objekte, lokale XML-Referenzprüfung aller 20 Gendefinitionen bestanden. Kein Start des produktiven Spiels oder Schreibzugriff auf Spielstände/Installationsordner. Die visuelle Prüfung bekleideter Pawns mit und ohne VEF, Sonderrenderpfade, tatsächliche Stat-/Kampfsimulation und vollständige Spielstand-/Deinstallationsabnahme im laufenden Spiel sind noch ausstehend; dies ist eine installierbare Testversion. AP16: drei kombinierte Traglastgene; AP17: Spezialgene; AP18: Integration und Spieltest.
+
+## 0.7.1 – AP 15.1: angepasste Körpergene (Nutzerfestlegung)
+
+Die folgenden Werte ersetzen die entsprechenden AP15-Werte; die stabilen DefNames und das native BodyType-Verhalten bleiben gleich. Bereits vorhandene Gene werden beim nächsten Neustart automatisch mit den neuen Werten geladen.
+
+| Eigenschaft | Huge Body | Slender Body |
+|---|---:|---:|
+| Körperform | Hulk | Thin |
+| kosmetische Größe | +0,6 (VEF) bzw. ×1,6 nativ | ebenso |
+| Masse | ×3 | unverändert |
+| Nahkampfschaden | ×1,5 | unverändert |
+| Nahkampfausweichen | ×0,75 | ×1,5 |
+| Fernkampfausweichen (VEF) | −0,25 | +0,25 |
+| erhaltener Schaden | ×0,5 | unverändert |
+| maximale Nahrung | ×2 | unverändert |
+| Nahrungsabnahme (Hunger-Rate) | unverändert | ×0,20 (−80 %) |
+| Kartentragkraft | +60 | +30 |
+| Karawanentragkraft | +60 kg | +30 kg |
+| Komplexität / Metabolismus / Archite | 0 / 0 / 0 | 0 / 0 / 0 |
+
+VEF: Beide Gene erhalten die entsprechenden VEF-Karawanen- und Fernkampfausweich-Offsets. Die VEF-Statintegration bleibt idempotent und die native Ersatzberechnung wird dabei nicht installiert. Ohne VEF: nativer Karawanenbonus +60/+30, unbeabsichtigte Projektile ×1,25/×0,75 Abfangwahrscheinlichkeit; Slender weicht zusätzlich mit 25 % Wahrscheinlichkeit einem sonst direkt treffenden Projektil aus. Der native Aufruf `Impact(null,false)` erhält beim Ausweichen die gewöhnliche Projektilbeendigung und gegebenenfalls Explosionswirkung. Kein pauschaler Schutz gegen Explosionen oder alle fremden Angriffsarten. Strenge Native-IL-Musterprüfung für direkte Treffer und beide Abfangpfade; unveränderte native Distanz-, Haltungs- und Freundfeuerregeln. In beiden Modi wird der tatsächliche native Nahrungsabfall durch `Need_Food.FoodFallPerTickAssumingCategory` mit ×0,2 multipliziert, ausschließlich bei aktivem Slender. Metabolismuskosten und maximale Nahrungsmenge bleiben unverändert. Kein eigener persistenter Zustand.
+
+Prüfstand: lokale RimWorld-1.7-Assembly und Harmony; vollständiger Build sowie alle portablen und nativen Tests erfolgreich. Die native direkte Trefferstelle, beide Interzeptionspfade und der gemeinsame Hunger-Hook sind gegen die tatsächlichen Spielmethoden registrierbar. Der neue VEF-Bridge-Test prüft beide Gene und alle Werte ohne Dopplung. Eine vollständige Live-Abnahme im Spiel ist weiterhin offen. Quellen: Nutzerfestlegung, lokale Biotech-/Core-Defs, Assembly-CSharp.dll (`Need_Food`, `Projectile`, `MassUtility`), VEF `Stats_Pawns.xml`.

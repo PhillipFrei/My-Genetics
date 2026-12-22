@@ -13,14 +13,14 @@
     <bodyType>Hulk</bodyType>
     <exclusionTags><li>BodyType</li></exclusionTags>
     <statFactors>
-      <Mass>3</Mass><MeleeDamageFactor>1.25</MeleeDamageFactor><MeleeDodgeChance>0.75</MeleeDodgeChance><IncomingDamageFactor>0.5</IncomingDamageFactor><MaxNutrition>2</MaxNutrition>
+      <Mass>3</Mass><MeleeDamageFactor>1.5</MeleeDamageFactor><MeleeDodgeChance>0.75</MeleeDodgeChance><IncomingDamageFactor>0.5</IncomingDamageFactor><MaxNutrition>2</MaxNutrition>
     </statFactors>
-    <statOffsets><CarryingCapacity>30</CarryingCapacity></statOffsets>
+    <statOffsets><CarryingCapacity>60</CarryingCapacity></statOffsets>
   </GeneDef>
   <GeneDef>
     <defName>MH_Body_Slender</defName>
     <label>slender body</label>
-    <description>A taller, narrow physique. Cosmetic growth also scales worn clothing; physical and combat stats are otherwise unchanged.</description>
+    <description>A taller, narrow physique. The carrier is harder to hit, can carry more, and consumes food at only 20% of the normal rate. Cosmetic growth also scales worn clothing.</description>
     <iconPath>MHGenetics/Body/Slender</iconPath>
     <displayCategory>Cosmetic_Body</displayCategory>
     <endogeneCategory>BodyType</endogeneCategory>
@@ -29,5 +29,7 @@
     <selectionWeight>0</selectionWeight><canGenerateInGeneSet>false</canGenerateInGeneSet><randomChosen>false</randomChosen>
     <bodyType>Thin</bodyType>
     <exclusionTags><li>BodyType</li></exclusionTags>
+    <statFactors><MeleeDodgeChance>1.5</MeleeDodgeChance></statFactors>
+    <statOffsets><CarryingCapacity>30</CarryingCapacity></statOffsets>
   </GeneDef>
 </Defs>
