@@ -19,7 +19,7 @@ public partial class Entry {
   Widgets.BeginScrollView(new Rect(0,46,w,height),ref compatibilityScroll,new Rect(0,0,w-22,contentHeight));
   try{
    var l=new Listing_Standard();l.Begin(new Rect(0,0,w-22,contentHeight));
-   l.Label("MH Pawn Genetics 0.6.0 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
+   l.Label("MH Pawn Genetics 0.7.0 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
    l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    l.Label(!HistoryStore.Ready||history?.LoadFailed==true?
      T("Historienfehler: Genverteilung pausiert.","History error: gene distribution paused."):
@@ -35,6 +35,9 @@ public partial class Entry {
    else {
     var count=CombatCatalog.GeneIds.Count(id=>allowed.Contains(id));
     l.Label(T("Kampfgene zur MH-Verteilung verfügbar: ","Combat genes available for MH distribution: ")+count+" / "+CombatCatalog.GeneIds.Count);
+    var bodyCount=BodyCatalog.GeneIds.Count(id=>allowed.Contains(id));
+    l.Label(T("Körpergene zur MH-Verteilung verfügbar: ","Body genes available for MH distribution: ")+bodyCount+" / "+BodyCatalog.GeneIds.Count);
+    l.Label(T("Körpereffekte: ","Body effects: ")+(BodyEffects.Ready?BodyEffects.Mode:T("nicht verfügbar (Player.log prüfen)","unavailable (check Player.log)")));
     if(OwnDefinitionCatalog.Current.MissingCount>0)l.Label(T("Warnung: eigene Definitionen fehlen. Player.log prüfen.","Warning: missing own definitions. Check Player.log."));
    }
    l.Gap();

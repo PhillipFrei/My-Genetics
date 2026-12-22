@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MH_Body_Huge.label>riesiger Körper</MH_Body_Huge.label>
+  <MH_Body_Huge.description>Ein deutlich größerer, muskulöser Körper. Der Träger ist schwerer und widerstandsfähiger, teilt stärkere Nahkampfschläge aus, benötigt mehr Nahrung, trägt mehr und weicht schlechter aus. Kleidung wird mit der optischen Größe skaliert.</MH_Body_Huge.description>
+  <MH_Body_Slender.label>schlanker Körper</MH_Body_Slender.label>
+  <MH_Body_Slender.description>Ein größerer, schmaler Körper. Kleidung wird mit der optischen Größe skaliert; körperliche und Kampfwerte bleiben ansonsten unverändert.</MH_Body_Slender.description>
+</LanguageData>

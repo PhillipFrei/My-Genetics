@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Body_Huge</defName>
+    <label>huge body</label>
+    <description>A greatly enlarged, muscular physique. The carrier is heavier and more durable, deals stronger melee blows, needs more food, carries more and is less evasive. Cosmetic growth also scales worn clothing.</description>
+    <iconPath>MHGenetics/Body/Huge</iconPath>
+    <displayCategory>Cosmetic_Body</displayCategory>
+    <endogeneCategory>BodyType</endogeneCategory>
+    <displayOrderInCategory>610</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx><biostatMet>0</biostatMet><biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight><canGenerateInGeneSet>false</canGenerateInGeneSet><randomChosen>false</randomChosen>
+    <bodyType>Hulk</bodyType>
+    <exclusionTags><li>BodyType</li></exclusionTags>
+    <statFactors>
+      <Mass>3</Mass><MeleeDamageFactor>1.25</MeleeDamageFactor><MeleeDodgeChance>0.75</MeleeDodgeChance><IncomingDamageFactor>0.5</IncomingDamageFactor><MaxNutrition>2</MaxNutrition>
+    </statFactors>
+    <statOffsets><CarryingCapacity>30</CarryingCapacity></statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Body_Slender</defName>
+    <label>slender body</label>
+    <description>A taller, narrow physique. Cosmetic growth also scales worn clothing; physical and combat stats are otherwise unchanged.</description>
+    <iconPath>MHGenetics/Body/Slender</iconPath>
+    <displayCategory>Cosmetic_Body</displayCategory>
+    <endogeneCategory>BodyType</endogeneCategory>
+    <displayOrderInCategory>620</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx><biostatMet>0</biostatMet><biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight><canGenerateInGeneSet>false</canGenerateInGeneSet><randomChosen>false</randomChosen>
+    <bodyType>Thin</bodyType>
+    <exclusionTags><li>BodyType</li></exclusionTags>
+  </GeneDef>
+</Defs>
