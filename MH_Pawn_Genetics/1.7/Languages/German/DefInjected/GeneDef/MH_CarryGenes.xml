@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MH_Carry_Capacity_1.label>Traglast I</MH_Carry_Capacity_1.label>
+  <MH_Carry_Capacity_1.description>Erhöht den Tragkraft-Statwert auf der Karte um 125 vor nativen Modifikatoren und die Karawanentragkraft um 125 kg. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Carry_Capacity_1.description>
+  <MH_Carry_Capacity_2.label>Traglast II</MH_Carry_Capacity_2.label>
+  <MH_Carry_Capacity_2.description>Erhöht den Tragkraft-Statwert auf der Karte um 250 vor nativen Modifikatoren und die Karawanentragkraft um 250 kg. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Carry_Capacity_2.description>
+  <MH_Carry_Capacity_3.label>Traglast III</MH_Carry_Capacity_3.label>
+  <MH_Carry_Capacity_3.description>Erhöht den Tragkraft-Statwert auf der Karte um 375 vor nativen Modifikatoren und die Karawanentragkraft um 375 kg. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Carry_Capacity_3.description>
+</LanguageData>

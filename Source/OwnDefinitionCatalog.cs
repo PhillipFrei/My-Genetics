@@ -4,11 +4,11 @@ using System.Linq;
 using Verse;
 namespace MHGenetics;
 public static class OwnDefinitionCatalog {
- // AP14–15: explicit native combat and body genes; retain identities for save auditing.
+ // AP14–16: explicit native combat, body and carry genes; retain identities for save auditing.
  // Each future definition must add a type + stable defName + required route
  // here, including hidden companion defs. Never declare a vanilla/mod def.
  // Keep retired IDs in the manifest until their migration is supported.
- static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Concat(BodyCatalog.GeneIds).Select(id=>
+ static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Concat(BodyCatalog.GeneIds).Concat(CarryCatalog.GeneIds).Select(id=>
   new DefinitionDeclaration(new DefinitionKey(typeof(GeneDef).FullName,id),CleanupRoute.GeneTracker)).ToArray();
  public const string PackageId="mh.pawngenetics";
  public static DefinitionRegistry Current {get;private set;}

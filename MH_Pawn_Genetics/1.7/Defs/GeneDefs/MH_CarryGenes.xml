@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Carry_Capacity_1</defName>
+    <label>carrying capacity I</label>
+    <description>Increases carrying capacity on the map by 125 before native modifiers, and caravan carrying capacity by 125 kg. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Carry/Capacity_1</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>701</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx><biostatMet>-2</biostatMet><biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight><canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Carry_Capacity</li></exclusionTags>
+    <statOffsets><CarryingCapacity>125</CarryingCapacity></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Carry_Capacity_2</defName>
+    <label>carrying capacity II</label>
+    <description>Increases carrying capacity on the map by 250 before native modifiers, and caravan carrying capacity by 250 kg. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Carry/Capacity_2</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>702</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx><biostatMet>-4</biostatMet><biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight><canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Carry_Capacity</li></exclusionTags>
+    <statOffsets><CarryingCapacity>250</CarryingCapacity></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Carry_Capacity_3</defName>
+    <label>carrying capacity III</label>
+    <description>Increases carrying capacity on the map by 375 before native modifiers, and caravan carrying capacity by 375 kg. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Carry/Capacity_3</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>703</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx><biostatMet>-6</biostatMet><biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight><canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Carry_Capacity</li></exclusionTags>
+    <statOffsets><CarryingCapacity>375</CarryingCapacity></statOffsets>
+  </GeneDef>
+</Defs>

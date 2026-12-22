@@ -59,6 +59,7 @@ public partial class Entry:Mod {
   UninstallSaveWatch.Install(harmony);
   LongEventHandler.ExecuteWhenFinished(()=>{
    OwnDefinitionCatalog.Initialize(pack);
+   CaravanEffects.Initialize(pack);
    BodyEffects.Initialize(pack);
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
    allowed=catalog.Values.Where(GeneEligibility.IsAllowed).Select(g=>g.defName).ToHashSet();

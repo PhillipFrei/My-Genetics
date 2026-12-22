@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Text;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -12,7 +11,7 @@ namespace MHGenetics;
 // Native fallback only without VEF. With VEF, use its own stat-backed effects,
 // never both paths. No persistent patches, tracking component or custom genes.
 public static class BodyEffects {
- const string VefPackage="oskarpotocki.vanillafactionsexpanded.core";
+
  static GeneDef huge,slender;
  static volatile bool ready;
  public static bool Ready=>ready;
@@ -30,13 +29,13 @@ public static class BodyEffects {
   ready=false;Mode="unavailable";huge=OwnGene(BodyCatalog.Huge,pack);slender=OwnGene(BodyCatalog.Slender,pack);
   if(huge==null||slender==null){Log.Warning("[MH Genetics] Body catalog definitions unavailable; body genes blocked.");return;}
   try{
+   if(!CaravanEffects.Ready)throw new InvalidOperationException("Shared caravan effects unavailable");
    if(!InstallHunger(new Harmony("mh.pawngenetics.hunger")))throw new InvalidOperationException("Food fall hook unavailable");
-   if(ModsConfig.IsActive(VefPackage)){
+   if(ModsConfig.IsActive(CaravanEffects.VefPackage)){
     var size=DefDatabase<StatDef>.GetNamedSilentFail("VEF_CosmeticBodySize_Offset");
-    var carry=DefDatabase<StatDef>.GetNamedSilentFail("VEF_MassCarryCapacity");
     var dodge=DefDatabase<StatDef>.GetNamedSilentFail("VEF_RangedDodgeChance");
-    if(size==null||carry==null||dodge==null)throw new InvalidOperationException("VEF active, but expected stat definitions missing");
-    ConfigureVef(huge,slender,size,carry,dodge);Mode="VEF";ready=true;
+    if(size==null||dodge==null)throw new InvalidOperationException("VEF active, but expected stat definitions missing");
+    ConfigureVef(huge,slender,size,dodge);Mode="VEF";ready=true;
    }else{
     if(!InstallNative(new Harmony("mh.pawngenetics.body")))throw new InvalidOperationException("Native body hooks unavailable");
     Mode="native";ready=true;
@@ -46,16 +45,8 @@ public static class BodyEffects {
  }
  // Edit only the two own defs, only at startup before pawns are loaded. Preserve
  // third-party modifications: conflict instead of replacing existing values.
- internal static void ConfigureVef(GeneDef h,GeneDef s,StatDef size,StatDef carry,StatDef dodge){
-  var requested=new[]{(Gene:h,Stat:size,Value:BodyCatalog.CosmeticOffset),(Gene:s,Stat:size,Value:BodyCatalog.CosmeticOffset),(Gene:h,Stat:carry,Value:BodyCatalog.HugeCaravanBonus),(Gene:s,Stat:carry,Value:BodyCatalog.SlenderCaravanBonus),(Gene:h,Stat:dodge,Value:BodyCatalog.HugeRangedDodgeOffset),(Gene:s,Stat:dodge,Value:BodyCatalog.SlenderRangedDodgeOffset)};
-  foreach(var x in requested){
-   var found=x.Gene.statOffsets?.Where(v=>v.stat==x.Stat).ToArray()??Array.Empty<StatModifier>();
-   if(found.Length>1||found.Length==1&&Math.Abs(found[0].value-x.Value)>0.0001f)throw new InvalidOperationException("Conflicting existing body stat "+x.Stat.defName);
-  }
-  foreach(var x in requested){
-   x.Gene.statOffsets??=new();
-   if(!x.Gene.statOffsets.Any(v=>v.stat==x.Stat))x.Gene.statOffsets.Add(new StatModifier{stat=x.Stat,value=x.Value});
-  }
+ internal static void ConfigureVef(GeneDef h,GeneDef s,StatDef size,StatDef dodge){
+  VefStatBridge.Apply((h,size,BodyCatalog.CosmeticOffset),(s,size,BodyCatalog.CosmeticOffset),(h,dodge,BodyCatalog.HugeRangedDodgeOffset),(s,dodge,BodyCatalog.SlenderRangedDodgeOffset));
  }
  // This native method also supplies FoodFallPerTick and NeedInterval, so
  // patch it once in BOTH modes, rather than altering metabolism costs.
@@ -71,7 +62,6 @@ public static class BodyEffects {
   var hooks=new[]{
    (Target:AccessTools.Method(typeof(PawnRenderer),"ParallelGetPreRenderResults"),Prefix:nameof(DisableCache),Postfix:(string)null,Transpiler:(string)null),
    (Target:AccessTools.Method(typeof(PawnRenderer),"GetDrawParms"),Prefix:(string)null,Postfix:nameof(ScaleMap),Transpiler:(string)null),
-   (Target:AccessTools.Method(typeof(MassUtility),nameof(MassUtility.Capacity),new[]{typeof(Pawn),typeof(StringBuilder)}),Prefix:(string)null,Postfix:nameof(AddCaravanCapacity),Transpiler:(string)null),
    (Target:AccessTools.Method(typeof(Projectile),"CheckForFreeIntercept"),Prefix:(string)null,Postfix:(string)null,Transpiler:nameof(InterceptTranspiler)),
    (Target:AccessTools.Method(typeof(Projectile),"ImpactSomething"),Prefix:(string)null,Postfix:(string)null,Transpiler:nameof(InterceptTranspiler))
   };
@@ -93,13 +83,6 @@ public static class BodyEffects {
  static void ScaleMap(ref PawnDrawParms __result){
   if(Ready&&!__result.Portrait&&!__result.Cache&&!__result.Statue&&IsShaped(__result.pawn))
    __result.matrix=__result.matrix*Matrix4x4.Scale(new Vector3(BodyCatalog.NativeVisualScale,1f,BodyCatalog.NativeVisualScale));
- }
- static void AddCaravanCapacity(Pawn p,StringBuilder explanation,ref float __result){
-  if(!Ready||__result<=0)return;
-  bool h=IsHuge(p),s=IsSlender(p);
-  var bonus=BodyCatalog.CaravanBonus(h,s);if(bonus<=0)return;
-  __result=BodyCatalog.Carry(__result,h,s);
-  if(explanation!=null)explanation.AppendLine().Append("  ").Append((h?huge:slender).LabelCap.ToString()).Append(": +").Append(bonus.ToString("0")).Append(" kg");
  }
  // Negative dodge increases stray interception. Positive dodge reduces stray
  // interception and also evades otherwise direct hits. Match the native body-size
