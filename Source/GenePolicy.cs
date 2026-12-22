@@ -6,8 +6,9 @@ namespace MHGenetics;
 public static class GenePolicy {
  static bool Same(string a,string b)=>string.Equals(a,b,StringComparison.OrdinalIgnoreCase);
  public static bool IsLegacyPlaceholder(string id)=>Same(id,"MH_RandomPawnGenes_3to5");
+ public static bool IsOwnPackage(string packageId)=>Same(packageId,"mh.pawngenetics");
  public static bool IsDistributionPackage(string packageId)=>
-  Same(packageId,"mh.pawngenetics")||Same(packageId,"mh.randompawngenetics")||
+  IsOwnPackage(packageId)||Same(packageId,"mh.randompawngenetics")||
   Same(packageId,"halicade.randomgeneticsfw");
  public static bool IsDistributionType(Type type){
   for(var t=type;t!=null;t=t.BaseType){

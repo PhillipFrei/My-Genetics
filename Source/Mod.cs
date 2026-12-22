@@ -7,13 +7,14 @@ using RimWorld;
 using UnityEngine;
 namespace MHGenetics;
 public class Options:ModSettings {
- public bool enabled,limit,robust,debug,uninstallPrepared;
+ public bool enabled,limit,robust,debug,uninstallPrepared,catalogEnabled;
  public List<Pool> pools;
  public List<Rule> rules;
  public int active;
  public int min=3,max=5;
  public override void ExposeData(){
   Scribe_Values.Look(ref uninstallPrepared,"uninstallPrepared");
+  Scribe_Values.Look(ref catalogEnabled,"catalogEnabled",false);
   Scribe_Values.Look(ref enabled,"enabled"); Scribe_Values.Look(ref limit,"limit");
   Scribe_Values.Look(ref robust,"robust"); Scribe_Values.Look(ref debug,"debug");
   Scribe_Collections.Look(ref pools,"pools",LookMode.Deep);
@@ -38,6 +39,7 @@ public partial class Entry:Mod {
   framework=ModsConfig.IsActive(CompatibilityPolicy.FrameworkPackage);
   if(legacy)Log.Warning("[MH Genetics] MH Random Pawn Genetics active. Automatic distribution paused.");
   cfg=GetSettings<Options>();
+  GeneEligibility.Activation=new CatalogActivation(cfg.catalogEnabled);
   HistoryStore.OmitOnSave=cfg.uninstallPrepared;
   if(cfg.uninstallPrepared)cfg.enabled=false;
   if(cfg.pools==null||cfg.pools.Count==0){
@@ -59,6 +61,7 @@ public partial class Entry:Mod {
    OwnDefinitionCatalog.Initialize(pack);
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
    allowed=catalog.Values.Where(GeneEligibility.IsAllowed).Select(g=>g.defName).ToHashSet();
+   Log.Message("[MH Genetics] Optional catalog: "+(GeneEligibility.Activation.Active?"active":"inactive")+"; native definitions retained for save compatibility.");
    Log.Message("[MH Genetics] Genes: "+allowed.Count+" eligible, "+(catalog.Count-allowed.Count)+" excluded distributor definitions.");
   });
  }

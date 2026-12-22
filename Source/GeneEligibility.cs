@@ -2,7 +2,18 @@ using System.Linq;
 using Verse;
 namespace MHGenetics;
 public static class GeneEligibility {
- public static bool IsAllowed(GeneDef g)=>
-  g!=null&&GenePolicy.IsAllowed(g.defName,g.modContentPack?.PackageId,g.geneClass)&&
-  (g.modExtensions==null||!g.modExtensions.Any(e=>e!=null&&GenePolicy.IsDistributionType(e.GetType())));
+ // Set once by Entry when the startup registry is ready. Off is the safe default.
+ public static CatalogActivation Activation {get;internal set;}=new(false);
+ public static bool IsAllowed(GeneDef g)=>IsAllowed(g,Activation,OwnDefinitionCatalog.CurrentPack,OwnDefinitionCatalog.Current);
+ public static bool IsAllowed(GeneDef g,CatalogActivation activation,ModContentPack ownPack,DefinitionRegistry registry){
+  if(g==null||string.IsNullOrWhiteSpace(g.defName)||GenePolicy.IsLegacyPlaceholder(g.defName))return false;
+  if(OwnDefinitionCatalog.IsOwned(g,ownPack)||GenePolicy.IsOwnPackage(g.modContentPack?.PackageIdPlayerFacing)){
+   // AP13 only permits ordinary native Gene instances, no custom extensions.
+   // Later custom effects need explicit, separately verified cleanup support.
+   return activation?.Active==true&&OwnDefinitionCatalog.IsRegisteredGene(g,ownPack,registry)&&
+    g.geneClass==typeof(Gene)&&(g.modExtensions==null||g.modExtensions.Count==0);
+  }
+  return GenePolicy.IsAllowed(g.defName,g.modContentPack?.PackageId,g.geneClass)&&
+   (g.modExtensions==null||!g.modExtensions.Any(e=>e!=null&&GenePolicy.IsDistributionType(e.GetType())));
+ }
 }

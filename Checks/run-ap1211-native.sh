@@ -38,6 +38,9 @@ compile -out:hook/test.dll -r:hook/Assembly-CSharp.dll -r:hook/MH_Pawn_Genetics.
 "$dotnet" writer/test.dll "$work/writer"
 "$dotnet" reader/test.dll "$work/writer/prepared.rws"
 "$dotnet" hook/test.dll
+compile -out:hook/catalog.dll -r:hook/Assembly-CSharp.dll -r:hook/MH_Pawn_Genetics.dll "$root/Checks/CatalogRuntimeCheck.cs"
+cp hook/test.runtimeconfig.json hook/catalog.runtimeconfig.json
+"$dotnet" hook/catalog.dll
 if [ "$#" -gt 0 ]; then
  # Only approved caller-selected real saves, never rewritten.
  compile -out:writer/audit.dll -r:writer/MH_Pawn_Genetics.dll "$root/Checks/RealSaveCompatibilityCheck.cs"

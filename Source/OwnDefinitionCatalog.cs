@@ -14,6 +14,10 @@ public static class OwnDefinitionCatalog {
  public static ModContentPack CurrentPack {get;private set;}
  public static bool IsOwned(Def def,ModContentPack pack)=>
   def!=null&&pack!=null&&ReferenceEquals(def.modContentPack,pack);
+ // Only explicitly declared, present definitions owned by our *actual* pack
+ // qualify. A matching prefix, package ID or an absent declaration is not enough.
+ public static bool IsRegisteredGene(GeneDef gene,ModContentPack pack,DefinitionRegistry registry)=>
+  IsOwned(gene,pack)&&registry!=null&&registry.ContainsDiscovered(new DefinitionKey(gene.GetType().FullName,gene.defName),CleanupRoute.GeneTracker);
  public static DefinitionRegistry FromDefinitions(ModContentPack pack,IEnumerable<Def> definitions,IEnumerable<DefinitionDeclaration> declarations){
   if(pack==null)throw new ArgumentNullException(nameof(pack));
   return new DefinitionRegistry(definitions.Where(d=>IsOwned(d,pack))
