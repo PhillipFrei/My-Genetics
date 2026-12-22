@@ -172,3 +172,22 @@ Ein vollständig isolierter macOS-Spielstart konnte wegen fehlender Berechtigung
 - Inaktiv: bestehende oder gespeicherte Gene (inklusive Fremd-Pawns, Genpakete und Xenotypen) bleiben gültig; Definitionen werden absichtlich nicht entfernt. Neue Verteilung eigener Gene durch MH Pawn Genetics wird gesperrt, bestehende Pool-Einträge bleiben gespeichert. Keine Änderung der Wirkung vorhandener Gene und keine dynamische Änderung der DefDatabase. Dies ist ein Schalter für die MH-Verteilung, kein Filter für sämtliche Biotech-/Drittmod-Editoren bzw. Generatoren. Im späteren Katalog müssen zusätzliche Gene die native Zufallsauswahl separat steuern und für jede konkrete Mechanik geprüft werden.
 - Noch keine eigenen produktiven Gene; dies ist die Infrastruktur für AP 14. Der Schalter ist bereits vorhanden. Die in AP 12 erstellte Registry und die Deinstallationsprüfung bleiben aktiv, unabhängig vom Schalter. Neue Gene müssen vor Veröffentlichung klassifiziert und ihre Persistenz/Bereinigung geprüft werden; der finale Spieltest AP 12.11 bleibt offen.
 - `Tests/CatalogPolicyCheck.cs` prüft die Startaktivierung und exakte Registrierungsregeln; `Checks/CatalogRuntimeCheck.cs` prüft die Auswahl mit echten RimWorld-Typen und synthetischen Testdefinitionen. Keine Testdefinitionen werden mit dem Mod ausgeliefert.
+
+## 0.6.0 – AP 14: sechs Kampfgenfamilien (Entwicklungsstand)
+
+18 neue, native Endogen-kompatible Gene, ohne fremde Genmod-Abhängigkeit. Aktivieren: Mod-Optionen > MH Pawn Genetics > Allgemein > Eigenen Genkatalog aktivieren, danach RimWorld neu starten. Anschließend unter Genpools oder Pawns wählen. Stufen haben exklusive eigene Tags; unterschiedliche Familien dürfen kombiniert werden. Keine implizite Überschreibung von DG-, UIG- oder Super-Gendefinitionen. Fremdmod-Statboni können weiterhin zusätzlich wirken.
+
+| Familie | I | II | III | Metabolismus (I/II/III) |
+|---|---:|---:|---:|---|
+| Nahkampfschaden | ×2 | ×3 | ×5 | −4/−6/−8 |
+| Nahkampftempo | ×0,75 | ×0,50 | ×0,20 | −2/−3/−5 |
+| Nahkampfpräzision | +4 | +8 | +20 | −2/−4/−6 |
+| Fernkampfpräzision | +5 | +10 | +25 | −2/−4/−6 |
+| Fernkampftempo | ×0,75 | ×0,50 | ×0,20 | −2/−4/−6 |
+| Zieltempo | ×0,75 | ×0,50 | ×0,20 | −2/−4/−6 |
+
+Tempo-Faktoren betreffen die jeweilige Abkling- bzw. Zielzeit, nicht einen garantierten Multiplikator des gesamten Schadens pro Sekunde. Präzisionswerte sind additive interne Statwerte; native Trefferformeln und Grenzwerte gelten weiterhin. Neue Kosten sind vorläufige Arbeitswerte: bisherige Metabolismuswerte der elf Referenzstufen aus Distraction’s Genes beibehalten, neue Stufen extrapoliert; Komplexität 1/2/3 und Archite 0 als provisorische Testbalance. Das optionale metabolische Limit im MH-Verteiler bleibt unverändert.
+
+Der native Zufallsgenerator darf diese Gene nicht auswählen (`selectionWeight=0`, `canGenerateInGeneSet=false`), auch bei aktiviertem Katalog; zufällige/gezielte MH-Verteilung steuert der Nutzer über Regeln. Bereits vorhandene Gene werden weder entfernt noch deaktiviert, auch wenn der Katalog aus ist. Native manuelle Biotech-Editoren sind nicht global gefiltert. Keine zusätzlichen benutzerdefinierten Genklassen, DefModExtensions, aktiven Fähigkeiten oder Gesundheitszustände. Die 18 stabilen IDs sind ausdrücklich als GeneTracker deklariert und werden beim Deinstallations-Audit berücksichtigt. Genpakete, Fremdmod-Abhängigkeiten und Live-Spielbereinigung benötigen weiterhin die bestehenden Schutzprüfungen.
+
+Enthält englische und deutsche Texte sowie eigenständige provisorische Symbolgrafiken; finale Icons gehören zu AP18. Tests/CombatCatalogCheck.cs validiert DefNames, Werte, Tags, Generationseinstellungen, Übersetzungen und Texturen. Checks/CombatCatalogRuntimeCheck.cs prüft die tatsächliche native Konfliktmethode, Katalogfreigabe und Cleanup-Klassifizierung. Der native 1.7-Build und Live-Abnahme stehen auf diesem Entwicklungszweig noch aus. Installierbare Version erst nach Build/Tests freigeben. Quellen: Genkatalog-Spezifikation 0.4, lokal eingesehene Distraction’s Genes/FightingGeneDefs.xml (3545870587), native GeneDef-Felder aus Assembly-CSharp.dll von RimWorld 1.7.

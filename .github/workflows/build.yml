@@ -1,7 +1,7 @@
 name: Genetics
 on:
   push:
-    branches: [main]
+    branches: [main, ap14-combat-catalog]
   workflow_dispatch:
 permissions:
   contents: read

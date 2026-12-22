@@ -4,11 +4,12 @@ using System.Linq;
 using Verse;
 namespace MHGenetics;
 public static class OwnDefinitionCatalog {
- // AP12.6: the current distributor contains no own game-content definitions.
+ // AP14: explicit native combat genes; retain identities for save auditing.
  // Each future definition must add a type + stable defName + required route
  // here, including hidden companion defs. Never declare a vanilla/mod def.
  // Keep retired IDs in the manifest until their migration is supported.
- static readonly DefinitionDeclaration[] manifest=Array.Empty<DefinitionDeclaration>();
+ static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Select(id=>
+  new DefinitionDeclaration(new DefinitionKey(typeof(GeneDef).FullName,id),CleanupRoute.GeneTracker)).ToArray();
  public const string PackageId="mh.pawngenetics";
  public static DefinitionRegistry Current {get;private set;}
  public static ModContentPack CurrentPack {get;private set;}

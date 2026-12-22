@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native stat-only genes. Native random generation stays disabled; MH controls distribution. -->
+  <GeneDef>
+    <defName>MH_Combat_MeleeDamage_1</defName>
+    <label>melee damage I</label>
+    <description>Multiplies melee damage by 2. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeDamage_1</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>500</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeDamage</li></exclusionTags>
+    <statFactors><MeleeDamageFactor>2</MeleeDamageFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeDamage_2</defName>
+    <label>melee damage II</label>
+    <description>Multiplies melee damage by 3. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeDamage_2</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>501</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeDamage</li></exclusionTags>
+    <statFactors><MeleeDamageFactor>3</MeleeDamageFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeDamage_3</defName>
+    <label>melee damage III</label>
+    <description>Multiplies melee damage by 5. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeDamage_3</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>502</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-8</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeDamage</li></exclusionTags>
+    <statFactors><MeleeDamageFactor>5</MeleeDamageFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeSpeed_1</defName>
+    <label>melee attack speed I</label>
+    <description>Reduces melee attack recovery time to 75% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeSpeed_1</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>510</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeSpeed</li></exclusionTags>
+    <statFactors><MeleeCooldownFactor>0.75</MeleeCooldownFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeSpeed_2</defName>
+    <label>melee attack speed II</label>
+    <description>Reduces melee attack recovery time to 50% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeSpeed_2</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>511</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeSpeed</li></exclusionTags>
+    <statFactors><MeleeCooldownFactor>0.5</MeleeCooldownFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeSpeed_3</defName>
+    <label>melee attack speed III</label>
+    <description>Reduces melee attack recovery time to 20% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeSpeed_3</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>512</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-5</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeSpeed</li></exclusionTags>
+    <statFactors><MeleeCooldownFactor>0.2</MeleeCooldownFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeAccuracy_1</defName>
+    <label>melee accuracy I</label>
+    <description>Adds 4 to the underlying melee accuracy stat. Final hit chance still uses the game's normal accuracy calculation. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeAccuracy_1</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>520</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeAccuracy</li></exclusionTags>
+    <statOffsets><MeleeHitChance>4</MeleeHitChance></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeAccuracy_2</defName>
+    <label>melee accuracy II</label>
+    <description>Adds 8 to the underlying melee accuracy stat. Final hit chance still uses the game's normal accuracy calculation. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeAccuracy_2</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>521</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeAccuracy</li></exclusionTags>
+    <statOffsets><MeleeHitChance>8</MeleeHitChance></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_MeleeAccuracy_3</defName>
+    <label>melee accuracy III</label>
+    <description>Adds 20 to the underlying melee accuracy stat. Final hit chance still uses the game's normal accuracy calculation. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/MeleeAccuracy_3</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>522</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_MeleeAccuracy</li></exclusionTags>
+    <statOffsets><MeleeHitChance>20</MeleeHitChance></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_RangedAccuracy_1</defName>
+    <label>ranged accuracy I</label>
+    <description>Adds 5 to the underlying ranged accuracy stat. Final hit chance still uses the game's normal accuracy calculation. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/RangedAccuracy_1</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>530</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_RangedAccuracy</li></exclusionTags>
+    <statOffsets><ShootingAccuracyPawn>5</ShootingAccuracyPawn></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_RangedAccuracy_2</defName>
+    <label>ranged accuracy II</label>
+    <description>Adds 10 to the underlying ranged accuracy stat. Final hit chance still uses the game's normal accuracy calculation. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/RangedAccuracy_2</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>531</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_RangedAccuracy</li></exclusionTags>
+    <statOffsets><ShootingAccuracyPawn>10</ShootingAccuracyPawn></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_RangedAccuracy_3</defName>
+    <label>ranged accuracy III</label>
+    <description>Adds 25 to the underlying ranged accuracy stat. Final hit chance still uses the game's normal accuracy calculation. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/RangedAccuracy_3</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>532</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_RangedAccuracy</li></exclusionTags>
+    <statOffsets><ShootingAccuracyPawn>25</ShootingAccuracyPawn></statOffsets>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_RangedSpeed_1</defName>
+    <label>ranged recovery speed I</label>
+    <description>Reduces ranged weapon recovery time to 75% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/RangedSpeed_1</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>540</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_RangedSpeed</li></exclusionTags>
+    <statFactors><RangedCooldownFactor>0.75</RangedCooldownFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_RangedSpeed_2</defName>
+    <label>ranged recovery speed II</label>
+    <description>Reduces ranged weapon recovery time to 50% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/RangedSpeed_2</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>541</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_RangedSpeed</li></exclusionTags>
+    <statFactors><RangedCooldownFactor>0.5</RangedCooldownFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_RangedSpeed_3</defName>
+    <label>ranged recovery speed III</label>
+    <description>Reduces ranged weapon recovery time to 20% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/RangedSpeed_3</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>542</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_RangedSpeed</li></exclusionTags>
+    <statFactors><RangedCooldownFactor>0.2</RangedCooldownFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_AimSpeed_1</defName>
+    <label>aiming speed I</label>
+    <description>Reduces weapon aiming time to 75% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/AimSpeed_1</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>550</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_AimSpeed</li></exclusionTags>
+    <statFactors><AimingDelayFactor>0.75</AimingDelayFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_AimSpeed_2</defName>
+    <label>aiming speed II</label>
+    <description>Reduces weapon aiming time to 50% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/AimSpeed_2</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>551</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_AimSpeed</li></exclusionTags>
+    <statFactors><AimingDelayFactor>0.5</AimingDelayFactor></statFactors>
+  </GeneDef>
+
+  <GeneDef>
+    <defName>MH_Combat_AimSpeed_3</defName>
+    <label>aiming speed III</label>
+    <description>Reduces weapon aiming time to 20% of its normal value. Other combat timings still apply. Only one stage of this gene family can be active.</description>
+    <iconPath>MHGenetics/Combat/AimSpeed_3</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>552</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags><li>MH_Combat_AimSpeed</li></exclusionTags>
+    <statFactors><AimingDelayFactor>0.2</AimingDelayFactor></statFactors>
+  </GeneDef>
+</Defs>

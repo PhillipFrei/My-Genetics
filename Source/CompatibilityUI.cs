@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Verse;
 using UnityEngine;
 namespace MHGenetics;
@@ -18,7 +19,7 @@ public partial class Entry {
   Widgets.BeginScrollView(new Rect(0,46,w,height),ref compatibilityScroll,new Rect(0,0,w-22,contentHeight));
   try{
    var l=new Listing_Standard();l.Begin(new Rect(0,0,w-22,contentHeight));
-   l.Label("MH Pawn Genetics 0.5.0 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
+   l.Label("MH Pawn Genetics 0.6.0 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
    l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    l.Label(!HistoryStore.Ready||history?.LoadFailed==true?
      T("Historienfehler: Genverteilung pausiert.","History error: gene distribution paused."):
@@ -31,7 +32,11 @@ public partial class Entry {
    if(activation.RestartRequired(cfg.catalogEnabled))l.Label(T("Änderung wird nach einem vollständigen RimWorld-Neustart wirksam.","Change takes effect after a full RimWorld restart."));
    l.Label(T("Beim Abschalten bleiben vorhandene Gene und ihre Wirkung erhalten. Neue MH-Verteilung eigener Gene wird gesperrt.","Turning off retains existing genes and their effects. New MH distribution of own genes is blocked."));
    if(OwnDefinitionCatalog.Current==null)l.Label(T("Genregistrierung nicht verfügbar: eigene Gene gesperrt.","Gene registry unavailable: own genes blocked."));
-   else if(OwnDefinitionCatalog.Current.DiscoveredCount==0)l.Label(T("Derzeit enthält der eigene Katalog noch keine neuen Gene.","The own catalog does not contain new genes yet."));
+   else {
+    var count=CombatCatalog.GeneIds.Count(id=>allowed.Contains(id));
+    l.Label(T("Kampfgene zur MH-Verteilung verfügbar: ","Combat genes available for MH distribution: ")+count+" / "+CombatCatalog.GeneIds.Count);
+    if(OwnDefinitionCatalog.Current.MissingCount>0)l.Label(T("Warnung: eigene Definitionen fehlen. Player.log prüfen.","Warning: missing own definitions. Check Player.log."));
+   }
    l.Gap();
    RemovalOptions(l,history);
    l.Gap();

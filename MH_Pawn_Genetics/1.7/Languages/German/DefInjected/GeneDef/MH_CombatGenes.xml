@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MH_Combat_MeleeDamage_1.label>Nahkampfschaden I</MH_Combat_MeleeDamage_1.label>
+  <MH_Combat_MeleeDamage_1.description>Multipliziert den Nahkampfschaden mit 2. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeDamage_1.description>
+  <MH_Combat_MeleeDamage_2.label>Nahkampfschaden II</MH_Combat_MeleeDamage_2.label>
+  <MH_Combat_MeleeDamage_2.description>Multipliziert den Nahkampfschaden mit 3. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeDamage_2.description>
+  <MH_Combat_MeleeDamage_3.label>Nahkampfschaden III</MH_Combat_MeleeDamage_3.label>
+  <MH_Combat_MeleeDamage_3.description>Multipliziert den Nahkampfschaden mit 5. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeDamage_3.description>
+  <MH_Combat_MeleeSpeed_1.label>Nahkampftempo I</MH_Combat_MeleeSpeed_1.label>
+  <MH_Combat_MeleeSpeed_1.description>Verkürzt die Nahkampf-Abklingzeit auf 75 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeSpeed_1.description>
+  <MH_Combat_MeleeSpeed_2.label>Nahkampftempo II</MH_Combat_MeleeSpeed_2.label>
+  <MH_Combat_MeleeSpeed_2.description>Verkürzt die Nahkampf-Abklingzeit auf 50 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeSpeed_2.description>
+  <MH_Combat_MeleeSpeed_3.label>Nahkampftempo III</MH_Combat_MeleeSpeed_3.label>
+  <MH_Combat_MeleeSpeed_3.description>Verkürzt die Nahkampf-Abklingzeit auf 20 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeSpeed_3.description>
+  <MH_Combat_MeleeAccuracy_1.label>Nahkampfpräzision I</MH_Combat_MeleeAccuracy_1.label>
+  <MH_Combat_MeleeAccuracy_1.description>Erhöht den internen Wert für Nahkampfpräzision um 4. Die endgültige Trefferchance folgt weiterhin der normalen Spielberechnung. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeAccuracy_1.description>
+  <MH_Combat_MeleeAccuracy_2.label>Nahkampfpräzision II</MH_Combat_MeleeAccuracy_2.label>
+  <MH_Combat_MeleeAccuracy_2.description>Erhöht den internen Wert für Nahkampfpräzision um 8. Die endgültige Trefferchance folgt weiterhin der normalen Spielberechnung. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeAccuracy_2.description>
+  <MH_Combat_MeleeAccuracy_3.label>Nahkampfpräzision III</MH_Combat_MeleeAccuracy_3.label>
+  <MH_Combat_MeleeAccuracy_3.description>Erhöht den internen Wert für Nahkampfpräzision um 20. Die endgültige Trefferchance folgt weiterhin der normalen Spielberechnung. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_MeleeAccuracy_3.description>
+  <MH_Combat_RangedAccuracy_1.label>Fernkampfpräzision I</MH_Combat_RangedAccuracy_1.label>
+  <MH_Combat_RangedAccuracy_1.description>Erhöht den internen Wert für Fernkampfpräzision um 5. Die endgültige Trefferchance folgt weiterhin der normalen Spielberechnung. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_RangedAccuracy_1.description>
+  <MH_Combat_RangedAccuracy_2.label>Fernkampfpräzision II</MH_Combat_RangedAccuracy_2.label>
+  <MH_Combat_RangedAccuracy_2.description>Erhöht den internen Wert für Fernkampfpräzision um 10. Die endgültige Trefferchance folgt weiterhin der normalen Spielberechnung. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_RangedAccuracy_2.description>
+  <MH_Combat_RangedAccuracy_3.label>Fernkampfpräzision III</MH_Combat_RangedAccuracy_3.label>
+  <MH_Combat_RangedAccuracy_3.description>Erhöht den internen Wert für Fernkampfpräzision um 25. Die endgültige Trefferchance folgt weiterhin der normalen Spielberechnung. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_RangedAccuracy_3.description>
+  <MH_Combat_RangedSpeed_1.label>Fernkampftempo I</MH_Combat_RangedSpeed_1.label>
+  <MH_Combat_RangedSpeed_1.description>Verkürzt die Fernkampf-Abklingzeit auf 75 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_RangedSpeed_1.description>
+  <MH_Combat_RangedSpeed_2.label>Fernkampftempo II</MH_Combat_RangedSpeed_2.label>
+  <MH_Combat_RangedSpeed_2.description>Verkürzt die Fernkampf-Abklingzeit auf 50 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_RangedSpeed_2.description>
+  <MH_Combat_RangedSpeed_3.label>Fernkampftempo III</MH_Combat_RangedSpeed_3.label>
+  <MH_Combat_RangedSpeed_3.description>Verkürzt die Fernkampf-Abklingzeit auf 20 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_RangedSpeed_3.description>
+  <MH_Combat_AimSpeed_1.label>Zieltempo I</MH_Combat_AimSpeed_1.label>
+  <MH_Combat_AimSpeed_1.description>Verkürzt die Zielzeit auf 75 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_AimSpeed_1.description>
+  <MH_Combat_AimSpeed_2.label>Zieltempo II</MH_Combat_AimSpeed_2.label>
+  <MH_Combat_AimSpeed_2.description>Verkürzt die Zielzeit auf 50 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_AimSpeed_2.description>
+  <MH_Combat_AimSpeed_3.label>Zieltempo III</MH_Combat_AimSpeed_3.label>
+  <MH_Combat_AimSpeed_3.description>Verkürzt die Zielzeit auf 20 % des Normalwerts. Weitere Kampfzeiten bleiben unverändert. Pro Genfamilie kann nur eine Stufe aktiv sein.</MH_Combat_AimSpeed_3.description>
+</LanguageData>
