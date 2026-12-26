@@ -53,6 +53,25 @@ class PowerRuntimeCheck {
    wh.Unpatch(m,HarmonyPatchType.All,wh.Id);
   }
   Check(typeof(TravellingTransporters).Assembly==typeof(Ability).Assembly&&typeof(ActiveTransporterInfo).Assembly==typeof(Ability).Assembly&&typeof(TransportersArrivalAction_FormCaravan).Assembly==typeof(Ability).Assembly&&typeof(IThingHolder).IsAssignableFrom(typeof(TravellingTransporters)),"Native persistent transit holder and arrival action");
-  Console.WriteLine("OK AP17.4a/b actual native comp allowlist, world teardown, four global hooks and native travel types registered");
+  // Execute the actual native property on an isolated unspawned Pawn:
+  // its first branch must reject before any faction/Unity hooks are needed.
+  var off=Raw<Pawn>();
+  AccessTools.Field(typeof(Thing),"mapIndexOrState").SetValue(off,(sbyte)-1);
+  Check(!off.Spawned&&!off.IsColonistPlayerControlled,"Native off-map player-control property rejects caravan pawns");
+  Check(PowerCatalog.WorldCasterAllowed(true,true,true,false,true,false,false,true),"Separate caravan actor check accepts valid owner");
+  Check(!PowerCatalog.WorldCasterAllowed(true,true,true,false,false,false,false,true),"Native-owner restriction rejects non-owner");
+  // Exercise native registration of an EMPTY carrier in isolation; its
+  // parent, deep child listing and save-pawn reference mode are initialized
+  // by the native method before any live pawn would be moved.
+  var ship=Raw<TravellingTransporters>();
+  AccessTools.Field(typeof(TravellingTransporters),"transporters").SetValue(ship,new List<ActiveTransporterInfo>());
+  var holder=new ActiveTransporterInfo();
+  Check(holder.innerContainer!=null&&holder.innerContainer.Count==0,"Native carrier initializes an empty container");
+  ship.AddTransporter(holder,false);
+  Check(ReferenceEquals(holder.ParentHolder,ship)&&holder.savePawnsWithReferenceMode,"Native attach-first establishes reference save mode");
+  var children=new List<IThingHolder>();ship.GetChildHolders(children);
+  Check(children.Contains(holder)&&!ship.ContainsPawn(off),"Native transit exposes its container to cleanup traversal (empty)");
+  Check(typeof(JobDriver_CastAbilityWorld).Assembly==typeof(Ability).Assembly,"World cast uses actual native driver");
+  Console.WriteLine("OK AP17.4c-reviewed native comp allowlist, actual off-map property, attach-first native transit, four global hooks and world driver");
  }
 }

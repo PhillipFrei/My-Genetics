@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <MHG_WorldCaster>Only a conscious player-controlled colonist with the active power can travel.</MHG_WorldCaster>
+  <MHG_WorldCaster>Only a conscious player colonist who can own a caravan and has the active power can travel.</MHG_WorldCaster>
   <MHG_WorldSource>Travel requires a spawned map pawn or a normal player caravan without a shuttle.</MHG_WorldSource>
   <MHG_WorldDestination>Select a different passable surface tile on the same planet layer.</MHG_WorldDestination>
   <MHG_WorldRange>Destination is outside flight range (4 × movement speed).</MHG_WorldRange>

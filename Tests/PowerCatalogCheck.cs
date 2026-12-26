@@ -37,6 +37,15 @@ internal static class PowerCatalogCheck {
    Check((int)d.Element("cooldownTicksRange")==PowerCatalog.WorldCooldown(id),"World cooldown "+id);
    if(id!=PowerCatalog.Flight)Check((int)d.Element("statBases").Element("Ability_EffectRadius")==PowerCatalog.GroupRadius(id),"Group radius "+id);
   }
+  // Every relevant branch, especially the off-map caravan member that the
+  // native Spawned-dependent player-control property rejects.
+  for(int m=0;m<256;m++){
+   bool alive=(m&1)!=0,conscious=(m&2)!=0,colonist=(m&4)!=0,mental=(m&8)!=0,owner=(m&16)!=0,spawned=(m&32)!=0,mapControlled=(m&64)!=0,caravanMember=(m&128)!=0;
+   Check(PowerCatalog.WorldCasterAllowed(alive,conscious,colonist,mental,owner,spawned,mapControlled,caravanMember)==
+      (alive&&conscious&&colonist&&!mental&&owner&&(spawned?mapControlled:caravanMember)),"World caster map/caravan eligibility "+m);
+  }
+  Check(PowerCatalog.WorldCasterAllowed(true,true,true,false,true,false,false,true),"An off-map player caravan owner must be eligible");
+  Check(!PowerCatalog.WorldCasterAllowed(true,true,true,false,false,false,false,true),"Non-owner must not create invalid caravan");
   Check(PowerCatalog.GroupRadius(PowerCatalog.Gate)==10&&PowerCatalog.GroupRadius(PowerCatalog.Rift)==200,"Original radii");
   Check((float)ab[PowerCatalog.GateAbility].Element("verbProperties").Element("warmupTime")==2&&(float)ab[PowerCatalog.RiftAbility].Element("verbProperties").Element("warmupTime")==5,"Original warmup");
   Check(PowerCatalog.FlightInRange(20,5)&&!PowerCatalog.FlightInRange(20.1f,5)&&!PowerCatalog.FlightInRange(0,5)&&!PowerCatalog.FlightInRange(1,0)&&!PowerCatalog.FlightInRange(float.NaN,5)&&!PowerCatalog.FlightInRange(1,float.PositiveInfinity),"Flight range boundary and invalid values");
@@ -57,6 +66,12 @@ internal static class PowerCatalogCheck {
   var transit="<savegame><game><world><worldObjects><worldObjects><li Class='RimWorld.Planet.TravellingTransporters'><def>TravellingTransporters</def><arrivalAction Class='RimWorld.Planet.TransportersArrivalAction_FormCaravan'/><pods><li><innerContainer><innerList><li Class='Pawn'><def>Human</def><genes><endogenes><li><def>"+PowerCatalog.Flight+"</def></li></endogenes></genes><abilities><li><def>"+PowerCatalog.FlightAbility+"</def><Id>123</Id></li></abilities></li></innerList></innerContainer></li></pods></li></worldObjects></worldObjects></world></game></savegame>";
   using var ts=new MemoryStream(System.Text.Encoding.UTF8.GetBytes(transit));
   Check(UninstallAudit.Scan(ts,reg).DefinitionReferences==2,"Only own gene and native ability in vanilla transit; no owned world object");
-  Console.WriteLine("OK AP17.4a/b eight genes, five local + three world native abilities, range, target filters, transit and save audit");
+  var refTransit="<savegame><game><world><worldPawns><pawnsAlive><li Class='Pawn'><def>Human</def><id>Human_42</id><genes><endogenes><li><def>"+PowerCatalog.Flight+"</def></li></endogenes></genes><abilities><li><def>"+PowerCatalog.FlightAbility+"</def><Id>123</Id></li></abilities></li></pawnsAlive></worldPawns><worldObjects><worldObjects><li Class='RimWorld.Planet.TravellingTransporters'><def>TravellingTransporters</def><arrivalAction Class='RimWorld.Planet.TransportersArrivalAction_FormCaravan'/><pods><li><savePawnsWithReferenceMode>True</savePawnsWithReferenceMode><tmpSavedPawns><li>Thing_Human_42</li></tmpSavedPawns><innerContainer/></li></pods></li></worldObjects></worldObjects></world></game></savegame>";
+  var doc=new System.Xml.XmlDocument();doc.LoadXml(refTransit);
+  var refAudit=SaveDependencies.Scan(doc.DocumentElement["game"],reg);
+  Check(refAudit.Findings.Count(f=>f.Source==DependencySource.Definition&&f.Area==DependencyArea.WorldPawnAlive)==2,"Reference-mode world pawn and ability remain visible to dependency scan");
+  using var rs=new MemoryStream(System.Text.Encoding.UTF8.GetBytes(refTransit));
+  Check(UninstallAudit.Scan(rs,reg).DefinitionReferences==2,"No extra mod transit definition in reference-mode save");
+  Console.WriteLine("OK AP17.4c-reviewed eight genes, five local + three world native abilities, range, target filters, transit and save audit");
  }
 }

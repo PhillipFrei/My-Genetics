@@ -23,7 +23,9 @@ public static class WorldPowerEffects {
    var a=DefDatabase<AbilityDef>.GetNamedSilentFail(PowerCatalog.AbilityFor(id));
    if(!OwnDefinitionCatalog.IsRegisteredGene(g,pack,OwnDefinitionCatalog.Current)||
       !NativeCleanup.Declared(a,pack,OwnDefinitionCatalog.Current,CleanupRoute.AbilityTracker)||
-      !NativeEffectCleanup.SimpleAbilityDef(a)||g.abilities?.Count!=1||!ReferenceEquals(g.abilities[0],a))return;
+      !NativeEffectCleanup.SimpleAbilityDef(a)||g.abilities?.Count!=1||!ReferenceEquals(g.abilities[0],a)){
+    Log.Warning("[MH Genetics] World power registry validation failed: "+id);owned.Clear();genes.Clear();return;
+   }
    owned.Add(a,id);genes.Add(id,g);
   }
   Ready=Install(new Harmony("mh.pawngenetics.worldpowers"));
@@ -49,17 +51,35 @@ public static class WorldPowerEffects {
  // Targeting may run per frame. Never mutate anything or enumerate all
  // pawns in the expensive map-wide radius from the world targeter.
  static bool Target(Ability a,GlobalTargetInfo target,string id,out PlanetTile origin,out Map map,out Caravan caravan,out string why){
+  try{return TargetCore(a,target,id,out origin,out map,out caravan,out why);}
+  catch(Exception e){
+   origin=PlanetTile.Invalid;map=null;caravan=null;why="MHG_WorldDestination".Translate();
+   Log.WarningOnce("[MH Genetics] World destination validation failed safely: "+e.Message,174210);
+   return false;
+  }
+ }
+ static bool TargetCore(Ability a,GlobalTargetInfo target,string id,out PlanetTile origin,out Map map,out Caravan caravan,out string why){
   origin=PlanetTile.Invalid;map=null;caravan=null;why=null;
-  var p=a.pawn;
-  if(!Ready||Scribe.mode!=LoadSaveMode.Inactive||p==null||p.Dead||p.Downed||p.Faction!=Faction.OfPlayer||!p.IsColonistPlayerControlled||
+  var p=a?.pawn;
+  if(!Ready||Scribe.mode!=LoadSaveMode.Inactive||p==null||p.Dead||p.Downed||p.Faction!=Faction.OfPlayer||
      !genes.TryGetValue(id,out var g)||p.genes?.HasActiveGene(g)!=true||a.OnCooldown||!a.CanCast){why="MHG_WorldCaster".Translate();return false;}
-  map=p.Spawned?p.Map:null;caravan=map==null?p.GetCaravan():null;
-  if(map==null&&(caravan==null||!caravan.Spawned||!caravan.IsPlayerControlled||caravan.Shuttle!=null)){
+  bool spawned=p.Spawned;
+  map=spawned?p.Map:null;caravan=spawned?null:p.GetCaravan();
+  bool caravanMember=caravan!=null&&caravan.Spawned&&caravan.IsPlayerControlled&&caravan.ContainsPawn(p)&&caravan.Shuttle==null;
+  if((spawned&&map==null)||(!spawned&&!caravanMember)){
    why="MHG_WorldSource".Translate();return false;
   }
+  // Real RW1.7 Pawn.IsColonistPlayerControlled returns false as soon as
+  // Spawned is false. Use it on the map only. Additionally require the
+  // native caravan owner rule, including for a solo flight from the map.
+  if(!PowerCatalog.WorldCasterAllowed(!p.Dead,!p.Downed,p.IsColonist,p.MentalStateDef!=null,
+       CaravanUtility.IsOwner(p,Faction.OfPlayer),spawned,spawned&&p.IsColonistPlayerControlled,caravanMember)){
+   why="MHG_WorldCaster".Translate();return false;
+  }
   origin=map!=null?map.Tile:caravan.Tile;
+  if(!target.IsValid){why="MHG_WorldDestination".Translate();return false;}
   var dst=target.Tile;
-  if(!target.IsValid||!origin.Valid||!dst.Valid||origin==dst||origin.Layer!=dst.Layer||
+  if(!origin.Valid||!dst.Valid||origin==dst||origin.Layer!=dst.Layer||
      !origin.Layer.IsRootSurface||!origin.LayerDef.canFormCaravans||!dst.LayerDef.canFormCaravans||
      Find.World.Impassable(origin)||Find.World.Impassable(dst)){
    why="MHG_WorldDestination".Translate();return false;
@@ -140,54 +160,76 @@ public static class WorldPowerEffects {
   if(home!=null)CaravanEnterMapUtility.Enter(caravan,home,CaravanEnterMode.Edge,CaravanDropInventoryMode.DoNotDrop,false);
  }
  static bool Fly(TravelPlan plan,Caravan caravan){
-  // Native object and native arrival action survive removal of this mod.
-  // AddTransporter must be called on a spawned object, not before WorldObjects.Add.
+  // Attach the EMPTY native pod first. This establishes its real parent and
+  // reference-mode save behavior before any pawn leaves the source owner.
+  // Source members are already world pawns; never move them to an unowned
+  // ThingOwner and only destroy a demonstrably empty source or transport.
   var ship=WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.TravellingTransporters) as TravellingTransporters;
   if(ship==null)throw new InvalidOperationException("Native travelling transport definition unavailable");
   ship.Tile=caravan.Tile;
   ship.SetFaction(Faction.OfPlayer);
   ship.destinationTile=plan.Destination;
-  // At arrival, a vanilla caravan is created. The player can enter any
-  // settlement/site through the usual native menu. No map-generation callback.
   ship.arrivalAction=new TransportersArrivalAction_FormCaravan();
   var contents=new ActiveTransporterInfo{leaveSlag=false};
   var source=caravan.GetDirectlyHeldThings();
-  var roster=caravan.PawnsListForReading.ToArray();
+  var roster=caravan.PawnsListForReading.OrderBy(p=>ReferenceEquals(p,plan.Caster)?1:0).ToArray();
   bool attached=false;
   try{
+   if(roster.Length==0||!roster.All(p=>source.Contains(p)&&p.IsWorldPawn())||
+      !roster.Any(p=>CaravanUtility.IsOwner(p,Faction.OfPlayer)))
+    throw new InvalidOperationException("Native flight requires an intact world pawn roster and a caravan owner");
    Find.WorldObjects.Add(ship);
-   foreach(Pawn p in roster){
-    if(!source.TryTransferToContainer(p,contents.innerContainer,true)||!contents.innerContainer.Contains(p))
-     throw new InvalidOperationException("Native flight cargo transfer failed");
-   }
-   if(caravan.PawnsListForReading.Count!=0||roster.Any(p=>!contents.innerContainer.Contains(p)))
-    throw new InvalidOperationException("Incomplete native flight roster");
    ship.AddTransporter(contents,false);
    attached=true;
-   // Do not destroy a caravan with a remaining member.
-   if(caravan.PawnsListForReading.Count==0&&!caravan.Destroyed)caravan.Destroy();
+   // Native ThingOwner transfer keeps the same Pawn instance and inventory.
+   // Do not merge stacks (pawns are individuals).
+   foreach(Pawn p in roster){
+    if(!source.TryTransferToContainer(p,contents.innerContainer,false)||!contents.innerContainer.Contains(p)||!ship.ContainsPawn(p))
+     throw new InvalidOperationException("Native flight cargo transfer failed");
+   }
+   if(caravan.PawnsListForReading.Count!=0||source.Count!=0||
+      roster.Any(p=>!contents.innerContainer.Contains(p)||!ship.ContainsPawn(p)||!p.IsWorldPawn()))
+    throw new InvalidOperationException("Incomplete native flight roster");
+   if(!caravan.Destroyed)caravan.Destroy();
    return true;
   }catch(Exception e){
-   // A registered transporter with pawns must never be destroyed as a
-   // rollback strategy. Before attachment, return all moved pawns to the
-   // exact source owner, preserving inventory, factions and native IDs.
-   attached=attached||roster.Any(p=>ship.ContainsPawn(p));
-   if(!attached){
-    bool restored=true;
-    foreach(Pawn p in roster.Where(x=>contents.innerContainer.Contains(x)))
-     if(!contents.innerContainer.TryTransferToContainer(p,source,true)||!source.Contains(p))restored=false;
-    if(restored&&contents.innerContainer.Count==0){
-     if(ship.Spawned&&!ship.Destroyed)ship.Destroy();
-    }else if(contents.innerContainer.Count>0){
-     // Preserve any remaining pawns in an ordinary native carrier instead
-     // of leaving them in an unattached ThingOwner.
-     ship.destinationTile=plan.Origin;
-     if(!ship.Spawned)Find.WorldObjects.Add(ship);
-     ship.AddTransporter(contents,false);
+   // The native holder remains attached during recovery. Set the destination
+   // back to the departure tile BEFORE rollback (a remaining carrier can
+   // resolve with native arrival instead of continuing on a failed journey).
+   ship.destinationTile=plan.Origin;
+   foreach(Pawn p in roster.OrderBy(p=>ReferenceEquals(p,plan.Caster)?0:1)){
+    try{
+     if(contents.innerContainer.Contains(p)){
+      if(!contents.innerContainer.TryTransferToContainer(p,source,false)||!source.Contains(p))
+       Log.Warning("[MH Genetics] Pawn remains protected in the native return carrier: "+p);
+     }else if(!source.Contains(p)&&p.holdingOwner==null&&!p.Spawned&&!p.Destroyed){
+      // A foreign exception may occur between native Remove and TryAdd.
+      // Re-own only an actually ownerless, unspawned instance; never clone.
+      if(!source.TryAdd(p,false)&&attached&&!contents.innerContainer.TryAdd(p,false))
+       Log.Error("[MH Genetics] Could not restore ownerless world pawn: "+p);
+     }
+    }catch(Exception restoreError){
+     Log.Error("[MH Genetics] Native flight rollback encountered an error for "+p+": "+restoreError);
     }
    }
-   Log.Error("[MH Genetics] World flight stopped or partially transferred; inspect the native caravan and transporter: "+e);
-   return attached;
+   // A nonempty carrier is intentionally left to the native arrival action.
+   // Its contents already have an actual world owner at this point.
+   if(ship.Spawned&&!ship.Destroyed&&contents.innerContainer.Count==0){
+    try{ship.Destroy();}catch(Exception destroyError){Log.Error("[MH Genetics] Empty flight carrier cleanup failed: "+destroyError);}
+   }
+   if(contents.innerContainer.Count>0&&source.Count>0&&caravan.Spawned&&!caravan.Destroyed){
+    // Residual passengers may have no caravan owner after a partial rollback.
+    // Return them to their original caravan rather than forming a new one.
+    try{
+     caravan.Notify_Teleported();
+     ship.arrivalAction=new TransportersArrivalAction_GiveToCaravan(caravan);
+    }catch(Exception returnError){Log.Error("[MH Genetics] Native return routing failed: "+returnError);}
+   }
+   if(contents.innerContainer.Count>0&&source.Count==0&&!caravan.Destroyed){
+    try{caravan.Destroy();}catch(Exception destroyError){Log.Error("[MH Genetics] Empty flight source cleanup failed: "+destroyError);}
+   }
+   Log.Error("[MH Genetics] World flight stopped or partially transferred; inspect the native caravan and return transporter: "+e);
+   return false;
   }
  }
  static bool Activate(Ability __instance,GlobalTargetInfo __0,ref bool __result){

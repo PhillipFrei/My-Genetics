@@ -15,6 +15,11 @@ public static class PowerCatalog {
  public static IReadOnlyList<string> WorldAbilityIds {get;}=Array.AsReadOnly(new[]{GateAbility,RiftAbility,FlightAbility});
  public static bool IsWorldGene(string id)=>WorldGeneIds.Contains(id);
  public static bool IsWorldAbility(string id)=>WorldAbilityIds.Contains(id);
+ // Native IsColonistPlayerControlled explicitly requires Spawned; it
+ // cannot describe a colonist in a caravan. A caravan caster must be a
+ // valid native owner, not a prisoner, slave or member of a different owner.
+ public static bool WorldCasterAllowed(bool living,bool conscious,bool playerColonist,bool inMentalState,bool caravanOwner,bool spawned,bool mapControlled,bool playerCaravanMember)=>
+  living&&conscious&&playerColonist&&!inMentalState&&caravanOwner&&(spawned?mapControlled:playerCaravanMember);
  public static int GroupRadius(string id)=>id==Gate?10:id==Rift?200:0;
  public static int WorldCooldown(string id)=>id==Rift?10000:1250;
  public static bool FlightInRange(float distance,float speed)=>float.IsFinite(distance)&&float.IsFinite(speed)&&distance>0&&speed>0&&distance<=4f*speed;

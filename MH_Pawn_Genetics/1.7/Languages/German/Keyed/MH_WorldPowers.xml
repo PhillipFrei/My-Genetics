@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <MHG_WorldCaster>Nur ein handlungsfähiger, spielergesteuerter Kolonist mit aktivem Gen kann reisen.</MHG_WorldCaster>
+  <MHG_WorldCaster>Nur ein handlungsfähiger Spielerkolonist mit aktivem Gen, der eine Karawane führen kann, kann reisen.</MHG_WorldCaster>
   <MHG_WorldSource>Benötigt einen Pawn auf einer Karte oder eine normale Spielerkarawane ohne Shuttle.</MHG_WorldSource>
   <MHG_WorldDestination>Wähle eine andere betretbare Oberflächenkachel auf derselben Planetenebene.</MHG_WorldDestination>
   <MHG_WorldRange>Ziel außerhalb der Flugreichweite (4 × Bewegungsgeschwindigkeit).</MHG_WorldRange>
