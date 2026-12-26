@@ -1,0 +1,544 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Super_Strength</defName>
+    <label>super strength</label>
+    <description>Enhanced strength. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Strength</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>800</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Strength</li>
+    </exclusionTags>
+    <statFactors>
+      <CarryingCapacity>20</CarryingCapacity>
+      <MeleeDamageFactor>7</MeleeDamageFactor>
+      <VEF_MassCarryCapacity MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">20</VEF_MassCarryCapacity>
+    </statFactors>
+    <capMods>
+      <li>
+        <capacity>BloodPumping</capacity>
+        <offset>2</offset>
+      </li>
+    </capMods>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Strength</defName>
+    <label>unsuper strength</label>
+    <description>Reduced strength. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Strength</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>801</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Strength</li>
+    </exclusionTags>
+    <statFactors>
+      <MeleeDamageFactor>0.667</MeleeDamageFactor>
+    </statFactors>
+    <statOffsets>
+      <CarryingCapacity>-25</CarryingCapacity>
+      <MentalBreakThreshold>0.15</MentalBreakThreshold>
+      <VEF_MassCarryCapacity MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">-25</VEF_MassCarryCapacity>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Speed</defName>
+    <label>super speed</label>
+    <description>Enhanced speed. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Speed</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>802</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-5</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Speed</li>
+    </exclusionTags>
+    <statFactors>
+      <StaggerDurationFactor>0.01</StaggerDurationFactor>
+      <MeleeCooldownFactor>0.5</MeleeCooldownFactor>
+    </statFactors>
+    <statOffsets>
+      <AimingDelayFactor>-5</AimingDelayFactor>
+    </statOffsets>
+    <capMods>
+      <li>
+        <capacity>BloodPumping</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>Breathing</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>Moving</capacity>
+        <offset>2</offset>
+      </li>
+      <li>
+        <capacity>Consciousness</capacity>
+        <offset>1</offset>
+      </li>
+    </capMods>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Speed</defName>
+    <label>unsuper speed</label>
+    <description>Reduced speed. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Speed</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>803</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Speed</li>
+    </exclusionTags>
+    <statFactors>
+      <StaggerDurationFactor>1.333</StaggerDurationFactor>
+      <WorkSpeedGlobal>0.833</WorkSpeedGlobal>
+    </statFactors>
+    <statOffsets>
+      <MoveSpeed>-3</MoveSpeed>
+      <AimingDelayFactor>0.1</AimingDelayFactor>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Perception</defName>
+    <label>super perception</label>
+    <description>Enhanced perception. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Perception</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>804</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Perception</li>
+    </exclusionTags>
+    <statFactors>
+      <MeleeDodgeChance>2.5</MeleeDodgeChance>
+      <MeleeHitChance>2</MeleeHitChance>
+    </statFactors>
+    <capMods>
+      <li>
+        <capacity>Hearing</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>Sight</capacity>
+        <offset>1</offset>
+      </li>
+    </capMods>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Perception</defName>
+    <label>unsuper perception</label>
+    <description>Reduced perception. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Perception</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>805</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Perception</li>
+    </exclusionTags>
+    <statOffsets>
+      <ShootingAccuracyPawn>-1.5</ShootingAccuracyPawn>
+      <MeleeDodgeChance>-1.5</MeleeDodgeChance>
+      <MeleeHitChance>-1.5</MeleeHitChance>
+      <TameAnimalChance>-0.1</TameAnimalChance>
+      <TrainAnimalChance>-0.1</TrainAnimalChance>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Persuasion</defName>
+    <label>super persuasion</label>
+    <description>Enhanced persuasion. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Persuasion</iconPath>
+    <displayCategory>Beauty</displayCategory>
+    <displayOrderInCategory>806</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Persuasion</li>
+    </exclusionTags>
+    <statFactors>
+      <PawnBeauty>5</PawnBeauty>
+      <SocialImpact>3</SocialImpact>
+      <NegotiationAbility>3</NegotiationAbility>
+      <ConversionPower MayRequire="Ludeon.RimWorld.Ideology">3</ConversionPower>
+    </statFactors>
+    <capMods>
+      <li>
+        <capacity>Hearing</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>Talking</capacity>
+        <offset>2</offset>
+      </li>
+    </capMods>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Persuasion</defName>
+    <label>unsuper persuasion</label>
+    <description>Reduced persuasion. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Persuasion</iconPath>
+    <displayCategory>Beauty</displayCategory>
+    <displayOrderInCategory>807</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Persuasion</li>
+    </exclusionTags>
+    <statOffsets>
+      <PawnBeauty>-3</PawnBeauty>
+      <SocialImpact>-0.5</SocialImpact>
+      <NegotiationAbility>-0.5</NegotiationAbility>
+      <ConversionPower MayRequire="Ludeon.RimWorld.Ideology">-0.5</ConversionPower>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Precision</defName>
+    <label>super precision</label>
+    <description>Enhanced precision. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Precision</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>808</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Precision</li>
+    </exclusionTags>
+    <statFactors>
+      <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+      <MeleeDodgeChance>5</MeleeDodgeChance>
+      <MeleeHitChance>3</MeleeHitChance>
+      <PawnTrapSpringChance>0.01</PawnTrapSpringChance>
+      <IncomingDamageFactor>0.9</IncomingDamageFactor>
+    </statFactors>
+    <capMods>
+      <li>
+        <capacity>Manipulation</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>Breathing</capacity>
+        <offset>1</offset>
+      </li>
+    </capMods>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Precision</defName>
+    <label>unsuper precision</label>
+    <description>Reduced precision. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Precision</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>809</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Precision</li>
+    </exclusionTags>
+    <statFactors>
+      <PawnTrapSpringChance>10</PawnTrapSpringChance>
+    </statFactors>
+    <statOffsets>
+      <ShootingAccuracyPawn>-1.5</ShootingAccuracyPawn>
+      <MeleeDodgeChance>-1.5</MeleeDodgeChance>
+      <MeleeHitChance>-1.5</MeleeHitChance>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Intelligence</defName>
+    <label>super intelligence</label>
+    <description>Enhanced intelligence. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Intelligence</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>810</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Intelligence</li>
+    </exclusionTags>
+    <statFactors>
+      <ResearchSpeed>3</ResearchSpeed>
+      <GlobalLearningFactor>3</GlobalLearningFactor>
+      <LearningRateFactor>3</LearningRateFactor>
+      <HackingSpeed MayRequire="Ludeon.RimWorld.Ideology">3</HackingSpeed>
+    </statFactors>
+    <capMods>
+      <li>
+        <capacity>Manipulation</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>Sight</capacity>
+        <offset>1</offset>
+      </li>
+    </capMods>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Intelligence</defName>
+    <label>unsuper intelligence</label>
+    <description>Reduced intelligence. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Intelligence</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>811</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Intelligence</li>
+    </exclusionTags>
+    <statFactors>
+      <ResearchSpeed>0.833</ResearchSpeed>
+      <GlobalLearningFactor>0.667</GlobalLearningFactor>
+      <LearningRateFactor>0.667</LearningRateFactor>
+    </statFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Healing</defName>
+    <label>super healing</label>
+    <description>Enhanced healing. Can combine with other gene families. Bleeding wounds are automatically tended.</description>
+    <iconPath>MHGenetics/Super/Super_Healing</iconPath>
+    <displayCategory>Healing</displayCategory>
+    <displayOrderInCategory>812</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-5</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Healing</li>
+      <li>Immunity</li>
+    </exclusionTags>
+    <statFactors>
+      <LifespanFactor>3</LifespanFactor>
+      <ImmunityGainSpeed>10</ImmunityGainSpeed>
+      <InjuryHealingFactor>10</InjuryHealingFactor>
+    </statFactors>
+    <statOffsets>
+      <ImmunityGainSpeed>10</ImmunityGainSpeed>
+      <InjuryHealingFactor>10</InjuryHealingFactor>
+    </statOffsets>
+    <capMods>
+      <li>
+        <capacity>BloodFiltration</capacity>
+        <offset>1</offset>
+      </li>
+      <li>
+        <capacity>BloodPumping</capacity>
+        <offset>1</offset>
+      </li>
+    </capMods>
+    <preventPermanentWounds>true</preventPermanentWounds>
+    <hediffGiversCannotGive>
+      <li>Carcinoma</li>
+      <li>HeartAttack</li>
+      <li>BadBack</li>
+      <li>Frail</li>
+      <li>Cataract</li>
+      <li>Dementia</li>
+      <li>Alzheimers</li>
+      <li>Asthma</li>
+      <li>HeartArteryBlockage</li>
+    </hediffGiversCannotGive>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Healing</defName>
+    <label>unsuper healing</label>
+    <description>Reduced healing. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Healing</iconPath>
+    <displayCategory>Healing</displayCategory>
+    <displayOrderInCategory>813</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Healing</li>
+    </exclusionTags>
+    <statFactors>
+      <ImmunityGainSpeed>0.667</ImmunityGainSpeed>
+      <InjuryHealingFactor>0.5</InjuryHealingFactor>
+      <LifespanFactor>0.5</LifespanFactor>
+    </statFactors>
+    <statOffsets>
+      <ToxicResistance>-0.1</ToxicResistance>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Super_Durability</defName>
+    <label>super durability</label>
+    <description>Enhanced durability. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Super_Durability</iconPath>
+    <displayCategory>Healing</displayCategory>
+    <displayOrderInCategory>814</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Durability</li>
+    </exclusionTags>
+    <damageFactors>
+      <Beam>0.1</Beam>
+      <SHG_Beam MayRequire="SuperheroGenesBase.Mod">0.1</SHG_Beam>
+    </damageFactors>
+    <statFactors>
+      <IncomingDamageFactor>0.5</IncomingDamageFactor>
+    </statFactors>
+    <statOffsets>
+      <ArmorRating_Blunt>1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>1</ArmorRating_Sharp>
+      <ArmorRating_Heat>1</ArmorRating_Heat>
+      <ComfyTemperatureMin>-20</ComfyTemperatureMin>
+      <ComfyTemperatureMax>20</ComfyTemperatureMax>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Unsuper_Durability</defName>
+    <label>unsuper durability</label>
+    <description>Reduced durability. Can combine with other gene families.</description>
+    <iconPath>MHGenetics/Super/Unsuper_Durability</iconPath>
+    <displayCategory>Healing</displayCategory>
+    <displayOrderInCategory>815</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_SuperFamily_Durability</li>
+    </exclusionTags>
+    <statFactors>
+      <IncomingDamageFactor>1.333</IncomingDamageFactor>
+    </statFactors>
+    <statOffsets>
+      <PainShockThreshold>-0.5</PainShockThreshold>
+      <ArmorRating_Blunt>-0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>-0.1</ArmorRating_Sharp>
+      <ArmorRating_Heat>-0.1</ArmorRating_Heat>
+      <ComfyTemperatureMin>10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>-10</ComfyTemperatureMax>
+    </statOffsets>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Metabolic_Reserve_1</defName>
+    <label>metabolic reserve I</label>
+    <description>Provides 5 additional metabolic efficiency. Each different reserve may be combined.</description>
+    <iconPath>MHGenetics/Super/Reserve_1</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>851</displayOrderInCategory>
+    <biostatCpx>5</biostatCpx>
+    <biostatMet>5</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Metabolic_Reserve_2</defName>
+    <label>metabolic reserve II</label>
+    <description>Provides 10 additional metabolic efficiency. Each different reserve may be combined.</description>
+    <iconPath>MHGenetics/Super/Reserve_2</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>852</displayOrderInCategory>
+    <biostatCpx>10</biostatCpx>
+    <biostatMet>10</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Metabolic_Reserve_3</defName>
+    <label>metabolic reserve III</label>
+    <description>Provides 15 additional metabolic efficiency. Each different reserve may be combined.</description>
+    <iconPath>MHGenetics/Super/Reserve_3</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>853</displayOrderInCategory>
+    <biostatCpx>15</biostatCpx>
+    <biostatMet>15</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Metabolic_Reserve_4</defName>
+    <label>metabolic reserve IV</label>
+    <description>Provides 20 additional metabolic efficiency. Each different reserve may be combined.</description>
+    <iconPath>MHGenetics/Super/Reserve_4</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>854</displayOrderInCategory>
+    <biostatCpx>20</biostatCpx>
+    <biostatMet>20</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Metabolic_Reserve_5</defName>
+    <label>metabolic reserve V</label>
+    <description>Provides 25 additional metabolic efficiency. Each different reserve may be combined.</description>
+    <iconPath>MHGenetics/Super/Reserve_5</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>855</displayOrderInCategory>
+    <biostatCpx>25</biostatCpx>
+    <biostatMet>25</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Metabolic_Reserve_6</defName>
+    <label>metabolic reserve VI</label>
+    <description>Provides 50 additional metabolic efficiency. Each different reserve may be combined.</description>
+    <iconPath>MHGenetics/Super/Reserve_6</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>856</displayOrderInCategory>
+    <biostatCpx>25</biostatCpx>
+    <biostatMet>50</biostatMet>
+    <biostatArc>5</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+  </GeneDef>
+</Defs>

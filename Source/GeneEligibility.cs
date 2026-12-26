@@ -5,7 +5,7 @@ public static class GeneEligibility {
  // Set once by Entry when the startup registry is ready. Off is the safe default.
  public static CatalogActivation Activation {get;internal set;}=new(false);
  public static bool IsAllowed(GeneDef g)=>IsAllowed(g,Activation,OwnDefinitionCatalog.CurrentPack,OwnDefinitionCatalog.Current)&&
-  (!OwnDefinitionCatalog.IsOwned(g,OwnDefinitionCatalog.CurrentPack)||((!BodyCatalog.Contains(g.defName)||BodyEffects.Ready)&&(!CarryCatalog.Contains(g.defName)||CaravanEffects.Ready)));
+  (!OwnDefinitionCatalog.IsOwned(g,OwnDefinitionCatalog.CurrentPack)||((!BodyCatalog.Contains(g.defName)||BodyEffects.Ready)&&(!(CarryCatalog.Contains(g.defName)||SuperCatalog.NeedsCaravan(g.defName))||CaravanEffects.Ready)&&((g.defName!=SuperCatalog.Healing&&g.defName!=SuperCatalog.Durability&&g.defName!=SuperCatalog.Intelligence)||SuperEffects.Ready)));
  public static bool IsAllowed(GeneDef g,CatalogActivation activation,ModContentPack ownPack,DefinitionRegistry registry){
   if(g==null||string.IsNullOrWhiteSpace(g.defName)||GenePolicy.IsLegacyPlaceholder(g.defName))return false;
   if(OwnDefinitionCatalog.IsOwned(g,ownPack)||GenePolicy.IsOwnPackage(g.modContentPack?.PackageIdPlayerFacing)){

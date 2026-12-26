@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <MH_Super_Strength.label>Super-Stärke</MH_Super_Strength.label>
+  <MH_Super_Strength.description>Verbesserte Stärke. Mit anderen Genfamilien kombinierbar.</MH_Super_Strength.description>
+  <MH_Unsuper_Strength.label>Unsuper-Stärke</MH_Unsuper_Strength.label>
+  <MH_Unsuper_Strength.description>Verminderte Stärke. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Strength.description>
+  <MH_Super_Speed.label>Super-Geschwindigkeit</MH_Super_Speed.label>
+  <MH_Super_Speed.description>Verbesserte Geschwindigkeit. Mit anderen Genfamilien kombinierbar.</MH_Super_Speed.description>
+  <MH_Unsuper_Speed.label>Unsuper-Geschwindigkeit</MH_Unsuper_Speed.label>
+  <MH_Unsuper_Speed.description>Verminderte Geschwindigkeit. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Speed.description>
+  <MH_Super_Perception.label>Super-Wahrnehmung</MH_Super_Perception.label>
+  <MH_Super_Perception.description>Verbesserte Wahrnehmung. Mit anderen Genfamilien kombinierbar.</MH_Super_Perception.description>
+  <MH_Unsuper_Perception.label>Unsuper-Wahrnehmung</MH_Unsuper_Perception.label>
+  <MH_Unsuper_Perception.description>Verminderte Wahrnehmung. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Perception.description>
+  <MH_Super_Persuasion.label>Super-Überzeugung</MH_Super_Persuasion.label>
+  <MH_Super_Persuasion.description>Verbesserte Überzeugung. Mit anderen Genfamilien kombinierbar.</MH_Super_Persuasion.description>
+  <MH_Unsuper_Persuasion.label>Unsuper-Überzeugung</MH_Unsuper_Persuasion.label>
+  <MH_Unsuper_Persuasion.description>Verminderte Überzeugung. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Persuasion.description>
+  <MH_Super_Precision.label>Super-Präzision</MH_Super_Precision.label>
+  <MH_Super_Precision.description>Verbesserte Präzision. Mit anderen Genfamilien kombinierbar.</MH_Super_Precision.description>
+  <MH_Unsuper_Precision.label>Unsuper-Präzision</MH_Unsuper_Precision.label>
+  <MH_Unsuper_Precision.description>Verminderte Präzision. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Precision.description>
+  <MH_Super_Intelligence.label>Super-Intelligenz</MH_Super_Intelligence.label>
+  <MH_Super_Intelligence.description>Verbesserte Intelligenz. Mit anderen Genfamilien kombinierbar.</MH_Super_Intelligence.description>
+  <MH_Unsuper_Intelligence.label>Unsuper-Intelligenz</MH_Unsuper_Intelligence.label>
+  <MH_Unsuper_Intelligence.description>Verminderte Intelligenz. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Intelligence.description>
+  <MH_Super_Healing.label>Super-Heilung</MH_Super_Healing.label>
+  <MH_Super_Healing.description>Verbesserte Heilung. Mit anderen Genfamilien kombinierbar. Blutende Wunden werden automatisch versorgt.</MH_Super_Healing.description>
+  <MH_Unsuper_Healing.label>Unsuper-Heilung</MH_Unsuper_Healing.label>
+  <MH_Unsuper_Healing.description>Verminderte Heilung. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Healing.description>
+  <MH_Super_Durability.label>Super-Widerstandskraft</MH_Super_Durability.label>
+  <MH_Super_Durability.description>Verbesserte Widerstandskraft. Mit anderen Genfamilien kombinierbar.</MH_Super_Durability.description>
+  <MH_Unsuper_Durability.label>Unsuper-Widerstandskraft</MH_Unsuper_Durability.label>
+  <MH_Unsuper_Durability.description>Verminderte Widerstandskraft. Mit anderen Genfamilien kombinierbar.</MH_Unsuper_Durability.description>
+  <MH_Metabolic_Reserve_1.label>Metabolische Reserve I</MH_Metabolic_Reserve_1.label>
+  <MH_Metabolic_Reserve_1.description>Erhöht den Metabolismus um 5. Verschiedene Reserven sind kombinierbar.</MH_Metabolic_Reserve_1.description>
+  <MH_Metabolic_Reserve_2.label>Metabolische Reserve II</MH_Metabolic_Reserve_2.label>
+  <MH_Metabolic_Reserve_2.description>Erhöht den Metabolismus um 10. Verschiedene Reserven sind kombinierbar.</MH_Metabolic_Reserve_2.description>
+  <MH_Metabolic_Reserve_3.label>Metabolische Reserve III</MH_Metabolic_Reserve_3.label>
+  <MH_Metabolic_Reserve_3.description>Erhöht den Metabolismus um 15. Verschiedene Reserven sind kombinierbar.</MH_Metabolic_Reserve_3.description>
+  <MH_Metabolic_Reserve_4.label>Metabolische Reserve IV</MH_Metabolic_Reserve_4.label>
+  <MH_Metabolic_Reserve_4.description>Erhöht den Metabolismus um 20. Verschiedene Reserven sind kombinierbar.</MH_Metabolic_Reserve_4.description>
+  <MH_Metabolic_Reserve_5.label>Metabolische Reserve V</MH_Metabolic_Reserve_5.label>
+  <MH_Metabolic_Reserve_5.description>Erhöht den Metabolismus um 25. Verschiedene Reserven sind kombinierbar.</MH_Metabolic_Reserve_5.description>
+  <MH_Metabolic_Reserve_6.label>Metabolische Reserve VI</MH_Metabolic_Reserve_6.label>
+  <MH_Metabolic_Reserve_6.description>Erhöht den Metabolismus um 50. Verschiedene Reserven sind kombinierbar.</MH_Metabolic_Reserve_6.description>
+</LanguageData>

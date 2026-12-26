@@ -10,7 +10,7 @@ namespace MHGenetics;
 // also patch that method in VEF mode, otherwise the bonus would be counted twice.
 public static class CaravanEffects {
  internal const string VefPackage="oskarpotocki.vanillafactionsexpanded.core";
- static GeneDef huge,slender;
+ static GeneDef huge,slender,strength,unstrength;
  static GeneDef[] tiers=Array.Empty<GeneDef>();
  static volatile bool ready;
  public static bool Ready=>ready;
@@ -23,7 +23,8 @@ public static class CaravanEffects {
  public static void Initialize(ModContentPack pack){
   ready=false;Mode="unavailable";
   huge=OwnGene(BodyCatalog.Huge,pack);slender=OwnGene(BodyCatalog.Slender,pack);tiers=CarryCatalog.GeneIds.Select(id=>OwnGene(id,pack)).ToArray();
-  if(huge==null||slender==null||tiers.Any(g=>g==null)){Log.Warning("[MH Genetics] Caravan gene definitions unavailable; body and carry distribution blocked.");return;}
+  strength=OwnGene(SuperCatalog.Strength,pack);unstrength=OwnGene(SuperCatalog.Unstrength,pack);
+  if(huge==null||slender==null||strength==null||unstrength==null||tiers.Any(g=>g==null)){Log.Warning("[MH Genetics] Caravan gene definitions unavailable; body and carry distribution blocked.");return;}
   try{
    if(ModsConfig.IsActive(VefPackage)){
     var stat=DefDatabase<StatDef>.GetNamedSilentFail("VEF_MassCarryCapacity");
@@ -58,5 +59,8 @@ public static class CaravanEffects {
   __result=CarryCatalog.Capacity(__result,h,s,tier);
   if(h||s)Append(explanation,h?huge:slender,BodyCatalog.CaravanBonus(h,s));
   if(tier>0)Append(explanation,tiers[tier-1],CarryCatalog.Bonus(tier));
+  bool strong=Active(p,strength),weak=!strong&&Active(p,unstrength);
+  __result=SuperCatalog.CaravanCapacity(__result,strong,weak);
+  if(explanation!=null&&(strong||weak))explanation.AppendLine().Append(strong?"  Super strength: ×20":"  Unsuper strength: -25 kg");
  }
 }
