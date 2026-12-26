@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Conditional_Sunbound</defName>
+    <label>sunbound</label>
+    <description>From 06:00 to 18:00 local map time, performance is multiplied by 1.5; otherwise by 0.75. Roofs and artificial light do not matter. Off-map, the celestial factor is neutral. Melee and projectile damage, movement, injury healing and global work speed increase; melee/ranged recovery and aiming times are divided by the same factor. Native crafted quality shifts by one rank at 1.5x, two at 2.5x, or loses one rank below 1x.</description>
+    <iconPath>MHGenetics/Conditional/Sunbound</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>950</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_Conditional_Celestial</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>From 06:00 to 18:00 local map time, performance is multiplied by 1.5; otherwise by 0.75. Roofs and artificial light do not matter. Off-map, the celestial factor is neutral. Melee and projectile damage, movement, injury healing and global work speed increase; melee/ranged recovery and aiming times are divided by the same factor. Native crafted quality shifts by one rank at 1.5x, two at 2.5x, or loses one rank below 1x.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Conditional_Moonbound</defName>
+    <label>moonbound</label>
+    <description>From 18:00 to 06:00 local map time, performance is multiplied by 1.5; otherwise by 0.75. Roofs and artificial light do not matter. Off-map, the celestial factor is neutral. Melee and projectile damage, movement, injury healing and global work speed increase; melee/ranged recovery and aiming times are divided by the same factor. Native crafted quality shifts by one rank at 1.5x, two at 2.5x, or loses one rank below 1x.</description>
+    <iconPath>MHGenetics/Conditional/Moonbound</iconPath>
+    <displayCategory>Movement</displayCategory>
+    <displayOrderInCategory>951</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_Conditional_Celestial</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>From 18:00 to 06:00 local map time, performance is multiplied by 1.5; otherwise by 0.75. Roofs and artificial light do not matter. Off-map, the celestial factor is neutral. Melee and projectile damage, movement, injury healing and global work speed increase; melee/ranged recovery and aiming times are divided by the same factor. Native crafted quality shifts by one rank at 1.5x, two at 2.5x, or loses one rank below 1x.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Conditional_Painbound</defName>
+    <label>painbound</label>
+    <description>Actual pain increases the performance multiplier continuously from 1 at no pain to 2 at full pain. Native pain penalties and downing still apply. Melee and projectile damage, movement, injury healing and global work speed increase; melee/ranged recovery and aiming times are divided by the same factor. Native crafted quality shifts by one rank at 1.5x, two at 2.5x, or loses one rank below 1x.</description>
+    <iconPath>MHGenetics/Conditional/Painbound</iconPath>
+    <displayCategory>Pain</displayCategory>
+    <displayOrderInCategory>952</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <customEffectDescriptions>
+      <li>Actual pain increases the performance multiplier continuously from 1 at no pain to 2 at full pain. Native pain penalties and downing still apply. Melee and projectile damage, movement, injury healing and global work speed increase; melee/ranged recovery and aiming times are divided by the same factor. Native crafted quality shifts by one rank at 1.5x, two at 2.5x, or loses one rank below 1x.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Conditional_Apparelless</defName>
+    <label>apparelless</label>
+    <description>Cannot wear apparel, including armor and shields. Natural sharp, blunt and heat armor each gain 100 percentage points. Existing apparel is moved to the ground or inventory without deliberate destruction.</description>
+    <iconPath>MHGenetics/Conditional/Apparelless</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>953</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>6</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <statOffsets>
+      <ArmorRating_Sharp>1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1</ArmorRating_Blunt>
+      <ArmorRating_Heat>1</ArmorRating_Heat>
+    </statOffsets>
+    <customEffectDescriptions>
+      <li>Cannot wear apparel, including armor and shields. Natural sharp, blunt and heat armor each gain 100 percentage points. Existing apparel is moved to the ground or inventory without deliberate destruction.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Conditional_Weaponless</defName>
+    <label>weaponless</label>
+    <description>Cannot equip weapons. Melee damage is multiplied by 3 and melee recovery time by 0.2. Weapons may still be transported in inventory.</description>
+    <iconPath>MHGenetics/Conditional/Weaponless</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>954</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>4</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <statFactors>
+      <MeleeDamageFactor>3</MeleeDamageFactor>
+      <MeleeCooldownFactor>0.2</MeleeCooldownFactor>
+    </statFactors>
+    <customEffectDescriptions>
+      <li>Cannot equip weapons. Melee damage is multiplied by 3 and melee recovery time by 0.2. Weapons may still be transported in inventory.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+</Defs>
