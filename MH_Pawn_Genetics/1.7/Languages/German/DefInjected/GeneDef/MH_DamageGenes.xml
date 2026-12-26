@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <MH_Damage_Fire_Resistance.label>Feuer – Resistenz</MH_Damage_Fire_Resistance.label>
+  <MH_Damage_Fire_Resistance.description>Schadensfaktor für Feuer: ×0.5. Entflammbarkeit ×0.5 (Spielgrenzen gelten). Hitzschlag ist separat.</MH_Damage_Fire_Resistance.description>
+  <MH_Damage_Fire_Immunity.label>Feuer – Immunität</MH_Damage_Fire_Immunity.label>
+  <MH_Damage_Fire_Immunity.description>Schadensfaktor für Feuer: ×0. Entflammbarkeit ×0 (Spielgrenzen gelten). Hitzschlag ist separat.</MH_Damage_Fire_Immunity.description>
+  <MH_Damage_Fire_Weakness.label>Feuer – Schwäche</MH_Damage_Fire_Weakness.label>
+  <MH_Damage_Fire_Weakness.description>Schadensfaktor für Feuer: ×4. Entflammbarkeit ×4 (Spielgrenzen gelten). Hitzschlag ist separat.</MH_Damage_Fire_Weakness.description>
+  <MH_Damage_Cold_Resistance.label>Kälte – Resistenz</MH_Damage_Cold_Resistance.label>
+  <MH_Damage_Cold_Resistance.description>Schadensfaktor für Kälte: ×0.5. Gilt für Erfrierung; Unterkühlung ist separat.</MH_Damage_Cold_Resistance.description>
+  <MH_Damage_Cold_Immunity.label>Kälte – Immunität</MH_Damage_Cold_Immunity.label>
+  <MH_Damage_Cold_Immunity.description>Schadensfaktor für Kälte: ×0. Gilt für Erfrierung; Unterkühlung ist separat.</MH_Damage_Cold_Immunity.description>
+  <MH_Damage_Cold_Weakness.label>Kälte – Schwäche</MH_Damage_Cold_Weakness.label>
+  <MH_Damage_Cold_Weakness.description>Schadensfaktor für Kälte: ×4. Gilt für Erfrierung; Unterkühlung ist separat.</MH_Damage_Cold_Weakness.description>
+  <MH_Damage_Blast_Resistance.label>Explosion – Resistenz</MH_Damage_Blast_Resistance.label>
+  <MH_Damage_Blast_Resistance.description>Schadensfaktor für Explosion: ×0.5.</MH_Damage_Blast_Resistance.description>
+  <MH_Damage_Blast_Immunity.label>Explosion – Immunität</MH_Damage_Blast_Immunity.label>
+  <MH_Damage_Blast_Immunity.description>Schadensfaktor für Explosion: ×0.</MH_Damage_Blast_Immunity.description>
+  <MH_Damage_Blast_Weakness.label>Explosion – Schwäche</MH_Damage_Blast_Weakness.label>
+  <MH_Damage_Blast_Weakness.description>Schadensfaktor für Explosion: ×4.</MH_Damage_Blast_Weakness.description>
+  <MH_Damage_Toxin_Resistance.label>Gift – Resistenz</MH_Damage_Toxin_Resistance.label>
+  <MH_Damage_Toxin_Resistance.description>Nativer Giftaufbau aus Giftangriffen und Umweltgiften: ×0.5. Physische Verletzungen durch Giftwaffen sind getrennt.</MH_Damage_Toxin_Resistance.description>
+  <MH_Damage_Toxin_Immunity.label>Gift – Immunität</MH_Damage_Toxin_Immunity.label>
+  <MH_Damage_Toxin_Immunity.description>Nativer Giftaufbau aus Giftangriffen und Umweltgiften: ×0. Physische Verletzungen durch Giftwaffen sind getrennt. Verhindert zusätzlich native Giftgasexposition.</MH_Damage_Toxin_Immunity.description>
+  <MH_Damage_Toxin_Weakness.label>Gift – Schwäche</MH_Damage_Toxin_Weakness.label>
+  <MH_Damage_Toxin_Weakness.description>Nativer Giftaufbau aus Giftangriffen und Umweltgiften: ×4. Physische Verletzungen durch Giftwaffen sind getrennt.</MH_Damage_Toxin_Weakness.description>
+  <MH_Damage_Acid_Resistance.label>Säure – Resistenz</MH_Damage_Acid_Resistance.label>
+  <MH_Damage_Acid_Resistance.description>Schadensfaktor für Säure: ×0.5.</MH_Damage_Acid_Resistance.description>
+  <MH_Damage_Acid_Immunity.label>Säure – Immunität</MH_Damage_Acid_Immunity.label>
+  <MH_Damage_Acid_Immunity.description>Schadensfaktor für Säure: ×0.</MH_Damage_Acid_Immunity.description>
+  <MH_Damage_Acid_Weakness.label>Säure – Schwäche</MH_Damage_Acid_Weakness.label>
+  <MH_Damage_Acid_Weakness.description>Schadensfaktor für Säure: ×4.</MH_Damage_Acid_Weakness.description>
+  <MH_Damage_EMP_Resistance.label>EMP – Resistenz</MH_Damage_EMP_Resistance.label>
+  <MH_Damage_EMP_Resistance.description>Nativer EMP-Schadenswert und damit die initiale EMP-Betäubungsdauer: ×0.5. Native EMP-Anfälligkeit und Adaption gelten weiterhin.</MH_Damage_EMP_Resistance.description>
+  <MH_Damage_EMP_Immunity.label>EMP – Immunität</MH_Damage_EMP_Immunity.label>
+  <MH_Damage_EMP_Immunity.description>Nativer EMP-Schadenswert und damit die initiale EMP-Betäubungsdauer: ×0. Native EMP-Anfälligkeit und Adaption gelten weiterhin.</MH_Damage_EMP_Immunity.description>
+  <MH_Damage_EMP_Weakness.label>EMP – Schwäche</MH_Damage_EMP_Weakness.label>
+  <MH_Damage_EMP_Weakness.description>Nativer EMP-Schadenswert und damit die initiale EMP-Betäubungsdauer: ×4. Native EMP-Anfälligkeit und Adaption gelten weiterhin.</MH_Damage_EMP_Weakness.description>
+  <MH_Damage_Beam_Resistance.label>Strahl – Resistenz</MH_Damage_Beam_Resistance.label>
+  <MH_Damage_Beam_Resistance.description>Schadensfaktor für Strahl: ×0.5.</MH_Damage_Beam_Resistance.description>
+  <MH_Damage_Beam_Immunity.label>Strahl – Immunität</MH_Damage_Beam_Immunity.label>
+  <MH_Damage_Beam_Immunity.description>Schadensfaktor für Strahl: ×0.</MH_Damage_Beam_Immunity.description>
+  <MH_Damage_Beam_Weakness.label>Strahl – Schwäche</MH_Damage_Beam_Weakness.label>
+  <MH_Damage_Beam_Weakness.description>Schadensfaktor für Strahl: ×4.</MH_Damage_Beam_Weakness.description>
+  <MH_Damage_Physical_Resistance.label>Physischer Schaden – Resistenz</MH_Damage_Physical_Resistance.label>
+  <MH_Damage_Physical_Resistance.description>Schadensfaktor für Physischer Schaden: ×0.5. Gilt für direkte Schnitt-, Stich-, Quetsch-, Schlag- und Projektiltreffer, auch Giftwaffen; keine medizinischen oder Umwelt-Spezialschäden.</MH_Damage_Physical_Resistance.description>
+  <MH_Damage_Physical_Immunity.label>Physischer Schaden – Immunität</MH_Damage_Physical_Immunity.label>
+  <MH_Damage_Physical_Immunity.description>Schadensfaktor für Physischer Schaden: ×0. Gilt für direkte Schnitt-, Stich-, Quetsch-, Schlag- und Projektiltreffer, auch Giftwaffen; keine medizinischen oder Umwelt-Spezialschäden.</MH_Damage_Physical_Immunity.description>
+  <MH_Damage_Physical_Weakness.label>Physischer Schaden – Schwäche</MH_Damage_Physical_Weakness.label>
+  <MH_Damage_Physical_Weakness.description>Schadensfaktor für Physischer Schaden: ×4. Gilt für direkte Schnitt-, Stich-, Quetsch-, Schlag- und Projektiltreffer, auch Giftwaffen; keine medizinischen oder Umwelt-Spezialschäden.</MH_Damage_Physical_Weakness.description>
+  <MH_Stun_Resistance_1.label>Betäubungsschutz I</MH_Stun_Resistance_1.label>
+  <MH_Stun_Resistance_1.description>Native Betäubungsdauer ×0.5. Multiplikativ kombinierbar mit Super-Widerstandskraft und Super-Intelligenz. Positive Betäubungen dauern mindestens einen Tick.</MH_Stun_Resistance_1.description>
+  <MH_Stun_Resistance_2.label>Betäubungsschutz II</MH_Stun_Resistance_2.label>
+  <MH_Stun_Resistance_2.description>Native Betäubungsdauer ×0.2. Multiplikativ kombinierbar mit Super-Widerstandskraft und Super-Intelligenz. Positive Betäubungen dauern mindestens einen Tick.</MH_Stun_Resistance_2.description>
+  <MH_Stun_Resistance_3.label>Betäubungsschutz III</MH_Stun_Resistance_3.label>
+  <MH_Stun_Resistance_3.description>Native Betäubungsdauer ×0.1. Multiplikativ kombinierbar mit Super-Widerstandskraft und Super-Intelligenz. Positive Betäubungen dauern mindestens einen Tick.</MH_Stun_Resistance_3.description>
+  <MH_Damage_Toxin_Resistance.customEffectDescriptions.0>Nativer Giftaufbau aus Giftangriffen und Umweltgiften: ×0.5. Physische Verletzungen durch Giftwaffen sind getrennt.</MH_Damage_Toxin_Resistance.customEffectDescriptions.0>
+  <MH_Damage_Toxin_Immunity.customEffectDescriptions.0>Nativer Giftaufbau aus Giftangriffen und Umweltgiften: ×0. Physische Verletzungen durch Giftwaffen sind getrennt. Verhindert zusätzlich native Giftgasexposition.</MH_Damage_Toxin_Immunity.customEffectDescriptions.0>
+  <MH_Damage_Toxin_Weakness.customEffectDescriptions.0>Nativer Giftaufbau aus Giftangriffen und Umweltgiften: ×4. Physische Verletzungen durch Giftwaffen sind getrennt.</MH_Damage_Toxin_Weakness.customEffectDescriptions.0>
+  <MH_Stun_Resistance_1.customEffectDescriptions.0>Native Betäubungsdauer ×0.5. Multiplikativ kombinierbar mit Super-Widerstandskraft und Super-Intelligenz. Positive Betäubungen dauern mindestens einen Tick.</MH_Stun_Resistance_1.customEffectDescriptions.0>
+  <MH_Stun_Resistance_2.customEffectDescriptions.0>Native Betäubungsdauer ×0.2. Multiplikativ kombinierbar mit Super-Widerstandskraft und Super-Intelligenz. Positive Betäubungen dauern mindestens einen Tick.</MH_Stun_Resistance_2.customEffectDescriptions.0>
+  <MH_Stun_Resistance_3.customEffectDescriptions.0>Native Betäubungsdauer ×0.1. Multiplikativ kombinierbar mit Super-Widerstandskraft und Super-Intelligenz. Positive Betäubungen dauern mindestens einen Tick.</MH_Stun_Resistance_3.customEffectDescriptions.0>
+</LanguageData>

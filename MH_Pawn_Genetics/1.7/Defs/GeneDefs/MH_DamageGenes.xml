@@ -1,0 +1,567 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Damage_Fire_Resistance</defName>
+    <label>fire resistance</label>
+    <description>Fire damage is multiplied by 0.5. Flammability is also multiplied by 0.5 (native limits apply). Heatstroke is separate.</description>
+    <iconPath>MHGenetics/Damage/Fire_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>900</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Fire</li>
+    </exclusionTags>
+    <damageFactors>
+      <Flame>0.5</Flame>
+      <Burn>0.5</Burn>
+    </damageFactors>
+    <statFactors>
+      <Flammability>0.5</Flammability>
+    </statFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Fire_Immunity</defName>
+    <label>fire immunity</label>
+    <description>Fire damage is multiplied by 0. Flammability is also multiplied by 0 (native limits apply). Heatstroke is separate.</description>
+    <iconPath>MHGenetics/Damage/Fire_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>901</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Fire</li>
+    </exclusionTags>
+    <damageFactors>
+      <Flame>0</Flame>
+      <Burn>0</Burn>
+    </damageFactors>
+    <statFactors>
+      <Flammability>0</Flammability>
+    </statFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Fire_Weakness</defName>
+    <label>fire weakness</label>
+    <description>Fire damage is multiplied by 4. Flammability is also multiplied by 4 (native limits apply). Heatstroke is separate.</description>
+    <iconPath>MHGenetics/Damage/Fire_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>902</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Fire</li>
+    </exclusionTags>
+    <damageFactors>
+      <Flame>4</Flame>
+      <Burn>4</Burn>
+    </damageFactors>
+    <statFactors>
+      <Flammability>4</Flammability>
+    </statFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Cold_Resistance</defName>
+    <label>cold resistance</label>
+    <description>Cold damage is multiplied by 0.5. Applies to frostbite; hypothermia is separate.</description>
+    <iconPath>MHGenetics/Damage/Cold_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>903</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Cold</li>
+    </exclusionTags>
+    <damageFactors>
+      <Frostbite>0.5</Frostbite>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Cold_Immunity</defName>
+    <label>cold immunity</label>
+    <description>Cold damage is multiplied by 0. Applies to frostbite; hypothermia is separate.</description>
+    <iconPath>MHGenetics/Damage/Cold_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>904</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Cold</li>
+    </exclusionTags>
+    <damageFactors>
+      <Frostbite>0</Frostbite>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Cold_Weakness</defName>
+    <label>cold weakness</label>
+    <description>Cold damage is multiplied by 4. Applies to frostbite; hypothermia is separate.</description>
+    <iconPath>MHGenetics/Damage/Cold_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>905</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Cold</li>
+    </exclusionTags>
+    <damageFactors>
+      <Frostbite>4</Frostbite>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Blast_Resistance</defName>
+    <label>explosion resistance</label>
+    <description>Explosion damage is multiplied by 0.5.</description>
+    <iconPath>MHGenetics/Damage/Blast_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>906</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Blast</li>
+    </exclusionTags>
+    <damageFactors>
+      <Bomb>0.5</Bomb>
+      <BombSuper>0.5</BombSuper>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Blast_Immunity</defName>
+    <label>explosion immunity</label>
+    <description>Explosion damage is multiplied by 0.</description>
+    <iconPath>MHGenetics/Damage/Blast_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>907</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Blast</li>
+    </exclusionTags>
+    <damageFactors>
+      <Bomb>0</Bomb>
+      <BombSuper>0</BombSuper>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Blast_Weakness</defName>
+    <label>explosion weakness</label>
+    <description>Explosion damage is multiplied by 4.</description>
+    <iconPath>MHGenetics/Damage/Blast_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>908</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Blast</li>
+    </exclusionTags>
+    <damageFactors>
+      <Bomb>4</Bomb>
+      <BombSuper>4</BombSuper>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Toxin_Resistance</defName>
+    <label>toxin resistance</label>
+    <description>Native toxic buildup from poison attacks and environmental toxins is multiplied by 0.5. Physical injuries from toxic weapons are separate.</description>
+    <iconPath>MHGenetics/Damage/Toxin_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>909</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Toxin</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>Native toxic buildup from poison attacks and environmental toxins is multiplied by 0.5. Physical injuries from toxic weapons are separate.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Toxin_Immunity</defName>
+    <label>toxin immunity</label>
+    <description>Native toxic buildup from poison attacks and environmental toxins is multiplied by 0. Physical injuries from toxic weapons are separate. Prevents native tox gas exposure effects.</description>
+    <iconPath>MHGenetics/Damage/Toxin_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>910</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Toxin</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>Native toxic buildup from poison attacks and environmental toxins is multiplied by 0. Physical injuries from toxic weapons are separate. Prevents native tox gas exposure effects.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Toxin_Weakness</defName>
+    <label>toxin weakness</label>
+    <description>Native toxic buildup from poison attacks and environmental toxins is multiplied by 4. Physical injuries from toxic weapons are separate.</description>
+    <iconPath>MHGenetics/Damage/Toxin_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>911</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Toxin</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>Native toxic buildup from poison attacks and environmental toxins is multiplied by 4. Physical injuries from toxic weapons are separate.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Acid_Resistance</defName>
+    <label>acid resistance</label>
+    <description>Acid damage is multiplied by 0.5.</description>
+    <iconPath>MHGenetics/Damage/Acid_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>912</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Acid</li>
+    </exclusionTags>
+    <damageFactors>
+      <AcidBurn>0.5</AcidBurn>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Acid_Immunity</defName>
+    <label>acid immunity</label>
+    <description>Acid damage is multiplied by 0.</description>
+    <iconPath>MHGenetics/Damage/Acid_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>913</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Acid</li>
+    </exclusionTags>
+    <damageFactors>
+      <AcidBurn>0</AcidBurn>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Acid_Weakness</defName>
+    <label>acid weakness</label>
+    <description>Acid damage is multiplied by 4.</description>
+    <iconPath>MHGenetics/Damage/Acid_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>914</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Acid</li>
+    </exclusionTags>
+    <damageFactors>
+      <AcidBurn>4</AcidBurn>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_EMP_Resistance</defName>
+    <label>EMP resistance</label>
+    <description>Native EMP damage amount (and therefore the initial EMP stun duration) is multiplied by 0.5; normal EMP susceptibility and adaptation still apply.</description>
+    <iconPath>MHGenetics/Damage/EMP_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>915</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_EMP</li>
+    </exclusionTags>
+    <damageFactors>
+      <EMP>0.5</EMP>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_EMP_Immunity</defName>
+    <label>EMP immunity</label>
+    <description>Native EMP damage amount (and therefore the initial EMP stun duration) is multiplied by 0; normal EMP susceptibility and adaptation still apply.</description>
+    <iconPath>MHGenetics/Damage/EMP_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>916</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_EMP</li>
+    </exclusionTags>
+    <damageFactors>
+      <EMP>0</EMP>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_EMP_Weakness</defName>
+    <label>EMP weakness</label>
+    <description>Native EMP damage amount (and therefore the initial EMP stun duration) is multiplied by 4; normal EMP susceptibility and adaptation still apply.</description>
+    <iconPath>MHGenetics/Damage/EMP_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>917</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_EMP</li>
+    </exclusionTags>
+    <damageFactors>
+      <EMP>4</EMP>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Beam_Resistance</defName>
+    <label>beam resistance</label>
+    <description>Beam damage is multiplied by 0.5.</description>
+    <iconPath>MHGenetics/Damage/Beam_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>918</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Beam</li>
+    </exclusionTags>
+    <damageFactors>
+      <Beam>0.5</Beam>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Beam_Immunity</defName>
+    <label>beam immunity</label>
+    <description>Beam damage is multiplied by 0.</description>
+    <iconPath>MHGenetics/Damage/Beam_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>919</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Beam</li>
+    </exclusionTags>
+    <damageFactors>
+      <Beam>0</Beam>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Beam_Weakness</defName>
+    <label>beam weakness</label>
+    <description>Beam damage is multiplied by 4.</description>
+    <iconPath>MHGenetics/Damage/Beam_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>920</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Beam</li>
+    </exclusionTags>
+    <damageFactors>
+      <Beam>4</Beam>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Physical_Resistance</defName>
+    <label>physical damage resistance</label>
+    <description>Physical damage damage is multiplied by 0.5. Covers direct cutting, stabbing, crushing, blunt and ballistic impacts including poisoned weapons; excludes medical and environmental special damage.</description>
+    <iconPath>MHGenetics/Damage/Physical_Resistance</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>921</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Physical</li>
+    </exclusionTags>
+    <damageFactors>
+      <Cut>0.5</Cut>
+      <Blunt>0.5</Blunt>
+      <Crush>0.5</Crush>
+      <Stab>0.5</Stab>
+      <Scratch>0.5</Scratch>
+      <Bite>0.5</Bite>
+      <Bullet>0.5</Bullet>
+      <Arrow>0.5</Arrow>
+      <ArrowHighVelocity>0.5</ArrowHighVelocity>
+      <RangedStab>0.5</RangedStab>
+      <ScratchToxic>0.5</ScratchToxic>
+      <ToxicBite>0.5</ToxicBite>
+      <BulletToxic>0.5</BulletToxic>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Physical_Immunity</defName>
+    <label>physical damage immunity</label>
+    <description>Physical damage damage is multiplied by 0. Covers direct cutting, stabbing, crushing, blunt and ballistic impacts including poisoned weapons; excludes medical and environmental special damage.</description>
+    <iconPath>MHGenetics/Damage/Physical_Immunity</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>922</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Physical</li>
+    </exclusionTags>
+    <damageFactors>
+      <Cut>0</Cut>
+      <Blunt>0</Blunt>
+      <Crush>0</Crush>
+      <Stab>0</Stab>
+      <Scratch>0</Scratch>
+      <Bite>0</Bite>
+      <Bullet>0</Bullet>
+      <Arrow>0</Arrow>
+      <ArrowHighVelocity>0</ArrowHighVelocity>
+      <RangedStab>0</RangedStab>
+      <ScratchToxic>0</ScratchToxic>
+      <ToxicBite>0</ToxicBite>
+      <BulletToxic>0</BulletToxic>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Damage_Physical_Weakness</defName>
+    <label>physical damage weakness</label>
+    <description>Physical damage damage is multiplied by 4. Covers direct cutting, stabbing, crushing, blunt and ballistic impacts including poisoned weapons; excludes medical and environmental special damage.</description>
+    <iconPath>MHGenetics/Damage/Physical_Weakness</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>923</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_DamageFamily_Physical</li>
+    </exclusionTags>
+    <damageFactors>
+      <Cut>4</Cut>
+      <Blunt>4</Blunt>
+      <Crush>4</Crush>
+      <Stab>4</Stab>
+      <Scratch>4</Scratch>
+      <Bite>4</Bite>
+      <Bullet>4</Bullet>
+      <Arrow>4</Arrow>
+      <ArrowHighVelocity>4</ArrowHighVelocity>
+      <RangedStab>4</RangedStab>
+      <ScratchToxic>4</ScratchToxic>
+      <ToxicBite>4</ToxicBite>
+      <BulletToxic>4</BulletToxic>
+    </damageFactors>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Stun_Resistance_1</defName>
+    <label>stun resistance I</label>
+    <description>Incoming native stun duration is multiplied by 0.5. Combines multiplicatively with Super Durability and Super Intelligence. At least one tick remains on positive stuns.</description>
+    <iconPath>MHGenetics/Damage/Stun_1</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>931</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_Stun_Resistance</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>Incoming native stun duration is multiplied by 0.5. Combines multiplicatively with Super Durability and Super Intelligence. At least one tick remains on positive stuns.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Stun_Resistance_2</defName>
+    <label>stun resistance II</label>
+    <description>Incoming native stun duration is multiplied by 0.2. Combines multiplicatively with Super Durability and Super Intelligence. At least one tick remains on positive stuns.</description>
+    <iconPath>MHGenetics/Damage/Stun_2</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>932</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_Stun_Resistance</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>Incoming native stun duration is multiplied by 0.2. Combines multiplicatively with Super Durability and Super Intelligence. At least one tick remains on positive stuns.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Stun_Resistance_3</defName>
+    <label>stun resistance III</label>
+    <description>Incoming native stun duration is multiplied by 0.1. Combines multiplicatively with Super Durability and Super Intelligence. At least one tick remains on positive stuns.</description>
+    <iconPath>MHGenetics/Damage/Stun_3</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>933</displayOrderInCategory>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>MH_Stun_Resistance</li>
+    </exclusionTags>
+    <customEffectDescriptions>
+      <li>Incoming native stun duration is multiplied by 0.1. Combines multiplicatively with Super Durability and Super Intelligence. At least one tick remains on positive stuns.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+</Defs>

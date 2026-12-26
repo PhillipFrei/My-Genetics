@@ -11,6 +11,6 @@ public static class SuperCatalog {
  public static bool NeedsCaravan(string id)=>id==Strength||id==Unstrength;
  public static bool IsReserve(string id)=>ReserveIds.Contains(id);
  public static float CaravanCapacity(float value,bool super,bool unsuper)=>value<=0?0:Math.Max(0,super?value*20f:unsuper?value-25f:value);
- public static int StunTicks(int ticks,bool durability,bool intelligence)=>ticks<=0?ticks:Math.Max(1,(int)Math.Ceiling(ticks*(durability?.5:1)*(intelligence?.5:1)));
+ public static int StunTicks(int ticks,bool durability,bool intelligence)=>DamageCatalog.StunTicks(ticks,durability,intelligence,0);
  public static float FertilityAgeFactor(float age)=>Math.Clamp((age-14f)/6f,0f,1f);
 }

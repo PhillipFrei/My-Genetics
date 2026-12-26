@@ -8,12 +8,15 @@ namespace MHGenetics;
 // active gene identity, not catalog toggle, so old saves keep their effects.
 public static class SuperEffects {
  static GeneDef healing,durability,intelligence;
+ static GeneDef[] stunTiers=Array.Empty<GeneDef>();
  public static bool Ready {get;private set;}
+ public static bool StunReady=>Ready&&stunTiers.Length==3&&stunTiers.All(d=>d!=null);
  static bool Active(Pawn p,GeneDef d)=>Ready&&d!=null&&p?.genes!=null&&p.genes.HasActiveGene(d);
  public static void Initialize(ModContentPack pack){
   Ready=false;
   GeneDef FindOwn(string id){var d=DefDatabase<GeneDef>.GetNamedSilentFail(id);return OwnDefinitionCatalog.IsRegisteredGene(d,pack,OwnDefinitionCatalog.Current)?d:null;}
   healing=FindOwn(SuperCatalog.Healing);durability=FindOwn(SuperCatalog.Durability);intelligence=FindOwn(SuperCatalog.Intelligence);
+  stunTiers=DamageCatalog.StunIds.Select(FindOwn).ToArray();
   if(healing==null||durability==null||intelligence==null)return;
   Ready=Install(new Harmony("mh.pawngenetics.superhealing"));
  }
@@ -28,9 +31,7 @@ public static class SuperEffects {
    h.Patch(stun,prefix:new HarmonyMethod(typeof(SuperEffects),nameof(Stun)));
    Log.Message("[MH Genetics] Super Healing: clotting, fertility age and native stun hooks ready.");return true;
   }catch(Exception e){
-   if(tick!=null)h.Unpatch(tick,HarmonyPatchType.All,h.Id);
-   if(age!=null)h.Unpatch(age,HarmonyPatchType.All,h.Id);
-   if(stun!=null)h.Unpatch(stun,HarmonyPatchType.All,h.Id);
+   foreach(var target in new[]{tick,age,stun}.Where(x=>x!=null))try{h.Unpatch(target,HarmonyPatchType.All,h.Id);}catch(Exception cleanup){Log.Warning("[MH Genetics] Failed to undo super hook; effects remain disabled: "+cleanup.Message);}
    Log.Error("[MH Genetics] Super Healing special effects unavailable; new distribution blocked. "+e);return false;
   }
  }
@@ -45,7 +46,11 @@ public static class SuperEffects {
  }
  // Native replacement for the reference mod's proprietary stun duration stat.
  // No SHG stat modifier is also applied, to avoid double duration reduction.
- static void Stun(Thing ___parent,ref int __0){if(___parent is Pawn p)__0=SuperCatalog.StunTicks(__0,Active(p,durability),Active(p,intelligence));}
+ static void Stun(Thing ___parent,ref int __0){
+  if(!Ready||___parent is not Pawn p)return;
+  int tier=StunReady?DamageCatalog.ActiveStunTier(Active(p,stunTiers[0]),Active(p,stunTiers[1]),Active(p,stunTiers[2])):0;
+  __0=DamageCatalog.StunTicks(__0,Active(p,durability),Active(p,intelligence),tier);
+ }
  static void Fertility(Pawn __0,ref float __result){
   if(Active(__0,healing))__result=SuperCatalog.FertilityAgeFactor(__0.ageTracker.AgeBiologicalYearsFloat);
  }

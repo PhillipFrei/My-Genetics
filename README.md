@@ -293,3 +293,38 @@ Eigene Laufzeiteffekte ohne fremde DLLs:
 - AP17.9: Gesamtintegration, Laufzeit- und Deinstallationstests.
 
 Quellen: lokal gelesene Superhero Genes – Base 1.7, Workshop 2980061828, NonPowerGeneStuff/SuperGenes.xml und UnsuperGenes.xml sowie SuperHeroGenesBase.xml (Elternwerte); Biotech Capacitor Genes – OP, 2882220355, GeneDefs_Complexity.xml; native RimWorld 1.7 Assembly-CSharp.dll und Core-/Biotech-Defs; Nutzerfestlegungen. VRE – Sanguophage 2963116383, 1.6/Defs/GeneDefs/GeneDefs_Hemogen.xml (LoadFolders v1.7) für die späteren Verbrauchsgene. Vollständige Spieltests mit/ohne VEF, tatsächliche Verletzungsversorgung, native Stun-Effekte, Speichern/Laden und Deinstallation bleiben offen.
+
+## 0.10.0 – AP 17.2: Schadensresistenzen, Immunitäten, Schwächen und Betäubungsschutz
+
+72 eigene Gene insgesamt (45 bisherige, 27 neu). Die bisherigen IDs und Effekte bleiben erhalten; alle neuen Gene sind normale native GeneDefs, ohne persistente Zusatzdaten. Eigene IDs `MH_Damage_<Familie>_<Variante>` und `MH_Stun_Resistance_1`–`_3`. Pro Familie und für die Stun-Stufen jeweils genau eine aktive Variante; unterschiedliche Familien und frühere MH-Gene sind kombinierbar. Der Katalogschalter beeinflusst weiterhin nur die Verteilung, nicht die vorhandenen aktiven Gene.
+
+| Schadensfamilie | Native DamageDefs bzw. Wirkung |
+|---|---|
+| Feuer | Flame, Burn; zusätzlich Flammability (native Stat-Grenzen gelten). |
+| Kälte | Frostbite. Unterkühlung bleibt ein eigener Gesundheitszustand. |
+| Explosion | Bomb, BombSuper. |
+| Gift | Native toxische Belastung aus Giftgas, Umweltgiften, ToxicBite, ScratchToxic, BulletToxic über ToxicResistance. Keine Änderung des physischen Treffers allein. |
+| Säure | AcidBurn. |
+| EMP | EMP (native Schadensmenge vor der Stun-Berechnung). |
+| Strahl | Beam. Super Durability wirkt unabhängig weiter. |
+| Physisch | Cut, Blunt, Crush, Stab, Scratch, Bite, Bullet, Arrow, ArrowHighVelocity, RangedStab sowie physische Treffer von ToxicBite, ScratchToxic, BulletToxic. |
+
+Resistenz ×0,5 / Metabolismus −1; Immunität ×0 / −2 (Strahlimmunität −1 entsprechend zuvor lokal geprüfter Originalreferenz); Schwäche ×4 / +2. Komplexität je 1, Archite 0. Keine Schall- oder Blitzfamilie und keine Phobien. Keine Änderung medizinischer, Bergbau- oder anderer technischer Schadenstypen. Hitzschlag und Unterkühlung sind keine direkten Flame/Burn/Frostbite-Treffer und werden nicht als allgemeine Temperaturimmunität behandelt.
+
+Gift: `DamageEffects` patcht den nativen, finalen `StatExtension.GetStatValue(Thing,StatDef,bool,int)` für den konkreten ToxicResistance-Stat. Native Restbelastung = max(0, 1 − ursprünglicher Widerstand); daraus neuer Widerstand = 1 − Restbelastung × Genfaktor. Die native 1−Stat-Berechnung nutzt diesen Wert bei Gas/Umwelt und vergifteten Waffen. Vollständig vorhandene Immunität durch andere Gene/Ausrüstung bleibt erhalten. Giftimmunität unterbindet auch die native akute Gasexposition über `GasUtility.IsAffectedByExposure`; bei Resistenz und Schwäche bleibt die separate akute Gasdichte-bedingte Seh-/Atemschwächung unverändert. Kein Eingriff in beliebige fremde Hediffs, die den nativen ToxicResistance-Stat umgehen. Der Genbeschreibung ist die operative Wirkung zu entnehmen; reine Stat-UI-Abfragen, die StatExtension umgehen, können weiterhin den ursprünglichen Wert zeigen. Beide Hooks lesen ausschließlich aktive eigene Gene, es werden keine fremden Defs verändert.
+
+EMP: anhand der bereitgestellten 1.7-Assembly überprüft: `Pawn.PreApplyDamage` multipliziert die DamageInfo-Menge mit dem nativen Gene-Faktor, bevor `Pawn_HealthTracker.PreApplyDamage` den StunHandler benachrichtigt. Der StunHandler verwendet für native EMP die Menge ×30, berücksichtigt danach gewöhnliche EMP-Anfälligkeit und Adaption. Kein zweiter EMP-Multiplikator. Eine von Natur aus EMP-unempfindliche Figur bleibt unempfindlich. Stun-Schutz greift anschließend auf die native Dauer.
+
+| Gen | Abbau | Verbleibende Betäubungsdauer | Metabolismus (Arbeitswert) | Komplexität (Arbeitswert) |
+|---|---:|---:|---:|---:|
+| Stun Resistance I | 2× | 50 % | −1 | 1 |
+| Stun Resistance II | 5× | 20 % | −2 | 2 |
+| Stun Resistance III | 10× | 10 % | −3 | 3 |
+
+Nur ein gemeinsamer Prefix auf `StunHandler.StunFor` (bestehende AP17.1-Implementierung erweitert). Aktive Super Durability und Super Intelligence halbieren weiterhin je die Dauer; Stufenfaktor wird zusätzlich einmal multipliziert, danach auf volle Ticks aufgerundet. Beispiel: 600 Ticks → 60 mit Stufe III bzw. 15 mit Stufe III und beiden Super-Genen. Positive Dauer bleibt mindestens 1 Tick; negative/0 unverändert. Kein Schutz gegen Stagger oder fremde Bewegungs-/Hediff-Zustände, die keinen nativen Stun auslösen. Keine Änderung bereits laufender Stuns beim Genwechsel.
+
+Vorhandene Spielstände: ausschließlich native Gene-Instanzen, 72 GeneTracker-IDs im Manifest. Neuverteilung von Toxin- bzw. Stun-Genen bei nicht verfügbaren zugehörigen Hooks gesperrt. Normale native Schaden-/Verletzungsfolgen werden bei der Deinstallation nicht rückgängig gemacht. Vorübergehende Stun-Folgen laufen nativ aus. Vollständige Spieltests mit/ohne anderen Gen-Mods und tatsächliche Spielstandentfernung bleiben offen. Icons sind eigene provisorische Symbole.
+
+Quellen: bereitgestellte RimWorld-1.7-Projektdateien Core.zip, Biotech.zip, Royalty.zip (DamageDefs, ToxicResistance, Flammability und Gas-Hediffs); Assembly-CSharp.dll (Pawn.PreApplyDamage, Pawn_GeneTracker.FactorForDamage, Pawn_HealthTracker.PreApplyDamage/PostApplyDamage, StunHandler.Notify_DamageApplied/StunFor, ToxicUtility.DoPawnToxicDamage, GasUtility.PawnGasEffectsTickInterval/IsAffectedByExposure, StatExtension.GetStatValue); Genkatalog 0.4 und frühere lokale Prüfung von Superhero Genes – Base 1.7; Nutzerfestlegungen. Die Referenzwerte der früheren lokalen Workshop-Prüfung können in der aktuellen Cloud-Umgebung nicht erneut direkt abgeglichen werden.
+
+Abnahme AP17.2 (Cloud, bereitgestellte 1.7-Referenzen): .NET-10-Build ohne Fehler/Warnungen, portable Testsuite vollständig bestanden, exakte DamageDef/StatDef/Kategorie-Auflösung gegen die drei Projektarchive, native Konflikte/Registrierung/Cleanup-Prüfungen und Methodensignaturen einschließlich EMP-Aufrufreihenfolge bestanden. Der vollständige native Harmony-Detour-Test konnte in dieser Cloud-Sandbox nicht ausgeführt werden (MonoMod-Linux-Hilfsbibliothek benötigt einen dort fehlenden temporären Systempfad). Deshalb sind tatsächliche Laufzeit-Installation und Live-Spieltests weiterhin offene Abnahmepunkte. Die ZIP enthält die gegen die bereitgestellten 1.7-Assemblies kompilierte universelle .NET-Assembly, keine Linux-spezifische native Bibliothek.
