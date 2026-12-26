@@ -15,7 +15,7 @@ class CarryRuntimeCheck {
   var tiers=CarryCatalog.GeneIds.Select(x=>Gene(x,owner,CarryCatalog.ExclusionTag)).ToArray();
   var all=new[]{huge,slender}.Concat(tiers).ToArray();
   var manifest=(DefinitionDeclaration[])typeof(OwnDefinitionCatalog).GetField("manifest",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
-  Check(manifest.Length==77&&manifest.Select(x=>x.Key.DefName).Distinct().Count()==77&&manifest.All(x=>x.Route==CleanupRoute.GeneTracker),"Actual explicit owned manifest: 72 prior + 5 conditional");
+  Check(manifest.Length==79&&manifest.Select(x=>x.Key.DefName).Distinct().Count()==79&&manifest.All(x=>x.Route==CleanupRoute.GeneTracker),"Actual explicit owned manifest: 77 prior + 2 group");
   var registry=OwnDefinitionCatalog.FromDefinitions(owner,all,manifest.Where(d=>all.Any(g=>g.defName==d.Key.DefName)));
   Check(registry.DiscoveredCount==5&&registry.MissingCount==0&&registry.UnclassifiedCount==0,"Native ownership, actual manifest and cleanup route");
   foreach(var g in tiers){

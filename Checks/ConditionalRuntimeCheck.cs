@@ -13,7 +13,7 @@ class ConditionalRuntimeCheck {
   var all=ConditionalCatalog.GeneIds.Select(id=>new GeneDef{defName=id,modContentPack=owner,geneClass=typeof(Gene)}).ToArray();
   all[0].exclusionTags=new(){ConditionalCatalog.CelestialTag};all[1].exclusionTags=new(){ConditionalCatalog.CelestialTag};
   var manifest=(DefinitionDeclaration[])typeof(OwnDefinitionCatalog).GetField("manifest",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
-  Check(manifest.Length==77&&manifest.Select(x=>x.Key.DefName).Distinct().Count()==77&&manifest.All(x=>x.Route==CleanupRoute.GeneTracker),"77 explicit GeneTracker routes");
+  Check(manifest.Length==79&&manifest.Select(x=>x.Key.DefName).Distinct().Count()==79&&manifest.All(x=>x.Route==CleanupRoute.GeneTracker),"79 explicit GeneTracker routes");
   var registry=OwnDefinitionCatalog.FromDefinitions(owner,all,manifest.Where(d=>all.Any(g=>g.defName==d.Key.DefName)));
   Check(registry.DiscoveredCount==5&&registry.UnclassifiedCount==0&&registry.MissingCount==0,"Five native definitions/cleanup");
   for(int i=0;i<all.Length;i++){

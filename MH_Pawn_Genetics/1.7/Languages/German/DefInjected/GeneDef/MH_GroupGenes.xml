@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <MH_Group_Worker.label>Gruppenarbeiter</MH_Group_Worker.label>
+  <MH_Group_Worker.description>Ohne ein weiteres lebendes Menschenwesen derselben Fraktion in weniger als 15 Feldern sinkt die globale Arbeitsgeschwindigkeit auf 80 %. Pro solchem Nachbarn steigt sie um 10 %, bis zu 30 % bei drei Nachbarn. Nur tatsächlich auf der Karte befindliche Pawns zählen.</MH_Group_Worker.description>
+  <MH_Group_Worker.customEffectDescriptions.0>Ohne ein weiteres lebendes Menschenwesen derselben Fraktion in weniger als 15 Feldern sinkt die globale Arbeitsgeschwindigkeit auf 80 %. Pro solchem Nachbarn steigt sie um 10 %, bis zu 30 % bei drei Nachbarn. Nur tatsächlich auf der Karte befindliche Pawns zählen.</MH_Group_Worker.customEffectDescriptions.0>
+  <MH_Group_Eviscerator.label>Eviscerator</MH_Group_Eviscerator.label>
+  <MH_Group_Eviscerator.description>Für jeden lebenden feindlichen Pawn in weniger als 4,9 Feldern, bis zu fünf, steigen Nahkampftreff- und Ausweichstat um 10 %; Nahkampf-Abklingzeit und Zielzeit sinken um 10 %. Lebende niedergeschlagene Gegner zählen mit. Nur tatsächlich auf der Karte befindliche Pawns zählen.</MH_Group_Eviscerator.description>
+  <MH_Group_Eviscerator.customEffectDescriptions.0>Für jeden lebenden feindlichen Pawn in weniger als 4,9 Feldern, bis zu fünf, steigen Nahkampftreff- und Ausweichstat um 10 %; Nahkampf-Abklingzeit und Zielzeit sinken um 10 %. Lebende niedergeschlagene Gegner zählen mit. Nur tatsächlich auf der Karte befindliche Pawns zählen.</MH_Group_Eviscerator.customEffectDescriptions.0>
+</LanguageData>

@@ -8,7 +8,7 @@ public static class OwnDefinitionCatalog {
  // Each future definition must add a type + stable defName + required route
  // here, including hidden companion defs. Never declare a vanilla/mod def.
  // Keep retired IDs in the manifest until their migration is supported.
- static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Concat(BodyCatalog.GeneIds).Concat(CarryCatalog.GeneIds).Concat(SuperCatalog.GeneIds).Concat(DamageCatalog.GeneIds).Concat(ConditionalCatalog.GeneIds).Select(id=>
+ static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Concat(BodyCatalog.GeneIds).Concat(CarryCatalog.GeneIds).Concat(SuperCatalog.GeneIds).Concat(DamageCatalog.GeneIds).Concat(ConditionalCatalog.GeneIds).Concat(GroupCatalog.GeneIds).Select(id=>
   new DefinitionDeclaration(new DefinitionKey(typeof(GeneDef).FullName,id),CleanupRoute.GeneTracker)).ToArray();
  public const string PackageId="mh.pawngenetics";
  public static DefinitionRegistry Current {get;private set;}

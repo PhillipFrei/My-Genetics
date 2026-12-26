@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Group_Worker</defName>
+    <label>group worker</label>
+    <description>With no other living humanlike pawn of the same faction within 15 tiles, global work speed is multiplied by 0.8. Each such neighbour adds 10% work speed, to a maximum of 30% from three neighbours. Only nearby spawned pawns count; no extra hediff is created.</description>
+    <iconPath>MHGenetics/Groups/Worker</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>970</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <customEffectDescriptions>
+      <li>With no other living humanlike pawn of the same faction within 15 tiles, global work speed is multiplied by 0.8. Each such neighbour adds 10% work speed, to a maximum of 30% from three neighbours. Only nearby spawned pawns count; no extra hediff is created.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Group_Eviscerator</defName>
+    <label>eviscerator</label>
+    <description>For each living hostile pawn closer than 4.9 tiles, up to five, melee hit and dodge stats rise by 10% and melee recovery and aiming times fall by 10%. Downed enemies still count. Only nearby spawned pawns count; no extra hediff is created.</description>
+    <iconPath>MHGenetics/Groups/Eviscerator</iconPath>
+    <displayCategory>Archite</displayCategory>
+    <displayOrderInCategory>971</displayOrderInCategory>
+    <biostatCpx>4</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <biostatArc>2</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <customEffectDescriptions>
+      <li>For each living hostile pawn closer than 4.9 tiles, up to five, melee hit and dodge stats rise by 10% and melee recovery and aiming times fall by 10%. Downed enemies still count. Only nearby spawned pawns count; no extra hediff is created.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+</Defs>

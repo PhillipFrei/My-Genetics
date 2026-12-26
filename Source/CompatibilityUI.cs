@@ -19,7 +19,7 @@ public partial class Entry {
   Widgets.BeginScrollView(new Rect(0,46,w,height),ref compatibilityScroll,new Rect(0,0,w-22,contentHeight));
   try{
    var l=new Listing_Standard();l.Begin(new Rect(0,0,w-22,contentHeight));
-   l.Label("MH Pawn Genetics 0.11.0 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
+   l.Label("MH Pawn Genetics 0.11.1 · "+allowed.Count+T(" verteilbare Gene"," distributable genes"));
    l.CheckboxLabeled(T("Verteilung protokollieren","Log distribution"),ref cfg.debug);
    l.Label(!HistoryStore.Ready||history?.LoadFailed==true?
      T("Historienfehler: Genverteilung pausiert.","History error: gene distribution paused."):

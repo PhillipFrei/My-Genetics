@@ -59,6 +59,9 @@ cp hook/test.runtimeconfig.json hook/damage.runtimeconfig.json
 compile -out:hook/conditional.dll -r:hook/Assembly-CSharp.dll -r:hook/UnityStubs.dll -r:hook/0Harmony.dll -r:hook/MH_Pawn_Genetics.dll "$root/Checks/ConditionalRuntimeCheck.cs"
 cp hook/test.runtimeconfig.json hook/conditional.runtimeconfig.json
 "$dotnet" hook/conditional.dll
+compile -out:hook/group.dll -r:hook/Assembly-CSharp.dll -r:hook/UnityStubs.dll -r:hook/0Harmony.dll -r:hook/MH_Pawn_Genetics.dll "$root/Checks/GroupRuntimeCheck.cs"
+cp hook/test.runtimeconfig.json hook/group.runtimeconfig.json
+"$dotnet" hook/group.dll
 if [ "$#" -gt 0 ]; then
  # Only approved caller-selected real saves, never rewritten.
  compile -out:writer/audit.dll -r:writer/MH_Pawn_Genetics.dll "$root/Checks/RealSaveCompatibilityCheck.cs"
