@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <MH_Ability_Stun.label>Betäubung</MH_Ability_Stun.label>
+  <MH_Ability_Stun.description>Betäubt einen gewählten Pawn für 10 Sekunden vor Resistenz. Abklingzeit: eine Spielstunde.</MH_Ability_Stun.description>
+  <MH_Ability_Attraction.label>Anziehung</MH_Ability_Attraction.label>
+  <MH_Ability_Attraction.description>Zieht bewegungsfähige Pawns im Radius von 10 Feldern bis zu 15 Sekunden zum Anwender. Abklingzeit: eine Spielstunde.</MH_Ability_Attraction.description>
+  <MH_Ability_Dodge.label>Ausweichaura</MH_Ability_Dodge.label>
+  <MH_Ability_Dodge.description>Erhöht vorübergehend die Nahkampfausweichchance abhängig von Schönheit (Basis ×2). Dauer: eine Spielstunde.</MH_Ability_Dodge.description>
+  <MH_Ability_Blink.label>Blinzeln</MH_Ability_Blink.label>
+  <MH_Ability_Blink.description>Versetzt den Anwender zufällig auf ein gültiges Feld in 20–30 Feldern Entfernung.</MH_Ability_Blink.description>
+  <MH_Ability_Teleport.label>Teleportation</MH_Ability_Teleport.label>
+  <MH_Ability_Teleport.description>Versetzt den Anwender oder einen benachbarten Pawn auf ein gewähltes Feld im Radius von 50 Feldern. Tiere nur aus eigener Fraktion; keine Mechs. Benötigt Blinzeln.</MH_Ability_Teleport.description>
+  <MH_Ability_Gate.label>Teleportationstor</MH_Ability_Gate.label>
+  <MH_Ability_Gate.description>Versetzt den Anwender und lebende Pawns innerhalb von 10 Feldern sofort als native Karawane auf eine betretbare Oberflächenkachel. Bestehende Karawanen reisen als Gruppe.</MH_Ability_Gate.description>
+  <MH_Ability_Gate.confirmationDialogText>Welttransport mit {PAWN} auslösen? Alle geeigneten Pawns im Radius (auch Fremde) können mitreisen. Getragene Gegenstände bleiben am Ursprung. Feinde können nach den normalen Karawanenregeln gefangen werden.</MH_Ability_Gate.confirmationDialogText>
+  <MH_Ability_Rift.label>Dimensionsriss</MH_Ability_Rift.label>
+  <MH_Ability_Rift.description>Versetzt den Anwender und lebende Pawns innerhalb von 200 Feldern sofort als native Karawane auf eine betretbare Oberflächenkachel. Bestehende Karawanen reisen als Gruppe.</MH_Ability_Rift.description>
+  <MH_Ability_Rift.confirmationDialogText>Welttransport mit {PAWN} auslösen? Alle geeigneten Pawns im Radius (auch Fremde) können mitreisen. Getragene Gegenstände bleiben am Ursprung. Feinde können nach den normalen Karawanenregeln gefangen werden.</MH_Ability_Rift.confirmationDialogText>
+  <MH_Ability_WorldFlight.label>Weltflug</MH_Ability_WorldFlight.label>
+  <MH_Ability_WorldFlight.description>Fliegt zu einer betretbaren Oberflächenkachel in Reichweite von viermal Bewegungsgeschwindigkeit mit einem nativen Welttransport. Aus einer Karawane reist die ganze Gruppe.</MH_Ability_WorldFlight.description>
+  <MH_Ability_WorldFlight.confirmationDialogText>Weltflug mit {PAWN} starten? Aus einer Karawane reist die gesamte Gruppe. Getragene Gegenstände bleiben am Ursprung; am Ziel entsteht eine normale Karawane.</MH_Ability_WorldFlight.confirmationDialogText>
+</LanguageData>

@@ -47,9 +47,12 @@ public static class SuperEffects {
  // Native replacement for the reference mod's proprietary stun duration stat.
  // No SHG stat modifier is also applied, to avoid double duration reduction.
  static void Stun(Thing ___parent,ref int __0){
-  if(!Ready||___parent is not Pawn p)return;
+  if(___parent is Pawn p)__0=ScaleStunDuration(p,__0);
+ }
+ internal static int ScaleStunDuration(Pawn p,int ticks){
+  if(!Ready)return ticks;
   int tier=StunReady?DamageCatalog.ActiveStunTier(Active(p,stunTiers[0]),Active(p,stunTiers[1]),Active(p,stunTiers[2])):0;
-  __0=DamageCatalog.StunTicks(__0,Active(p,durability),Active(p,intelligence),tier);
+  return DamageCatalog.StunTicks(ticks,Active(p,durability),Active(p,intelligence),tier);
  }
  static void Fertility(Pawn __0,ref float __result){
   if(Active(__0,healing))__result=SuperCatalog.FertilityAgeFactor(__0.ageTracker.AgeBiologicalYearsFloat);

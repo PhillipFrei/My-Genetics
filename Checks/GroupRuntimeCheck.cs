@@ -12,7 +12,7 @@ class GroupRuntimeCheck {
   var owner=(ModContentPack)RuntimeHelpers.GetUninitializedObject(typeof(ModContentPack));
   var all=GroupCatalog.GeneIds.Select(id=>new GeneDef{defName=id,modContentPack=owner,geneClass=typeof(Gene)}).ToArray();
   var manifest=(DefinitionDeclaration[])typeof(OwnDefinitionCatalog).GetField("manifest",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
-  Check(manifest.Length==79&&manifest.Select(x=>x.Key.DefName).Distinct().Count()==79&&manifest.All(x=>x.Route==CleanupRoute.GeneTracker),"79 explicit GeneTracker routes");
+  Check(manifest.Length==96&&manifest.Select(x=>x.Key.DefName).Distinct().Count()==96&&manifest.Count(x=>x.Route==CleanupRoute.GeneTracker)==87,"87 explicit GeneTracker routes + 9 effect routes");
   var registry=OwnDefinitionCatalog.FromDefinitions(owner,all,manifest.Where(d=>all.Any(g=>g.defName==d.Key.DefName)));
   Check(registry.DiscoveredCount==2&&registry.UnclassifiedCount==0&&registry.MissingCount==0,"Two native group definitions");
   foreach(var g in all){

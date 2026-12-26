@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <MH_Power_Stun.label>Betäubung</MH_Power_Stun.label>
+  <MH_Power_Stun.description>Betäubt einen gewählten Pawn für 10 Sekunden vor Resistenz. Abklingzeit: eine Spielstunde.</MH_Power_Stun.description>
+  <MH_Power_Attraction.label>Anziehung</MH_Power_Attraction.label>
+  <MH_Power_Attraction.description>Zieht bewegungsfähige Pawns im Radius von 10 Feldern bis zu 15 Sekunden zum Anwender. Abklingzeit: eine Spielstunde.</MH_Power_Attraction.description>
+  <MH_Power_Dodge.label>Ausweichaura</MH_Power_Dodge.label>
+  <MH_Power_Dodge.description>Erhöht vorübergehend die Nahkampfausweichchance abhängig von Schönheit (Basis ×2). Dauer: eine Spielstunde.</MH_Power_Dodge.description>
+  <MH_Power_Blink.label>Blinzeln</MH_Power_Blink.label>
+  <MH_Power_Blink.description>Versetzt den Anwender zufällig auf ein gültiges Feld in 20–30 Feldern Entfernung.</MH_Power_Blink.description>
+  <MH_Power_Teleport.label>Teleportation</MH_Power_Teleport.label>
+  <MH_Power_Teleport.description>Versetzt den Anwender oder einen benachbarten Pawn auf ein gewähltes Feld im Radius von 50 Feldern. Tiere nur aus eigener Fraktion; keine Mechs. Benötigt Blinzeln.</MH_Power_Teleport.description>
+  <MH_Power_Flight.label>Schwebeflug und Weltflug</MH_Power_Flight.label>
+  <MH_Power_Flight.description>Bewegungsgeschwindigkeit ×1,5; Geländegrundkosten entfallen. Weltflug mit nativem Transport innerhalb der vierfachen Bewegungsgeschwindigkeit.</MH_Power_Flight.description>
+  <MH_Power_Gate.label>Teleportationstor</MH_Power_Gate.label>
+  <MH_Power_Gate.description>Versetzt den Anwender und lebende Pawns innerhalb von 10 Feldern sofort als native Karawane auf eine betretbare Oberflächenkachel. Bestehende Karawanen reisen als Gruppe.</MH_Power_Gate.description>
+  <MH_Power_Rift.label>Dimensionsriss</MH_Power_Rift.label>
+  <MH_Power_Rift.description>Versetzt den Anwender und lebende Pawns innerhalb von 200 Feldern sofort als native Karawane auf eine betretbare Oberflächenkachel. Bestehende Karawanen reisen als Gruppe.</MH_Power_Rift.description>
+</LanguageData>

@@ -2,14 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using RimWorld;
 namespace MHGenetics;
 public static class OwnDefinitionCatalog {
  // AP14–17.3: explicit native catalog genes; retain identities for save auditing.
  // Each future definition must add a type + stable defName + required route
  // here, including hidden companion defs. Never declare a vanilla/mod def.
  // Keep retired IDs in the manifest until their migration is supported.
- static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Concat(BodyCatalog.GeneIds).Concat(CarryCatalog.GeneIds).Concat(SuperCatalog.GeneIds).Concat(DamageCatalog.GeneIds).Concat(ConditionalCatalog.GeneIds).Concat(GroupCatalog.GeneIds).Select(id=>
-  new DefinitionDeclaration(new DefinitionKey(typeof(GeneDef).FullName,id),CleanupRoute.GeneTracker)).ToArray();
+ static readonly DefinitionDeclaration[] manifest=CombatCatalog.GeneIds.Concat(BodyCatalog.GeneIds).Concat(CarryCatalog.GeneIds).Concat(SuperCatalog.GeneIds).Concat(DamageCatalog.GeneIds).Concat(ConditionalCatalog.GeneIds).Concat(GroupCatalog.GeneIds).Concat(PowerCatalog.GeneIds).Select(id=>
+  new DefinitionDeclaration(new DefinitionKey(typeof(GeneDef).FullName,id),CleanupRoute.GeneTracker))
+  .Concat(PowerCatalog.AbilityIds.Select(id=>new DefinitionDeclaration(new DefinitionKey(typeof(AbilityDef).FullName,id),CleanupRoute.AbilityTracker)))
+  .Append(new DefinitionDeclaration(new DefinitionKey(typeof(HediffDef).FullName,PowerCatalog.DodgeHediff),CleanupRoute.HealthTracker)).ToArray();
  public const string PackageId="mh.pawngenetics";
  public static DefinitionRegistry Current {get;private set;}
  public static ModContentPack CurrentPack {get;private set;}

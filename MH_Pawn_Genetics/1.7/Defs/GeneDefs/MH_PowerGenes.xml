@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>MH_Power_Stun</defName>
+    <label>stun</label>
+    <description>Stuns a selected pawn for 10 seconds before resistance. Cooldown: one game hour.</description>
+    <iconPath>MHGenetics/Powers/Stun</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>980</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <abilities>
+      <li>MH_Ability_Stun</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Attraction</defName>
+    <label>attraction</label>
+    <description>Draws nearby mobile pawns toward the caster for up to 15 seconds. Radius: 10 cells. Cooldown: one game hour.</description>
+    <iconPath>MHGenetics/Powers/Attraction</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>981</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <abilities>
+      <li>MH_Ability_Attraction</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Dodge</defName>
+    <label>evasive aura</label>
+    <description>Temporarily multiplies melee dodge by a beauty-scaled factor (base ×2). Lasts one game hour.</description>
+    <iconPath>MHGenetics/Powers/Dodge</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>982</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <abilities>
+      <li>MH_Ability_Dodge</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Blink</defName>
+    <label>blink</label>
+    <description>Instantly relocates the caster to a random valid cell 20–30 cells away.</description>
+    <iconPath>MHGenetics/Powers/Blink</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>983</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <abilities>
+      <li>MH_Ability_Blink</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Teleport</defName>
+    <label>teleport</label>
+    <description>Relocates the caster or an adjacent pawn to a chosen cell within 50 cells. Animals must belong to the caster’s faction; mechs are excluded. Requires Blink.</description>
+    <iconPath>MHGenetics/Powers/Teleport</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>984</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <prerequisite>MH_Power_Blink</prerequisite>
+    <abilities>
+      <li>MH_Ability_Teleport</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Flight</defName>
+    <label>levitation</label>
+    <description>Levitation increases movement speed by 50% and removes base terrain movement costs. World flight travels using native world transport within four times movement speed.</description>
+    <iconPath>MHGenetics/Powers/Flight</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>985</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <statFactors>
+      <MoveSpeed>1.5</MoveSpeed>
+    </statFactors>
+    <customEffectDescriptions>
+      <li>Terrain base movement cost: 0</li>
+    </customEffectDescriptions>
+    <abilities>
+      <li>MH_Ability_WorldFlight</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Gate</defName>
+    <label>gateway</label>
+    <description>Instantly move the caster and nearby living pawns within 10 cells to a passable surface tile as a native caravan. Existing caravans move as a group.</description>
+    <iconPath>MHGenetics/Powers/Gate</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>986</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-5</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <prerequisite>MH_Power_Blink</prerequisite>
+    <abilities>
+      <li>MH_Ability_Gate</li>
+    </abilities>
+  </GeneDef>
+  <GeneDef>
+    <defName>MH_Power_Rift</defName>
+    <label>rift</label>
+    <description>Instantly transfer the caster and nearby living pawns within 200 cells to a passable surface tile as a native caravan. Existing caravans move as a group.</description>
+    <iconPath>MHGenetics/Powers/Rift</iconPath>
+    <displayCategory>Aptitudes</displayCategory>
+    <displayOrderInCategory>987</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>-7</biostatMet>
+    <biostatArc>0</biostatArc>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <prerequisite>MH_Power_Blink</prerequisite>
+    <abilities>
+      <li>MH_Ability_Rift</li>
+    </abilities>
+  </GeneDef>
+</Defs>

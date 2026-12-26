@@ -65,6 +65,8 @@ public partial class Entry:Mod {
    DamageEffects.Initialize(pack);
    ConditionalEffects.Initialize(pack);
    GroupEffects.Initialize(pack);
+   PowerEffects.Initialize(pack);
+   WorldPowerEffects.Initialize(pack);
    catalog=DefDatabase<GeneDef>.AllDefs.ToDictionary(g=>g.defName);
    allowed=catalog.Values.Where(GeneEligibility.IsAllowed).Select(g=>g.defName).ToHashSet();
    Log.Message("[MH Genetics] Optional catalog: "+(GeneEligibility.Activation.Active?"active":"inactive")+"; native definitions retained for save compatibility.");

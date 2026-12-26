@@ -371,3 +371,44 @@ Quellen (lokal, ausschließlich gelesen): Steam Workshop 3476058206 **Unholy Int
 Abnahme auf dem lokalen Apple-Silicon-Mac: vollständiger .NET-10-Build ohne Warnungen/Fehler; portable Testsuite bestanden, einschließlich neuer Gruppen-Stufen, strikter Radien, Kandidatenfilter, Cache-Grenzen, Genkonflikt- und Save-Audit-Prüfungen. Gesamte native Testreihe `Checks/run-ap1211-native.sh` bestanden, inklusive tatsächlicher Harmony-Registrierung AP17.2, AP17.3a und AP17.3b gegen installierte Assemblies sowie NativeGenePersistenceWrite/Read in getrennten Prozessen. Tests sind keine Live-Map-Ausführung; tatsächliche Gruppenveränderungen bei Gameplay, Mod-Konflikte, vollständige Deinstallation inklusive eigenem Genkatalog und Save/Load im gestarteten Spiel bleiben als Ingame-Abnahme offen. Keine Spiel-, Workshop-, Konfigurations- oder Save-Dateien verändert.
 
 Nächster Arbeitsschritt: AP17.4 – Stunner, Porter, Flug sowie deren aktive Fähigkeiten. Die drei Archetypen bleiben bis zur Fertigstellung der Einzelgene zurückgestellt.
+
+## 0.12.0 – AP 17.4a: lokale Stunner-, Porter- und Schwebefähigkeiten
+
+Eigenständige native Gene (85 insgesamt), fünf lokale AbilityDefs und ein entfernbarer zeitlich begrenzter Hediff; insgesamt 91 explizit registrierte eigene Definitionen. Kein SuperHeroGenes-, EBSG- oder UIG-Framework erforderlich. Quelle für die Vergleichswerte: lokal installierte Superhero Genes 1.7, Workshop 2980061828, MiscellaneousPowers-Gene/Ability/Hediff-Defs und SHGPowersBases. Neue IDs, Beschreibungen und vorläufige eigene Symbole. Archetypen werden erst später bearbeitet; lediglich Teleport benötigt Blink.
+
+| Gen | Metabolismus | Funktion |
+|---|---:|---|
+| Betäubung | −1 | 10 Sekunden Grunddauer (600 Ticks), Resistenzgene wirken; 50 Felder, Sichtlinie, 2500 Ticks Abklingzeit (eine RimWorld-Stunde). |
+| Anziehung | −2 | 10-Felder-Radius, 15 Sekunden Grunddauer, 2500 Ticks Abklingzeit. Native GotoMindControlled-Jobs für bewegungsfähige Pawns (auch Verbündete); Stun-Resistenz reduziert Laufdauer. |
+| Ausweichaura | −1 | Native temporäre Ausweichsteigerung (Basis ×2, gewichtet mit PawnBeauty); 42 Sekunden bzw. etwa eine Spielstunde und 2500 Ticks Abklingzeit. |
+| Blink | −1 | Zufälliges gültiges Ziel 20–30 Felder entfernt, 60 Ticks Abklingzeit. |
+| Teleport | −3 | Zielpawn innerhalb eines Feldes, ausgewähltes Ziel innerhalb 50 Feldern ohne Sichtlinie; Tiere nur aus eigener Fraktion, keine Mechs; 625 Ticks Abklingzeit. |
+| Schwebeflug | −3 | Bewegung ×1,5, Geländegrundkosten 0 auf der Karte. Keine zusätzliche dauerhafte Fluggesundheitsbedingung. Keine Wanddurchquerung oder Weltreise. |
+
+Automatische Benutzung durch NPC-KI vorläufig deaktiviert; die Gene sind über Genpool-Editor/manuelle Bearbeitung bei aktiviertem Katalog wählbar. Native Definitionen bleiben bei ausgeschaltetem Katalog für bestehende Spielstände vorhanden. Der aktive Schwebeflug ist wie die ursprüngliche lokale Bewegungseigenschaft ein Bewegungseffekt, keine dauerhaft animierte Flugform.
+
+Sicherheitsgrenze: Die native Bereinigung akzeptiert nur die ausdrücklich registrierten, exakt typgeprüften lokalen Komponenten; fremde oder veränderte Komponenten, tote Träger mit Fähigkeiten und laufende native Pre-Cast-Callbacks blockieren die Bereinigung wie bisher. Die native Anziehungsbewegung und der native Stun enthalten keine eigenen Def-Referenzen und enden zeitlich von selbst; vor der Deinstallationsvorbereitung alle laufenden kurzen Effekte auslaufen lassen. Der eigene Ausweich-Hediff besitzt den expliziten HealthTracker-Entfernungspfad. Der kontrollierte Cleanup bleibt zwingend, gefolgt von einem separaten Save und Validierung. Eine vollständige Live-Spiel-Abnahme ist noch offen.
+
+AP17.4b offen: Gate (10-Felder-Gruppe, 1250 Ticks), Rift (200-Felder-Gruppe, 10000 Ticks) sowie echte Weltflugfähigkeit (Reichweite 4 × MoveSpeed, 1250 Ticks). Diese Welttransporte benötigen einen separaten sicheren Lebenszyklus für die transportierten Pawns, Transitobjekte, Save/Load und Deinstallation. Keinen unfertigen Welttargeter registriert.
+
+## 0.12.1 – AP 17.4b: Gate, Rift und Weltflug
+
+AP17.4a ist nach erneuter Verbindung abgeschlossen und technisch geprüft. Alle lokalen Fähigkeiten verwenden den nativen Core-Job `CastAbilityOnThing` statt eines möglicherweise fremden JobDefs. Der eigene Katalog umfasst jetzt 87 Gene (zuvor 85), acht AbilityDefs und einen zeitlich begrenzten Hediff, zusammen 96 stabile registrierte Definitionen.
+
+| Gen | Metabolismus | Weltfähigkeit |
+|---|---:|---|
+| Teleportationstor | −5 | Blink als Voraussetzung; Radius 10 Felder, 2 s native Aufwärmzeit und 1250 Ticks Abklingzeit. |
+| Dimensionsriss | −7 | Blink als Voraussetzung; Radius 200 Felder, 5 s native Aufwärmzeit und 10000 Ticks Abklingzeit. |
+| Schwebeflug / Weltflug | −3 (unverändert) | Bewegung ×1,5 und Geländegrundkosten 0 wie bisher; Weltflug-Reichweite 4 × aktuelle Bewegungsgeschwindigkeit, 1250 Ticks Abklingzeit. |
+
+Weltreise ist auf Spielerkolonisten mit aktivem Gen beschränkt; keine autonome Welt-KI. Auf einer Karte werden für Gate/Rift lebende Pawns im Radius gesammelt, auch fremde/feindliche Personen, Tiere nur aus der eigenen Fraktion und bei passendem Zielbiom. Auf der Weltkarte reist die bestehende Karawane als Ganzes. Für Weltflug reist von einer Karte nur der Anwender, aus einer Karawane die ganze Gruppe. Die Bestätigung warnt vor Gruppentransport, nativen Gefangenenregeln und abgelegten Gegenständen.
+
+**Architektur:** Aktive Weltfähigkeiten sind native `Ability`-Instanzen ohne eigene Komponenten, mit explizitem Cleanup-Eintrag. Targeter prüft aktives Gen, Quelle, Ziel, Layer, Passierbarkeit und Flugradius. Die Zielprüfung ist ohne Mutation. Bei Aktivierung wird die Gruppe erneut geprüft. Getragene Gegenstände/Pawns werden auf der Ursprungskarte mit der nativen CarryTracker-Methode abgelegt, weil `Pawn.ExitMap` getragene Gegenstände sonst zerstören kann; freigelassene Pawns im Radius werden erneut berücksichtigt. Inventar und Ausrüstung werden nicht entfernt. Gate/Rift bilden eine native Karawane über `CaravanExitMapUtility`, verschieben deren Tile und beenden den alten Pfad per `Notify_Teleported`. An einer bereits geladenen Spielerheimat erfolgt der native Karteneintritt; andere Ziele werden über normale Karawanenmenüs betreten. Eine bereits am Ziel befindliche Karawane wird nicht automatisch zusammengelegt (manuelle native Zusammenlegung).
+
+Weltflug benutzt `WorldObjectDefOf.TravellingTransporters`, `ActiveTransporterInfo` und `TransportersArrivalAction_FormCaravan` – alles native Klassen/Defs. Die vorhandenen Pawns werden ohne Kopie und mit ihrem Inventar in den nativen Container übertragen. Ein leerer Ausgangs-Caravan wird erst nach vollständiger Übertragung entfernt. Beim Ziel entsteht eine gewöhnliche Karawane; native Fluggeschwindigkeit und Darstellung des Welttransporters sind nicht SHG-spezifisch. Bei einer fehlgeschlagenen Übertragung bestmöglich Rückführung in die Ausgangskarawane, keine Vernichtung eines Transporters mit Inhalt; im Ausnahmefall bleiben native Reiseobjekte erhalten und der Log meldet den Fehler. Ein nativer laufender Flug enthält keine modeigene Weltobjekt-, Container- oder Ankunftsklasse. Gene, native Fähigkeiten und der Ausweich-Hediff sind selbst weiterhin vor Mod-Entfernung zu bereinigen.
+
+Sicherheitsbedingte Abweichungen von der Referenz: gleiche normale Oberflächenebene, betretbare Ursprung- und Zielkachel, keine Orbit-/Vakuum- oder Shuttle-Karawanen; automatische direkte Kartenlandung nur in bereits geladener Spielerheimat für Gate/Rift. Feindliche Siedlungen und andere Sites werden über native Karawanenoptionen betreten. Weltflug landet bewusst als native Karawane statt mit einer eigenen Flug-Skyfaller-Klasse. Diese Beschränkungen vermeiden unbelegte Sonderfälle in Karten- und Weltobjektgenerierung. Keine Archetypen hinzugefügt.
+
+Quelle: eigener Vergleich der lokal installierten Superhero Genes 1.7 (Workshop 2980061828) mit nativen Methoden/Defs der lokalen RimWorld 1.7-Installation. Eigenständige Implementierung, keine SHG-DLL oder SHG-Assets verteilt. Eine Live-Spielprüfung mit Karte, Karawane, Flug unterwegs, Save/Load während Transit und Deinstallation bleibt separat erforderlich; von Tests außerhalb des Spielprozesses lässt sich keine vollständige Spielstandgarantie ableiten.
+
+Technische Abnahme AP17.4b: .NET-10-Release-Build auf Apple Silicon (0 Warnungen, 0 Fehler), vollständige portable Testsuite und `Checks/run-ap1211-native.sh` bestanden. Darin auch die expliziten 96 Cleanup-Routen, native Ability-Komponenten, Ability-Abbau vor/nach lazy Cache, WorldAbility-Whitelist, die vier globalen Harmony-Hooks, native Transittypen und ein synthetischer gespeicherter Transitfall. Alle XML-Dateien geöffnet, 87/8/1 eindeutige eigene IDs gezählt; die verwendeten JobDefs im nativen Core-Archiv bestätigt. Spiel-, Workshop-, Konfigurations- und Save-Dateien nur gelesen.

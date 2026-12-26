@@ -19,7 +19,7 @@ class DamageRuntimeCheck {
   var all=DamageCatalog.GeneIds.Select(id=>new GeneDef{defName=id,modContentPack=owner,geneClass=typeof(Gene)}).ToArray();
   for(int i=0;i<all.Length;i++)all[i].exclusionTags=new(){i<24?"MH_DamageFamily_"+DamageCatalog.Families[i/3]:"MH_Stun_Resistance"};
   var manifest=(DefinitionDeclaration[])typeof(OwnDefinitionCatalog).GetField("manifest",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
-  Check(manifest.Length==79&&manifest.Select(d=>d.Key.DefName).Distinct().Count()==79&&manifest.All(x=>x.Route==CleanupRoute.GeneTracker),"Complete manifest: 79");
+  Check(manifest.Length==96&&manifest.Select(d=>d.Key.DefName).Distinct().Count()==96&&manifest.Count(x=>x.Route==CleanupRoute.GeneTracker)==87,"Complete manifest: 96");
   var registry=OwnDefinitionCatalog.FromDefinitions(owner,all,manifest.Where(d=>all.Any(g=>g.defName==d.Key.DefName)));
   Check(registry.DiscoveredCount==27&&registry.UnclassifiedCount==0&&registry.MissingCount==0,"All native damage/stun declarations");
   for(int i=0;i<all.Length;i++){
@@ -56,6 +56,6 @@ class DamageRuntimeCheck {
   var stun=AccessTools.Method(typeof(StunHandler),"StunFor",new[]{typeof(int),typeof(Thing),typeof(bool),typeof(bool),typeof(bool)});
   Check(Harmony.GetPatchInfo(stun).Prefixes.Count(p=>p.owner==h.Id)==1,"Single shared native stun prefix");
   foreach(var target in new[]{stun,AccessTools.Method(typeof(Pawn_GeneTracker),"GeneTrackerTickInterval",new[]{typeof(int)}),AccessTools.Method(typeof(StatPart_FertilityByGenderAge),"AgeFactor",new[]{typeof(Pawn)})})h.Unpatch(target,HarmonyPatchType.All,h.Id);
-  Console.WriteLine("OK AP17.2 native: 79 manifest, 27 definitions/conflict pairs, native cleanup, two toxin hooks and one shared stun prefix");
+  Console.WriteLine("OK AP17.2 native: 96 manifest, 27 definitions/conflict pairs, native cleanup, two toxin hooks and one shared stun prefix");
  }
 }

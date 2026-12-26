@@ -34,12 +34,37 @@ public static class NativeEffectCleanup {
  }
  static bool NativeCastVerb(Type t)=>Native(t)&&(t.Name=="Verb_CastAbility"||t.Name=="Verb_CastAbilityTouch");
  public static bool SimpleAbilityDef(AbilityDef d)=>d!=null&&d.GetType()==typeof(AbilityDef)&&
-  d.abilityClass==typeof(Ability)&&Empty(d.comps)&&Empty(d.modExtensions)&&
+  d.abilityClass==typeof(Ability)&&SafeAbilityComps(d)&&Empty(d.modExtensions)&&
   d.verbProperties!=null&&NativeCastVerb(d.verbProperties.verbClass);
+ // Only explicitly known AP17.4a native, non-world effect comps are supported.
+ static bool SafeAbilityComps(AbilityDef d){
+  if(Empty(d.comps))return PowerCatalog.IsWorldAbility(d.defName)?d.targetWorldCell&&!d.aiCanUse:!PowerCatalog.AbilityIds.Contains(d.defName)&&!d.targetWorldCell;
+  if(d.comps.Count!=1||d.comps[0]==null||d.targetWorldCell)return false;
+  var p=d.comps[0];
+  return d.defName switch{
+   PowerCatalog.StunAbility=>p.GetType()==typeof(CompProperties_AbilityEffectWithDuration)&&p.compClass==typeof(CompAbilityEffect_Stun),
+   PowerCatalog.AttractionAbility=>p.GetType()==typeof(CompProperties_AbilityForceJob)&&p.compClass==typeof(CompAbilityEffect_ForceJob)&&((CompProperties_AbilityForceJob)p).jobDef==JobDefOf.GotoMindControlled,
+   PowerCatalog.DodgeAbility=>p.GetType()==typeof(CompProperties_AbilityGiveHediff)&&p.compClass==typeof(CompAbilityEffect_GiveHediff)&&((CompProperties_AbilityGiveHediff)p).hediffDef?.defName==PowerCatalog.DodgeHediff,
+   PowerCatalog.BlinkAbility or PowerCatalog.TeleportAbility=>p.GetType()==typeof(CompProperties_AbilityTeleport)&&p.compClass==typeof(CompAbilityEffect_Teleport),
+   _=>false
+  };
+ }
+ static bool SafeLiveComps(Ability a){
+  var live=List(a,"comps");var cached=List(a,"effectComps");var declared=a.def.comps;
+  if(Empty(declared))return Empty(live)&&Empty(cached);
+  if(live==null||live.Count!=declared.Count)return false;
+  for(int i=0;i<live.Count;i++){
+   var c=live[i];if(c==null||c.GetType()!=declared[i].compClass||
+      !ReferenceEquals(Read(c,"props"),declared[i])||!ReferenceEquals(Read(c,"parent"),a))return false;
+  }
+  // EffectComps is a lazy cache; a never-used ability may have no cache yet.
+  return cached==null||cached.Count==live.Count&&Enumerable.Range(0,live.Count).All(i=>ReferenceEquals(cached[i],live[i]));
+ }
  static bool NativeCastJob(Job j)=>j?.def!=null&&j.def.GetType()==typeof(JobDef)&&
-  j.def.abilityCasting&&Native(j.def.driverClass)&&
+  (j.def.abilityCasting||j.def==JobDefOf.CastAbilityOnThing||j.def==JobDefOf.CastAbilityOnWorldTile)&&Native(j.def.driverClass)&&
   (j.def.driverClass.Name=="JobDriver_CastAbility"||j.def.driverClass.Name=="JobDriver_CastAbilityGoTo"||
-   j.def.driverClass.Name=="JobDriver_CastAbilityTouch"||j.def.driverClass.Name=="JobDriver_CastAbilityMelee")&&
+   j.def.driverClass.Name=="JobDriver_CastAbilityTouch"||j.def.driverClass.Name=="JobDriver_CastAbilityMelee"||
+   j.def.driverClass.Name=="JobDriver_CastAbilityWorld"&&j.def==JobDefOf.CastAbilityOnWorldTile&&PowerCatalog.IsWorldAbility(j.ability?.def?.defName))&&
   Empty(j.def.modExtensions);
  public static bool GrantsOwnedAbility(HediffDef d,Func<Def,bool> own){
   var raw=Read(d,"abilities");if(raw==null)return false;
@@ -96,7 +121,7 @@ public static class NativeEffectCleanup {
  static Resources Inspect(Ability a){
   if(a==null||a.GetType()!=typeof(Ability)||!SimpleAbilityDef(a.def))
    throw new InvalidOperationException("Unsupported ability class or definition");
-  if(!Empty(Read(a,"effectComps"))||!Empty(Read(a,"customWarmupMotes"))||!Empty(Read(a,"preCastActions")))
+  if(!SafeLiveComps(a)||!Empty(Read(a,"customWarmupMotes"))||!Empty(Read(a,"preCastActions")))
    throw new InvalidOperationException("Custom/pending ability callbacks or motes");
   var result=new Resources();
   var tracker=Read(a,"verbTracker");
